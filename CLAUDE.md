@@ -4,14 +4,14 @@ Static site on GitHub Pages. No build step, no backend, no dependencies. Pushing
 
 ## What the owner asked for
 - One page only: Today. No tabs, no practice pages, no mock exams, no exam countdown. This is for daily learning, not exam prep.
-- 10 questions from **each** subject every day (`perSubject` in `data/index.json`), all mixed in random order.
+- **10 questions a day in total** (`daily` in `data/index.json`), random and mixed so every subject shows up. Not 10 per subject.
 - He works on paper, then picks or types the answer. So only question types the app can check.
 - He wants electronics as a whole, flip-flops, gates, CPUs, GPUs and programming, with "Build it" questions based on real projects. Not write-ups of his own class labs.
 
 ## When he studies something new
 1. Read the lesson or notes he sent. Follow the lecturer's method, symbols and order.
 2. Add a topic to `data/<subject>.json`: 3 to 6 key points in `notes`, then about 8 to 14 questions. Everything in the files goes into the daily mix.
-3. A new subject is a new file, plus its id in `subjects` in `data/index.json`. It needs at least 10 questions.
+3. A new subject is a new file, plus its id in `subjects` in `data/index.json`.
 4. Add a line to `log` and set `updated` in `data/index.json`.
 5. Run `node tools/check.mjs`. Do not push if it fails.
 6. Commit with a plain message and push to `main`.

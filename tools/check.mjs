@@ -16,8 +16,6 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pasco-"));
 
 for (const cid of index.subjects) {
   const course = read(cid + ".json");
-  const need = index.perSubject;
-  if (course.topics.flatMap((t) => t.questions).length < need) bad.push(`${cid} has fewer than ${need} questions`);
   if (course.id !== cid) bad.push(`${cid}.json has id ${course.id}`);
   for (const t of course.topics) {
     if (!t.questions.length) bad.push(`${t.id}: no questions`);

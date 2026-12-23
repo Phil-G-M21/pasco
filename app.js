@@ -56,17 +56,26 @@ async function load() {
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const item = (q) => ({ id: q.id, order: q.type === "mcq" ? shuffle(q.options.map((_, i) => i)) : null, ans: null, ok: null });
 
-/* 10 from every subject, all mixed. In each subject up to half are ones you missed or are due to see again, and the rest are new. */
+/* 10 questions a day in total. Goes round the subjects in random order, so each one shows up.
+   Up to half are ones you missed or are due to see again, and the rest are new. */
 function makePaper() {
-  const t = today(), n = INDEX.perSubject, pick = [];
-  for (const c of SUBJECTS) {
-    const pool = shuffle([...Q.values()].filter((q) => q.course === c)), card = (q) => S.cards[q.id];
-    const due = pool.filter((q) => card(q)?.due <= t).sort((a, b) => card(a).box - card(b).box);
-    const rest = pool.filter((q) => card(q) && card(q).due > t).sort((a, b) => (card(a).last < card(b).last ? -1 : 1));
-    const first = due.slice(0, Math.ceil(n / 2));
-    pick.push(...[...first, ...pool.filter((q) => !card(q)), ...due.slice(first.length), ...rest].slice(0, n));
+  const t = today(), n = INDEX.daily, pick = [], card = (q) => S.cards[q.id];
+  const piles = shuffle(SUBJECTS.map((c) => {
+    const pool = shuffle([...Q.values()].filter((q) => q.course === c));
+    return {
+      due: pool.filter((q) => card(q)?.due <= t).sort((a, b) => card(a).box - card(b).box),
+      fresh: pool.filter((q) => !card(q)),
+      rest: pool.filter((q) => card(q) && card(q).due > t).sort((a, b) => (card(a).last < card(b).last ? -1 : 1)),
+    };
+  }));
+  let back = Math.floor(n / 2);
+  piles.sort((a, b) => (card(a.due[0] || {})?.box ?? 9) - (card(b.due[0] || {})?.box ?? 9));
+  while (pick.length < n && piles.some((p) => p.due.length + p.fresh.length + p.rest.length)) for (const p of piles) {
+    if (pick.length === n) break;
+    const q = (back > 0 && p.due.length && back-- && p.due.shift()) || p.fresh.shift() || p.due.shift() || p.rest.shift();
+    if (q) pick.push(q);
   }
-  return { v: 2, kind: "paper", date: t, title: long(t), items: shuffle(pick).map(item), i: 0 };
+  return { v: 3, kind: "paper", date: t, title: long(t), items: shuffle(pick).map(item), i: 0 };
 }
 const GAP = [1, 2, 4, 8, 15, 25];
 function record(id, ok) {
@@ -115,7 +124,7 @@ const doneOf = (r) => r.items.filter((x) => x.ok !== null).length;
 function valid(r) { r.items = r.items.filter((x) => Q.has(x.id) && (!x.order || x.order.length === Q.get(x.id).options.length)); r.i = Math.min(r.i, r.items.length); return r.items.length ? r : null; }
 function show() {
   if (S.redo?.date !== today() || !valid(S.redo)) S.redo = null;
-  if (S.paper?.v !== 2 || S.paper.date !== today() || !valid(S.paper)) { S.paper = makePaper(); save(); }
+  if (S.paper?.v !== 3 || S.paper.date !== today() || !valid(S.paper)) { S.paper = makePaper(); save(); }
   runView(S.redo || S.paper);
 }
 const tick = `<svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>`;
@@ -127,7 +136,7 @@ function runView(r) {
   const part = r.items.slice(k * SET, (k + 1) * SET).map((x, i) => [x, k * SET + i]);
   main.innerHTML = `
   <div class="lead"><div><h1>${esc(r.title)}</h1>
-  <p class="lede">${r.kind === "paper" ? `${INDEX.perSubject} questions from each of your ${SUBJECTS.length} subjects, all mixed. Work on paper, then pick or type your answer. Stop any time, your place is saved.` : "The ones you got wrong today. Work them out again on paper."}</p></div>
+  <p class="lede">${r.kind === "paper" ? `${total} questions, mixed from your ${SUBJECTS.length} subjects. Work on paper, then pick or type your answer.` : "The ones you got wrong today. Work them out again on paper."}</p></div>
   ${sets > 1 ? `<div class="sets"><button data-set="${k - 1}" aria-label="Previous set" ${k ? "" : "disabled"}>${tick}</button><span>Set ${k + 1} of ${sets}</span><button data-set="${k + 1}" aria-label="Next set" class="nx" ${k < sets - 1 ? "" : "disabled"}>${tick}</button></div>` : ""}</div>
   <ol class="strip">${part.map(([x, i]) => `<li><button data-go="${i}" ${i === r.i ? 'aria-current="true"' : ""} aria-label="Question ${i + 1}${state(x)}"><span class="bub ${cls(x)}">${i + 1}</span></button></li>`).join("")}</ol>
   <div class="exam">
@@ -199,7 +208,7 @@ function endView(r) {
   const by = SUBJECTS.map((c) => { const l = r.items.filter((x) => Q.get(x.id).course === c); return [c.name, l.filter((x) => x.ok).length, l.length]; }).filter((x) => x[2]);
   main.innerHTML = `<h1>${esc(r.title)}</h1><div class="two" style="margin-top:20px"><section class="sheet pad">
   <p class="score">${right}/${n}</p>
-  <p>${miss.length ? "The ones you missed will come back tomorrow." : "All of them right."} ${r.kind === "paper" ? "A new mix is ready after midnight." : ""}</p>
+  <p>${miss.length ? "The ones you missed will come back in the next few days." : "All of them right."} ${r.kind === "paper" ? `Your next ${n} are ready after midnight.` : ""}</p>
   ${by.map(([c, a, b]) => `<div class="prow"><span>${esc(c)}</span><span class="bar"><b style="width:${100 * a / b}%"></b></span><span>${a}/${b}</span></div>`).join("")}
   <div class="row" style="margin-top:22px">${miss.length ? '<button class="main" data-act="redo">Redo the ones you missed</button>' : ""}${r.kind === "paper" ? "" : `<button ${miss.length ? "" : 'class="main"'} data-act="back">Back to today</button>`}<button data-act="copy">Copy results for Claude</button></div></section>
   <section class="sheet pad"><h2>${miss.length ? "What you missed" : "Look back"}</h2><ol class="missed">${r.items.map((x, i) => (miss.length && x.ok) ? "" : `<li><button data-go="${i}">${md(Q.get(x.id).q.split("\n")[0])}</button></li>`).join("")}</ol></section></div>${foot()}`;
