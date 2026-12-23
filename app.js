@@ -47,7 +47,6 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { 
 
 /* ---------- questions ---------- */
 let INDEX, SUBJECTS = [], Q = new Map();
-const SET = 10;
 async function load() {
   const get = async (f) => { const r = await fetch("data/" + f, { cache: "no-cache" }); if (!r.ok) throw new Error(f); return r.json(); };
   INDEX = await get("index.json");
@@ -76,7 +75,7 @@ function makePaper(keep = []) {
     const q = (back > 0 && p.due.length && back-- && p.due.shift()) || p.fresh.shift() || p.due.shift() || p.rest.shift();
     if (q) pick.push(q);
   }
-  return { v: 3, kind: "paper", date: t, title: long(t), items: [...keep, ...shuffle(pick).map(item)], i: 0 };
+  return { v: 3, once: true, kind: "paper", date: t, title: long(t), items: [...keep, ...shuffle(pick).map(item)], i: 0 };
 }
 const GAP = [1, 2, 4, 8, 15, 25];
 function record(id, ok) {
@@ -121,109 +120,101 @@ const rightText = (q) => q.type === "mcq" ? q.options[0] : q.type === "number" ?
 /* ---------- today ---------- */
 let R = null;
 const L = "ABCD";
-const doneOf = (r) => r.items.filter((x) => x.ok !== null).length;
-function valid(r) { r.items = r.items.filter((x) => Q.has(x.id) && (!x.order || x.order.length === Q.get(x.id).options.length)); r.i = Math.min(r.i, r.items.length); return r.items.length ? r : null; }
+const open = (x) => x.ans === null;
+const doneOf = (r) => r.items.filter((x) => !open(x)).length;
+function valid(r) { r.items = r.items.filter((x) => Q.has(x.id) && (!x.order || x.order.length === Q.get(x.id).options.length)); return r.items.length ? r : null; }
 function show() {
   if (S.redo?.date !== today() || !valid(S.redo)) S.redo = null;
   if (S.paper?.v !== 3 || S.paper.date !== today() || !valid(S.paper)) { S.paper = makePaper(); save(); }
-  if (S.paper.items.length < INDEX.daily) { const p = makePaper(S.paper.items), n = p.items.findIndex((x) => x.ok === null); p.i = Math.max(0, n); S.paper = p; save(); }
+  if (S.paper.items.length < INDEX.daily) { const p = makePaper(S.paper.items), n = p.items.findIndex((x) => x.ok === null); p.i = Math.max(0, n); p.once = S.paper.once; S.paper = p; save(); }
+  for (const p of [S.paper, S.redo]) if (p && !p.over) { for (const x of p.items) if (x.ok === null && x.ans !== null && !x.dunno && !p.once) x.ans = null; p.once = true; }
   runView(S.redo || S.paper);
 }
-const tick = `<svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>`;
+/* One question at a time. Nothing is marked until every question has an answer. */
 function runView(r) {
   R = r; header();
-  const total = r.items.length;
-  if (r.i >= total) return endView(r);
-  const it = r.items[r.i], q = Q.get(it.id), shown = it.ok !== null, k = Math.floor(r.i / SET), sets = Math.ceil(total / SET);
-  const part = r.items.slice(k * SET, (k + 1) * SET).map((x, i) => [x, k * SET + i]);
-  main.innerHTML = `
-  <div class="lead"><div><h1>${esc(r.title)}</h1>
-  <p class="lede">${r.kind === "paper" ? `${total} questions, mixed from your ${SUBJECTS.length} subjects. Work on paper, then pick or type your answer.` : "The ones you got wrong today. Work them out again on paper."}</p></div>
-  ${sets > 1 ? `<div class="sets"><button data-set="${k - 1}" aria-label="Previous set" ${k ? "" : "disabled"}>${tick}</button><span>Set ${k + 1} of ${sets}</span><button data-set="${k + 1}" aria-label="Next set" class="nx" ${k < sets - 1 ? "" : "disabled"}>${tick}</button></div>` : ""}</div>
-  <ol class="strip">${part.map(([x, i]) => `<li><button data-go="${i}" ${i === r.i ? 'aria-current="true"' : ""} aria-label="Question ${i + 1}${state(x)}"><span class="bub ${cls(x)}">${i + 1}</span></button></li>`).join("")}</ol>
-  <div class="exam">
-    <section class="sheet q" aria-label="Question ${r.i + 1}">
-      <div class="meta"><span>Question ${r.i + 1} of ${total}</span><span>${esc(q.course.name)}</span></div>
-      <div class="ask">${md(q.q)}</div>
-      ${q.fig ? `<div class="fig ${q.fig.startsWith("g_") ? "small" : ""}">${FIGS[q.fig]}</div>` : ""}
-      ${q.code ? `<pre><code>${esc(q.code.join("\n"))}</code></pre>` : ""}
-      <form id="f">${field(q, it, shown)}${shown ? result(q, it) : ""}
-      <div class="row">${shown ? `<button class="main">${doneOf(r) === total ? "See how you did" : "Next question"}</button>` : `<button class="main">Check answer</button><button type="button" class="plain" data-act="skip">Skip for now</button>`}</div></form>
-    </section>
-    <aside class="sheet card"><h2>Answer sheet</h2><ol class="lines">${part.map(([x, i]) => line(x, i, r)).join("")}</ol>
-    <p class="hint">Click a number to go back to it.</p></aside>
-  </div>${foot()}`;
-  const box = $("#ans"); if (box && !shown && matchMedia("(hover:hover)").matches) box.focus({ preventScroll: true });
+  if (r.over) return endView(r);
+  if (!r.items[r.i] || !open(r.items[r.i])) { const n = after(r, -1); if (n < 0) return finish(r); r.i = n; }
+  const it = r.items[r.i], q = Q.get(it.id), left = r.items.filter(open).length, back = it.skip;
+  main.innerHTML = `<div class="run">
+  <h1>${esc(r.title)}</h1>
+  <p class="lede">${back ? "You skipped this one. Answer what you skipped, then everything gets marked." : r.kind === "paper" ? "Work it out on paper, then pick or type your answer. Everything is marked at the end." : "The ones you got wrong. Work them out again on paper."}</p>
+  <section class="sheet q">
+    <div class="meta"><span>${esc(q.course.name)}</span></div>
+    ${asked(q)}
+    <form id="f">${field(q, it, false)}
+    <div class="row"><button class="main">${left === 1 ? "See your results" : "Next"}</button><button type="button" ${back ? 'class="plain" data-act="dunno">I don\'t know this one' : 'data-act="skip">Skip'}</button></div></form>
+  </section>${foot()}</div>`;
+  const box = $("#ans"); if (box && matchMedia("(hover:hover)").matches) box.focus({ preventScroll: true });
 }
+const asked = (q) => `<div class="ask">${md(q.q)}</div>
+  ${q.fig ? `<div class="fig ${q.fig.startsWith("g_") ? "small" : ""}">${FIGS[q.fig]}</div>` : ""}
+  ${q.code ? `<pre><code>${esc(q.code.join("\n"))}</code></pre>` : ""}`;
 const foot = () => `<p class="foot">${canSave ? "Your progress is saved in this browser only." : "This browser is not letting DailyProf save, so progress will be lost when you close it."} ${self === top ? '<button class="plain" data-act="backup">Save a backup</button>' : ""}<button class="plain" data-act="restore">Load a backup</button><input type="file" id="file" accept=".json" hidden></p>`;
-const state = (x) => x.ok === null ? "" : x.ok ? ", right" : ", wrong";
-const cls = (x) => x.ok === null ? "" : x.ok ? "ok" : "no on";
-function line(x, i, r) {
-  const q = Q.get(x.id), shown = x.ok !== null;
-  const cell = q.type === "mcq"
-    ? `<span class="bs">${x.order.map((o, k) => `<span class="bub ${x.ans === o ? "on" : ""} ${shown && o === 0 ? "ok" : ""}" ${i === r.i && !shown ? `data-pick="${o}"` : ""}>${L[k]}</span>`).join("")}</span>`
-    : `<span class="slot ${shown ? (x.ok ? "ok" : "no") : ""}">${x.ans === null ? "" : esc(String(x.ans).split("\n").join(" "))}</span>`;
-  return `<li><button class="line" data-go="${i}" ${i === r.i ? 'aria-current="true"' : ""} aria-label="Question ${i + 1}${state(x)}"><i></i><span class="n">${i + 1}</span>${cell}</button></li>`;
+/* Next unanswered question: the ones not seen yet first, then the skipped ones. */
+function after(r, i) {
+  let n = r.items.findIndex((x, k) => k > i && open(x) && !x.skip);
+  if (n < 0) n = r.items.findIndex((x) => open(x) && !x.skip);
+  if (n < 0) n = r.items.findIndex((x, k) => k > i && open(x));
+  return n < 0 ? r.items.findIndex(open) : n;
 }
-function field(q, it, shown) {
-  if (q.type === "mcq") return `<ul class="opts">${it.order.map((o, k) => {
-    const c = [it.ans === o ? "on" : "", shown && o === 0 ? "ok" : "", shown && it.ans === o && o ? "no" : ""].join(" ");
-    return `<li><button type="button" class="opt ${c}" data-pick="${o}" aria-pressed="${it.ans === o}" ${shown ? "disabled" : ""}><span class="bub">${L[k]}</span><span>${md(q.options[o])}${shown && o === 0 ? '<span class="tag">Right answer</span>' : ""}${shown && it.ans === o && o ? '<span class="tag">You picked this</span>' : ""}</span></button></li>`;
-  }).join("")}</ul>`;
-  const v = it.ans === null ? "" : esc(it.ans), dis = shown ? "disabled" : "";
-  if (q.type === "output") return `<div class="enter"><label class="hint" for="ans" style="width:100%;margin:0">Type exactly what is printed</label><textarea id="ans" spellcheck="false" autocapitalize="off" autocomplete="off" ${dis}>${v}</textarea></div><p class="hint" id="msg"></p>`;
-  return `<div class="enter"><label class="hint" for="ans" style="width:100%;margin:0">Your answer</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis} value="${v}">${q.unit ? `<span class="unit">${md(q.unit)}</span>` : ""}</div>
-  <p class="hint" id="msg">${q.type === "number" && !shown ? "3/4, 0.75 and 1.5x10^10 all work. Small rounding differences are fine." : ""}</p>`;
+function go(r) {
+  const was = r.items[r.i].skip, n = after(r, r.i);
+  if (n < 0) return finish(r);
+  r.i = n; save(); runView(r); scrollTo(0, 0);
+  if (r.items[n].skip && !was) { const k = r.items.filter(open).length; toast(k === 1 ? "You skipped one. Answer it to see your results." : `You skipped ${k}. Answer them to see your results.`); }
 }
-function result(q, it) {
-  const tip = it.ok ? "" : near(q, String(it.ans));
-  return `<section class="why" id="why"><h2 class="${it.ok ? "r" : "w"}">${it.ok ? "Right" : "Not this time"}</h2>
-  ${it.ok || q.type === "mcq" ? "" : `${tip ? `<p class="given">${tip}</p>` : ""}<div class="given" style="margin-bottom:12px">Answer: ${q.type === "output" ? `<pre style="margin:6px 0 0"><code>${esc(q.answer)}</code></pre>` : `<b>${md(rightText(q))}</b>`}</div>`}
+function finish(r) {
+  for (const x of r.items) if (x.ok === null) { x.ok = !x.dunno && check(Q.get(x.id), x.ans); record(x.id, x.ok); }
+  r.over = true; save(); toast(""); runView(r); scrollTo(0, 0);
+}
+function field(q, it) {
+  if (q.type === "mcq") return `<ul class="opts">${it.order.map((o, k) => `<li><button type="button" class="opt" data-pick="${o}" aria-pressed="false"><span class="bub">${L[k]}</span><span>${md(q.options[o])}</span></button></li>`).join("")}</ul>`;
+  if (q.type === "output") return `<div class="enter"><label class="hint" for="ans" style="width:100%;margin:0">Type exactly what is printed</label><textarea id="ans" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div><p class="hint" id="msg"></p>`;
+  return `<div class="enter"><label class="hint" for="ans" style="width:100%;margin:0">Your answer</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false">${q.unit ? `<span class="unit">${md(q.unit)}</span>` : ""}</div>
+  <p class="hint" id="msg">${q.type === "number" ? "3/4, 0.75 and 1.5x10^10 all work. Small rounding differences are fine." : ""}</p>`;
+}
+const said = (q, x) => x.dunno ? "" : q.type === "mcq" ? md(q.options[x.ans]) : q.type === "output" ? `<pre><code>${esc(x.ans)}</code></pre>` : esc(x.ans) + (q.unit ? " " + md(q.unit) : "");
+function review(x) {
+  const q = Q.get(x.id), tip = x.ok || x.dunno ? "" : near(q, String(x.ans));
+  const right = q.type === "output" ? `<pre><code>${esc(q.answer)}</code></pre>` : `<b>${md(rightText(q))}</b>`;
+  return `<details class="rev"><summary><span class="bub ${x.ok ? "ok on" : "no"}" aria-hidden="true"></span><span>${md(q.q.split("\n")[0])}<small>${esc(q.course.name)}</small></span></summary>
+  <div class="why">${q.fig || q.code ? asked({ ...q, q: "" }) : ""}
+  <div class="given">${x.ok ? "" : `<p>${x.dunno ? "You did not know this one." : `You said: ${said(q, x)}`}</p>`}<p>Answer: ${right}</p>${tip ? `<p>${tip}</p>` : ""}</div>
   <ol>${q.why.map((w) => `<li>${md(w)}</li>`).join("")}</ol>
-  <details class="key"><summary>Key points: ${esc(q.topic.name)}</summary><ul class="notes">${q.topic.notes.map((n) => `<li>${md(n)}</li>`).join("")}</ul></details></section>`;
+  <details class="key"><summary>Key points: ${esc(q.topic.name)}</summary><ul class="notes">${q.topic.notes.map((n) => `<li>${md(n)}</li>`).join("")}</ul></details></div></details>`;
 }
 function read(q, it) {
   const m = $("#msg"), fail = (t) => { if (m) { m.textContent = t; m.className = "hint err"; } else toast(t); return false; };
-  if (q.type === "mcq") return it.ans === null ? fail("Pick an answer first.") : true;
+  if (q.type === "mcq") { const p = $('.opt[aria-pressed="true"]'); if (!p) return fail("Pick an answer, or skip it."); it.ans = +p.dataset.pick; return true; }
   const v = $("#ans").value;
-  if (!v.trim()) return fail("Type an answer first.");
+  if (!v.trim()) return fail("Type an answer, or skip it.");
   if (q.type === "number" && !Number.isFinite(toNumber(v))) return fail("That is not a number I can read. Try 3/4, 0.75 or 1.5x10^10.");
   it.ans = v.trimEnd(); return true;
 }
-function advance(r) {
-  const at = r.i; let n = r.items.findIndex((x, i) => i > at && x.ok === null);
-  if (n < 0) n = r.items.findIndex((x) => x.ok === null);
-  const k = Math.floor(at / SET), part = r.items.slice(k * SET, (k + 1) * SET);
-  if (n >= 0 && Math.floor(n / SET) !== k && part.every((x) => x.ok !== null)) toast(`Set ${k + 1} done: ${part.filter((x) => x.ok).length} of ${part.length} right.`);
-  r.i = n < 0 ? r.items.length : n;
-}
-function submit() {
-  const r = R, it = r.items[r.i], q = Q.get(it.id);
-  if (it.ok !== null) { advance(r); save(); runView(r); scrollTo(0, 0); return; }
-  if (!read(q, it)) return;
-  it.ok = check(q, it.ans); record(it.id, it.ok); save(); runView(r);
-  const w = $("#why"); if (w && w.getBoundingClientRect().bottom > innerHeight) w.scrollIntoView({ block: "center" });
-  $("#f .main").focus({ preventScroll: true });
-}
+function submit() { const it = R.items[R.i]; if (read(Q.get(it.id), it)) go(R); }
+function choose(o) { for (const b of main.querySelectorAll(".opt")) { const on = b.dataset.pick === String(o); b.setAttribute("aria-pressed", on); b.classList.toggle("on", on); } }
 function endView(r) {
   const right = r.items.filter((x) => x.ok).length, n = r.items.length, miss = r.items.filter((x) => !x.ok);
   const by = SUBJECTS.map((c) => { const l = r.items.filter((x) => Q.get(x.id).course === c); return [c.name, l.filter((x) => x.ok).length, l.length]; }).filter((x) => x[2]);
-  main.innerHTML = `<h1>${esc(r.title)}</h1><div class="two" style="margin-top:20px"><section class="sheet pad">
+  main.innerHTML = `<h1>${esc(r.title)}</h1><div class="two res"><section class="sheet pad">
   <p class="score">${right}/${n}</p>
   <p>${miss.length ? "The ones you missed will come back in the next few days." : "All of them right."} ${r.kind === "paper" ? `Your next ${n} are ready after midnight.` : ""}</p>
   ${by.map(([c, a, b]) => `<div class="prow"><span>${esc(c)}</span><span class="bar"><b style="width:${100 * a / b}%"></b></span><span>${a}/${b}</span></div>`).join("")}
   <div class="row" style="margin-top:22px">${miss.length ? '<button class="main" data-act="redo">Redo the ones you missed</button>' : ""}${r.kind === "paper" ? "" : `<button ${miss.length ? "" : 'class="main"'} data-act="back">Back to today</button>`}<button data-act="copy">Copy results for Claude</button></div></section>
-  <section class="sheet pad"><h2>${miss.length ? "What you missed" : "Look back"}</h2><ol class="missed">${r.items.map((x, i) => (miss.length && x.ok) ? "" : `<li><button data-go="${i}">${md(Q.get(x.id).q.split("\n")[0])}</button></li>`).join("")}</ol></section></div>${foot()}`;
+  <section class="sheet pad"><p class="hint">Tap a question to see the working.</p>${miss.length ? `<h2>What you missed</h2>${miss.map(review).join("")}` : ""}${right ? `<h2 ${miss.length ? 'style="margin-top:28px"' : ""}>What you got right</h2>${r.items.filter((x) => x.ok).map(review).join("")}` : ""}</section></div>${foot()}`;
+  scrollTo(0, 0);
 }
 function header() {
   const p = S.paper; if (!p) return;
   const t = today(); let run = 0; for (let d = S.days[t] ? t : add(t, -1); S.days[d]; d = add(d, -1)) run++;
-  $("#count").innerHTML = `<b>${doneOf(p)}</b> of ${p.items.length} done${run > 1 ? `, <b>${run}</b> days in a row` : ""}`;
+  $("#count").innerHTML = run > 1 ? `<b>${run}</b> days in a row` : "";
+  const r = R && !R.over ? R : null; $("#bar").style.width = r ? 100 * doneOf(r) / r.items.length + "%" : "0";
 }
 function report(items) {
   const miss = items.filter((x) => !x.ok);
   const out = [`My DailyProf results, ${long(today())}`, `${items.length - miss.length} right out of ${items.length}`, "", miss.length ? "Missed:" : "Missed nothing."];
-  for (const x of miss) { const q = Q.get(x.id); out.push(`- [${q.id}] ${plain(q.q).replace(/\n/g, " ")} | I said: ${plain(q.type === "mcq" ? q.options[x.ans] : x.ans).replace(/\n/g, " / ")}`); }
+  for (const x of miss) { const q = Q.get(x.id); out.push(`- [${q.id}] ${plain(q.q).replace(/\n/g, " ")} | I said: ${plain(x.dunno ? "I don't know" : q.type === "mcq" ? q.options[x.ans] : x.ans).replace(/\n/g, " / ")}`); }
   if (miss.length) out.push("", "Explain these simply, then add new questions like them to my DailyProf repo.");
   return out.join("\n");
 }
@@ -235,33 +226,30 @@ async function copy(s) {
 
 /* ---------- events ---------- */
 main.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-pick],[data-go],[data-set],[data-act]"); if (!b) return;
+  const b = e.target.closest("[data-pick],[data-act]"); if (!b) return;
   const d = b.dataset, r = R;
-  if (d.pick !== undefined) { const it = r.items[r.i]; if (it.ok === null) keepScroll(() => { it.ans = +d.pick; save(); runView(r); }, d.pick); return; }
-  if (d.go !== undefined) { r.i = +d.go; save(); runView(r); return; }
-  if (d.set !== undefined) { const a = +d.set * SET, n = r.items.findIndex((x, i) => i >= a && i < a + SET && x.ok === null); r.i = n < 0 ? a : n; save(); runView(r); return; }
-  if (d.act === "skip") { let n = r.i; do n = (n + 1) % r.items.length; while (r.items[n].ok !== null && n !== r.i); if (n === r.i) return toast("This is the last one left."); r.i = n; save(); runView(r); }
-  if (d.act === "redo") { S.redo = { kind: "redo", date: today(), title: "Try these again", items: shuffle(r.items.filter((x) => !x.ok).map((x) => item(Q.get(x.id)))), i: 0 }; save(); runView(S.redo); scrollTo(0, 0); }
+  if (d.pick !== undefined) return choose(d.pick);
+  if (d.act === "skip") { r.items[r.i].skip = true; go(r); }
+  if (d.act === "dunno") { const x = r.items[r.i]; x.dunno = true; x.ans = x.order ? -1 : ""; go(r); }
+  if (d.act === "redo") { S.redo = { once: true, kind: "redo", date: today(), title: "Try these again", items: shuffle(r.items.filter((x) => !x.ok).map((x) => item(Q.get(x.id)))), i: 0 }; save(); runView(S.redo); scrollTo(0, 0); }
   if (d.act === "back") { S.redo = null; save(); show(); scrollTo(0, 0); }
   if (d.act === "copy") copy(report(r.items));
   if (d.act === "backup") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" })); a.download = `dailyprof-backup-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5e3); }
   if (d.act === "restore") $("#file").click();
 });
-function keepScroll(f, pick) { const y = scrollY; f(); scrollTo(0, y); $(`.opt[data-pick="${pick}"]`)?.focus({ preventScroll: true }); }
 main.addEventListener("submit", (e) => { e.preventDefault(); submit(); });
 main.addEventListener("change", async (e) => {
   const t = e.target; if (t.id !== "file" || !t.files[0]) return;
   try { const o = JSON.parse(await t.files[0].text()); if (!o.cards || !o.days) throw 0; S = Object.assign(blank(), o); save(); show(); toast("Backup loaded."); } catch { toast("That file is not a DailyProf backup."); }
 });
 addEventListener("keydown", (e) => {
-  if (!R || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-  const it = R.items[R.i]; if (!it) return;
-  const k = "abcd".indexOf(e.key.toLowerCase());
-  if (k >= 0 && it.order?.[k] !== undefined && it.ok === null) { keepScroll(() => { it.ans = it.order[k]; save(); runView(R); }, it.order[k]); $("#f .main").focus({ preventScroll: true }); }
+  if (!R || R.over || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const k = "abcd".indexOf(e.key.toLowerCase()), o = R.items[R.i]?.order?.[k];
+  if (o !== undefined) { choose(o); $("#f .main").focus({ preventScroll: true }); }
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && INDEX && S.paper?.date !== today()) show(); });
 
 load().then(show).catch(() => { main.innerHTML = `<h1>The questions did not load</h1><p>Check your connection and reload. If you opened the file straight from a folder, it has to run from a website such as GitHub Pages.</p><button class="main" onclick="location.reload()">Reload</button>`; });
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
-globalThis.__pasco = { show, toNumber, check, md, Q, get S() { return S; } };
+globalThis.__pasco = { run: runView, show, toNumber, check, md, Q, get R() { return R; }, get S() { return S; } };
 }

@@ -5,6 +5,7 @@ Static site on GitHub Pages. No build step, no backend, no dependencies. Pushing
 ## What the owner asked for
 - One page only: Today. No tabs, no practice pages, no mock exams, no exam countdown. This is for daily learning, not exam prep.
 - **20 questions a day in total** (`daily` in `data/index.json`), random and mixed so every subject shows up. Not 10 per subject.
+- One question at a time with only Next and Skip. No question numbers, no answer sheet. Nothing is marked until the end. Skipped questions come back first, then everything is marked together.
 - He works on paper, then picks or types the answer. So only question types the app can check.
 - He wants electronics as a whole, flip-flops, gates, CPUs, GPUs and programming, with "Build it" questions based on real projects. Not write-ups of his own class labs.
 
