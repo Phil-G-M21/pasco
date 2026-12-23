@@ -1,5 +1,6 @@
 "use strict";
 {
+// The saved-progress key keeps its first name so nobody loses their progress.
 const KEY = "pasco.v1";
 const $ = (s, r = document) => r.querySelector(s);
 const main = $("#main");
@@ -58,10 +59,10 @@ const item = (q) => ({ id: q.id, order: q.type === "mcq" ? shuffle(q.options.map
 
 /* 10 questions a day in total. Goes round the subjects in random order, so each one shows up.
    Up to half are ones you missed or are due to see again, and the rest are new. */
-function makePaper() {
-  const t = today(), n = INDEX.daily, pick = [], card = (q) => S.cards[q.id];
+function makePaper(keep = []) {
+  const t = today(), n = INDEX.daily - keep.length, pick = [], had = new Set(keep.map((x) => x.id)), card = (q) => S.cards[q.id];
   const piles = shuffle(SUBJECTS.map((c) => {
-    const pool = shuffle([...Q.values()].filter((q) => q.course === c));
+    const pool = shuffle([...Q.values()].filter((q) => q.course === c && !had.has(q.id)));
     return {
       due: pool.filter((q) => card(q)?.due <= t).sort((a, b) => card(a).box - card(b).box),
       fresh: pool.filter((q) => !card(q)),
@@ -75,7 +76,7 @@ function makePaper() {
     const q = (back > 0 && p.due.length && back-- && p.due.shift()) || p.fresh.shift() || p.due.shift() || p.rest.shift();
     if (q) pick.push(q);
   }
-  return { v: 3, kind: "paper", date: t, title: long(t), items: shuffle(pick).map(item), i: 0 };
+  return { v: 3, kind: "paper", date: t, title: long(t), items: [...keep, ...shuffle(pick).map(item)], i: 0 };
 }
 const GAP = [1, 2, 4, 8, 15, 25];
 function record(id, ok) {
@@ -125,6 +126,7 @@ function valid(r) { r.items = r.items.filter((x) => Q.has(x.id) && (!x.order || 
 function show() {
   if (S.redo?.date !== today() || !valid(S.redo)) S.redo = null;
   if (S.paper?.v !== 3 || S.paper.date !== today() || !valid(S.paper)) { S.paper = makePaper(); save(); }
+  if (S.paper.items.length < INDEX.daily) { const p = makePaper(S.paper.items), n = p.items.findIndex((x) => x.ok === null); p.i = Math.max(0, n); S.paper = p; save(); }
   runView(S.redo || S.paper);
 }
 const tick = `<svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>`;
@@ -153,7 +155,7 @@ function runView(r) {
   </div>${foot()}`;
   const box = $("#ans"); if (box && !shown && matchMedia("(hover:hover)").matches) box.focus({ preventScroll: true });
 }
-const foot = () => `<p class="foot">${canSave ? "Your progress is saved in this browser only." : "This browser is not letting Pasco save, so progress will be lost when you close it."} ${self === top ? '<button class="plain" data-act="backup">Save a backup</button>' : ""}<button class="plain" data-act="restore">Load a backup</button><input type="file" id="file" accept=".json" hidden></p>`;
+const foot = () => `<p class="foot">${canSave ? "Your progress is saved in this browser only." : "This browser is not letting DailyProf save, so progress will be lost when you close it."} ${self === top ? '<button class="plain" data-act="backup">Save a backup</button>' : ""}<button class="plain" data-act="restore">Load a backup</button><input type="file" id="file" accept=".json" hidden></p>`;
 const state = (x) => x.ok === null ? "" : x.ok ? ", right" : ", wrong";
 const cls = (x) => x.ok === null ? "" : x.ok ? "ok" : "no on";
 function line(x, i, r) {
@@ -220,9 +222,9 @@ function header() {
 }
 function report(items) {
   const miss = items.filter((x) => !x.ok);
-  const out = [`My Pasco results, ${long(today())}`, `${items.length - miss.length} right out of ${items.length}`, "", miss.length ? "Missed:" : "Missed nothing."];
+  const out = [`My DailyProf results, ${long(today())}`, `${items.length - miss.length} right out of ${items.length}`, "", miss.length ? "Missed:" : "Missed nothing."];
   for (const x of miss) { const q = Q.get(x.id); out.push(`- [${q.id}] ${plain(q.q).replace(/\n/g, " ")} | I said: ${plain(q.type === "mcq" ? q.options[x.ans] : x.ans).replace(/\n/g, " / ")}`); }
-  if (miss.length) out.push("", "Explain these simply, then add new questions like them to my Pasco repo.");
+  if (miss.length) out.push("", "Explain these simply, then add new questions like them to my DailyProf repo.");
   return out.join("\n");
 }
 let tt; function toast(m) { const t = $("#toast"); t.textContent = m; clearTimeout(tt); tt = setTimeout(() => (t.textContent = ""), 3200); }
@@ -242,14 +244,14 @@ main.addEventListener("click", (e) => {
   if (d.act === "redo") { S.redo = { kind: "redo", date: today(), title: "Try these again", items: shuffle(r.items.filter((x) => !x.ok).map((x) => item(Q.get(x.id)))), i: 0 }; save(); runView(S.redo); scrollTo(0, 0); }
   if (d.act === "back") { S.redo = null; save(); show(); scrollTo(0, 0); }
   if (d.act === "copy") copy(report(r.items));
-  if (d.act === "backup") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" })); a.download = `pasco-backup-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5e3); }
+  if (d.act === "backup") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" })); a.download = `dailyprof-backup-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5e3); }
   if (d.act === "restore") $("#file").click();
 });
 function keepScroll(f, pick) { const y = scrollY; f(); scrollTo(0, y); $(`.opt[data-pick="${pick}"]`)?.focus({ preventScroll: true }); }
 main.addEventListener("submit", (e) => { e.preventDefault(); submit(); });
 main.addEventListener("change", async (e) => {
   const t = e.target; if (t.id !== "file" || !t.files[0]) return;
-  try { const o = JSON.parse(await t.files[0].text()); if (!o.cards || !o.days) throw 0; S = Object.assign(blank(), o); save(); show(); toast("Backup loaded."); } catch { toast("That file is not a Pasco backup."); }
+  try { const o = JSON.parse(await t.files[0].text()); if (!o.cards || !o.days) throw 0; S = Object.assign(blank(), o); save(); show(); toast("Backup loaded."); } catch { toast("That file is not a DailyProf backup."); }
 });
 addEventListener("keydown", (e) => {
   if (!R || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;

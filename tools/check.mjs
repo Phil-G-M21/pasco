@@ -12,7 +12,7 @@ const index = read("index.json");
 const bad = [], ids = new Set();
 const count = {};
 const squash = (s) => s.split("\n").map((l) => l.trim().replace(/\s+/g, " ")).filter(Boolean).join("\n");
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pasco-"));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dailyprof-"));
 
 for (const cid of index.subjects) {
   const course = read(cid + ".json");

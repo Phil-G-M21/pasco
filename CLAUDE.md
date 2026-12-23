@@ -1,10 +1,10 @@
-# Working on Pasco
+# Working on DailyProf
 
 Static site on GitHub Pages. No build step, no backend, no dependencies. Pushing to `main` updates the live site.
 
 ## What the owner asked for
 - One page only: Today. No tabs, no practice pages, no mock exams, no exam countdown. This is for daily learning, not exam prep.
-- **10 questions a day in total** (`daily` in `data/index.json`), random and mixed so every subject shows up. Not 10 per subject.
+- **20 questions a day in total** (`daily` in `data/index.json`), random and mixed so every subject shows up. Not 10 per subject.
 - He works on paper, then picks or types the answer. So only question types the app can check.
 - He wants electronics as a whole, flip-flops, gates, CPUs, GPUs and programming, with "Build it" questions based on real projects. Not write-ups of his own class labs.
 
@@ -35,6 +35,9 @@ Text markup: `x^{2}`, `x_{i}`, `[[top // bottom]]` for fractions, `**bold**`, an
 - Each question must make sense alone, because the order is random. No "same as above".
 - Wrong options should be the mistakes people really make, and about as long as the right one.
 - If a slide has a mistake, say so in `notes` and give the right answer.
+
+## Keep as is
+- The storage key `pasco.v1` in `app.js`. The site was first called Pasco, and changing the key would wipe saved progress.
 
 ## Do not commit
 Lecture slides, textbooks, names of lecturers, or anyone's marks. This repo is public. Write questions from the notes, never upload the notes.
