@@ -8,6 +8,7 @@ Static site on GitHub Pages. No build step, no backend, no dependencies. Pushing
 - One question at a time with only Next and Skip. No question numbers, no answer sheet. Nothing is marked until the end. Skipped questions come back first, then everything is marked together.
 - He works on paper, then picks or types the answer. So only question types the app can check.
 - He wants electronics as a whole, flip-flops, gates, CPUs, GPUs and programming, with "Build it" questions based on real projects. Not write-ups of his own class labs.
+- Look: dark green chalkboard, chalk white text, yellow only for what you tap and progress. He rejected the pink answer sheet. No cards around the question.
 
 ## When he studies something new
 1. Read the lesson or notes he sent. Follow the lecturer's method, symbols and order.

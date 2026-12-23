@@ -178,7 +178,7 @@ const said = (q, x) => x.dunno ? "" : q.type === "mcq" ? md(q.options[x.ans]) : 
 function review(x) {
   const q = Q.get(x.id), tip = x.ok || x.dunno ? "" : near(q, String(x.ans));
   const right = q.type === "output" ? `<pre><code>${esc(q.answer)}</code></pre>` : `<b>${md(rightText(q))}</b>`;
-  return `<details class="rev"><summary><span class="bub ${x.ok ? "ok on" : "no"}" aria-hidden="true"></span><span>${md(q.q.split("\n")[0])}<small>${esc(q.course.name)}</small></span></summary>
+  return `<details class="rev"><summary><span class="bub ${x.ok ? "ok" : "no"}" role="img" aria-label="${x.ok ? "Right" : "Wrong"}"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="${x.ok ? "M2 7l3 3.500L11 3" : "M2.500 2.500l8 8M10.500 2.500l-8 8"}"/></svg></span><span>${md(q.q.split("\n")[0])}<small>${esc(q.course.name)}</small></span></summary>
   <div class="why">${q.fig || q.code ? asked({ ...q, q: "" }) : ""}
   <div class="given">${x.ok ? "" : `<p>${x.dunno ? "You did not know this one." : `You said: ${said(q, x)}`}</p>`}<p>Answer: ${right}</p>${tip ? `<p>${tip}</p>` : ""}</div>
   <ol>${q.why.map((w) => `<li>${md(w)}</li>`).join("")}</ol>
