@@ -1,0 +1,22 @@
+{
+  "updated": "2026-12-23",
+  "exam": {
+    "name": "End-of-semester exams",
+    "date": "2027-01-20"
+  },
+  "courses": [
+    "maths",
+    "mechanics",
+    "chemistry",
+    "c",
+    "engtech",
+    "comm",
+    "digital"
+  ],
+  "log": [
+    {
+      "date": "2026-12-23",
+      "text": "First set. Seven courses, built from your lessons and lecture notes."
+    }
+  ]
+}

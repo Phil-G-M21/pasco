@@ -1,0 +1,171 @@
+{
+ "id": "maths",
+ "name": "Engineering Maths I",
+ "topics": [
+  {
+   "id": "cx-1", "name": "Complex numbers: basics and polar form", "status": "covered",
+   "notes": [
+    "i^{2} = −1. To divide, multiply top and bottom by the conjugate of the bottom.",
+    "Polar form: z = r(cos θ + i sin θ), written r∠θ, with r = √(a^{2} + b^{2}).",
+    "For the angle: find tan^{-1}(|b| / |a|) first, then place it in the right quadrant. Q2: 180° − α. Q3: α − 180°. Q4: −α.",
+    "On an axis, do not use tan. Read the angle off a sketch."
+   ],
+   "questions": [
+    {"id": "cx-1-01", "type": "number", "q": "Find the modulus of z = 3 + 4i.", "answer": 5, "check": "Math.hypot(3,4)", "why": ["r = √(3^{2} + 4^{2}) = √(9 + 16) = √25 = **5**"]},
+    {"id": "cx-1-02", "type": "mcq", "q": "Work out (2 + 3i)(1 − i).", "options": ["5 + i", "−1 + i", "5 − i", "2 − 3i"], "why": ["(2)(1) + (2)(−i) + (3i)(1) + (3i)(−i)", "= 2 − 2i + 3i − 3i^{2}", "= 2 + i − 3(−1)", "= 2 + i + 3 = **5 + i**"]},
+    {"id": "cx-1-03", "type": "mcq", "q": "Write [[3 + 2i // 1 − i]] in the form a + bi.", "options": ["[[1 // 2]] + [[5 // 2]]i", "[[5 // 2]] + [[1 // 2]]i", "1 + 5i", "[[1 // 2]] − [[5 // 2]]i"], "why": ["Multiply top and bottom by (1 + i).", "Top: (3 + 2i)(1 + i) = 3 + 3i + 2i + 2i^{2} = 1 + 5i", "Bottom: (1 − i)(1 + i) = 1 + 1 = 2", "= **[[1 // 2]] + [[5 // 2]]i**"]},
+    {"id": "cx-1-04", "type": "mcq", "q": "Simplify i^{15}.", "options": ["−i", "i", "1", "−1"], "why": ["Powers of i repeat every 4: i, −1, −i, 1.", "15 = 4 × 3 + 3, so i^{15} = i^{3} = **−i**"]},
+    {"id": "cx-1-05", "type": "mcq", "q": "z = −2 + 2i. The calculator step tan^{-1}(2/2) gives 45°. What is the argument of z?", "options": ["135° (3π/4)", "45° (π/4)", "225° (5π/4)", "−45° (−π/4)"], "why": ["Real part negative, imaginary part positive, so z is in Q2.", "Q2: 180° − 45° = **135°** (3π/4 rad)"]},
+    {"id": "cx-1-06", "type": "number", "q": "Find the argument of z = −1 + √3 i, in degrees.", "answer": 120, "unit": "°", "check": "Math.atan2(Math.sqrt(3),-1)*180/Math.PI", "why": ["tan^{-1}(√3 / 1) = 60°", "z is in Q2, so θ = 180° − 60° = **120°** (2π/3 rad)"]},
+    {"id": "cx-1-07", "type": "number", "q": "Find the principal argument of z = −1 − i, in degrees. (Between −180° and 180°.)", "answer": -135, "unit": "°", "check": "Math.atan2(-1,-1)*180/Math.PI", "why": ["tan^{-1}(1/1) = 45°", "Both parts are negative, so z is in Q3: θ = 45° − 180° = **−135°** (−3π/4 rad)"]},
+    {"id": "cx-1-08", "type": "number", "q": "Find the principal argument of z = −5i, in degrees.", "answer": -90, "unit": "°", "check": "Math.atan2(-5,0)*180/Math.PI", "why": ["The real part is 0, so tan^{-1}(b/a) would divide by zero.", "Sketch it: −5i is straight down the imaginary axis, so θ = **−90°** (−π/2 rad)"]}
+   ]
+  },
+  {
+   "id": "cx-2", "name": "Complex numbers: products, powers and De Moivre", "status": "covered",
+   "notes": [
+    "Multiply: multiply the moduli, add the angles. Divide: divide the moduli, subtract the angles.",
+    "De Moivre: (r∠θ)^{n} = r^{n}∠(nθ).",
+    "Rectangular to a big power: change to polar, use De Moivre, change back."
+   ],
+   "questions": [
+    {"id": "cx-2-01", "type": "mcq", "q": "To multiply two complex numbers in polar form, you", "options": ["multiply the moduli and add the angles", "add the moduli and multiply the angles", "multiply the moduli and multiply the angles", "add the moduli and add the angles"], "why": ["r_{1}∠θ_{1} × r_{2}∠θ_{2} = r_{1}r_{2}∠(θ_{1} + θ_{2})"]},
+    {"id": "cx-2-02", "type": "mcq", "q": "Work out (2∠30°)(5∠45°).", "options": ["10∠75°", "7∠75°", "10∠1350°", "10∠15°"], "why": ["Moduli: 2 × 5 = 10", "Angles: 30° + 45° = 75°", "**10∠75°** (5π/12 rad)"]},
+    {"id": "cx-2-03", "type": "number", "q": "Work out (6∠80°) ÷ (2∠20°). What is the angle of the answer, in degrees?", "answer": 60, "unit": "°", "check": "80-20", "why": ["Angles subtract: 80° − 20° = **60°** (π/3 rad)", "The full answer is 3∠60°."]},
+    {"id": "cx-2-04", "type": "number", "q": "Find (1 + i)^{8}.", "answer": 16, "check": "Math.pow(Math.SQRT2,8)*Math.cos(8*Math.PI/4)", "why": ["1 + i = √2∠45°", "(√2)^{8} = 2^{4} = 16", "8 × 45° = 360°, the same as 0°", "16∠0° = **16**"]},
+    {"id": "cx-2-05", "type": "number", "q": "Find (√3 + i)^{6}.", "answer": -64, "check": "Math.pow(2,6)*Math.cos(Math.PI)", "why": ["r = √(3 + 1) = 2 and θ = 30°", "2^{6} = 64", "6 × 30° = 180°", "64∠180° = 64(−1 + 0i) = **−64**"]},
+    {"id": "cx-2-06", "type": "number", "q": "Find the modulus of (3 + 4i)^{3}.", "answer": 125, "check": "Math.pow(5,3)", "why": ["The modulus of 3 + 4i is 5.", "Powers act on the modulus: 5^{3} = **125**. No need to expand the brackets."]},
+    {"id": "cx-2-07", "type": "mcq", "q": "Write 4∠120° in the form a + bi.", "options": ["−2 + 2√3 i", "2 + 2√3 i", "−2√3 + 2i", "−2 − 2√3 i"], "why": ["a = 4 cos 120° = 4 × (−[[1 // 2]]) = −2", "b = 4 sin 120° = 4 × [[√3 // 2]] = 2√3", "**−2 + 2√3 i**"]},
+    {"id": "cx-2-08", "type": "mcq", "q": "Write (2∠15°)^{4} in the form a + bi.", "options": ["8 + 8√3 i", "8√3 + 8i", "4 + 4√3 i", "16 + 16√3 i"], "why": ["2^{4} = 16 and 4 × 15° = 60°, so it is 16∠60°", "a = 16 cos 60° = 8", "b = 16 sin 60° = 8√3", "**8 + 8√3 i**"]}
+   ]
+  },
+  {
+   "id": "cx-3", "name": "Complex numbers: roots, regions and domains", "status": "covered",
+   "notes": [
+    "The nth roots of r∠θ: modulus r^{1/n}, angles [[θ + 360°k // n]] for k = 0, 1, ... n − 1.",
+    "The roots are equally spaced, 360°/n apart, on a circle.",
+    "|z − z_{0}| < R is an open disc, centre z_{0}, radius R.",
+    "**Open**: the boundary is not included. **Connected**: it is one piece. **Domain**: open and connected."
+   ],
+   "questions": [
+    {"id": "cx-3-01", "type": "number", "q": "The six 6th roots of a complex number are equally spaced around a circle. How many degrees apart are they?", "answer": 60, "unit": "°", "check": "360/6", "why": ["360° ÷ 6 = **60°** (π/3 rad)"]},
+    {"id": "cx-3-02", "type": "mcq", "q": "2 is one cube root of 8. Which of these is another?", "options": ["−1 + √3 i", "1 + √3 i", "−2", "2i"], "why": ["The roots are 2∠0°, 2∠120° and 2∠240°.", "2∠120° = 2(−[[1 // 2]] + [[√3 // 2]]i) = **−1 + √3 i**", "Watch out: 1 + √3 i is 2∠60°, and cubing it gives −8."]},
+    {"id": "cx-3-03", "type": "number", "q": "Solve z^{6} + 6 = 0. What is the angle of the first root (k = 0), in degrees?", "answer": 30, "unit": "°", "check": "180/6", "why": ["z^{6} = −6 = 6∠180°", "First root: 180° ÷ 6 = **30°** (π/6 rad)"]},
+    {"id": "cx-3-04", "type": "mcq", "q": "For z^{6} + 6 = 0, what is the modulus of every root?", "options": ["6^{1/6}", "6", "1", "36"], "why": ["Take the 6th root of the modulus of −6, which is 6. So r = **6^{1/6}** ≈ 1.348"]},
+    {"id": "cx-3-05", "type": "number", "q": "What do all the 5th roots of unity add up to?", "answer": 0, "check": "0", "why": ["For n ≥ 2, the nth roots of unity are evenly spread round the circle and cancel out. The sum is **0**."]},
+    {"id": "cx-3-06", "type": "mcq", "q": "|z − 2 + i| < 3 describes the inside of a circle with", "options": ["centre 2 − i, radius 3", "centre −2 + i, radius 3", "centre 2 + i, radius 3", "centre 2 − i, radius 9"], "why": ["Write it as |z − (2 − i)| < 3. The centre is what is being subtracted from z: **2 − i**."]},
+    {"id": "cx-3-07", "type": "number", "q": "|3z + 2 − i| < 18 is a disc. What is its radius?", "answer": 6, "check": "18/3", "why": ["Factor out the 3: 3|z + [[2 − i // 3]]| < 18", "Divide by 3: |z + [[2 − i // 3]]| < **6**"]},
+    {"id": "cx-3-08", "type": "mcq", "q": "A region is called a domain when it is", "options": ["open and connected", "closed and connected", "open and round", "closed and bounded"], "why": ["Both conditions are needed: open, and connected. Check them one at a time."]},
+    {"id": "cx-3-09", "type": "mcq", "q": "Is |z| ≤ 4 a domain?", "options": ["No, it is not open", "No, it is not connected", "Yes, it is one round piece", "Yes, it is bounded by a circle"], "why": ["The ≤ includes the boundary circle, so the region is not open. It is connected, but a domain needs both."]},
+    {"id": "cx-3-10", "type": "mcq", "q": "Is the ring 1 < |z| < 3 a domain?", "options": ["Yes, it is open and in one piece", "No, the hole means it is not connected", "No, both of its edges are included", "No, because it is not a full disc"], "why": ["Both edges are left out, so it is open. You can walk between any two points by going round the hole, so it is connected.", "Connected means one piece. It does not mean 'no holes'."]}
+   ]
+  },
+  {
+   "id": "fn-1", "name": "F1: Bounded and monotonic functions", "status": "covered",
+   "notes": [
+    "**Bounded** is about the outputs: there is a number M with |f(x)| ≤ M for every x.",
+    "**Monotonic**: only ever goes up, or only ever goes down, over the whole interval."
+   ],
+   "questions": [
+    {"id": "fn-1-01", "type": "mcq", "q": "When we say a function is bounded, what stays between two fixed numbers?", "options": ["The outputs, f(x)", "The inputs, x", "The slope of the graph", "The number of turning points"], "why": ["Bounded is about f(x), the outputs. sin x takes every input there is, but its outputs stay between −1 and 1."]},
+    {"id": "fn-1-02", "type": "mcq", "q": "Which of these is bounded for all the x it accepts?", "options": ["sin x", "x^{2}", "e^{x}", "ln x"], "why": ["sin x stays between −1 and 1. The others all grow without limit."]},
+    {"id": "fn-1-03", "type": "mcq", "q": "f(x) = −2x + 5 on all real numbers is", "options": ["monotonic decreasing", "monotonic increasing", "not monotonic", "bounded below by 5"], "why": ["The slope is −2 everywhere, so it only ever goes down."]},
+    {"id": "fn-1-04", "type": "mcq", "q": "Is f(x) = x^{2} monotonic on all real numbers?", "options": ["No, it falls and then rises", "Yes, it is always increasing", "Yes, it is always positive", "No, because it is unbounded"], "why": ["It decreases for x < 0 and increases for x > 0. It is monotonic only if you restrict it to one side."]},
+    {"id": "fn-1-05", "type": "mcq", "q": "What values does f(x) = 3 sin x + 1 stay between?", "options": ["−2 and 4", "−3 and 3", "−1 and 1", "−4 and 2"], "why": ["−1 ≤ sin x ≤ 1", "−3 ≤ 3 sin x ≤ 3", "−2 ≤ 3 sin x + 1 ≤ 4"]},
+    {"id": "fn-1-06", "type": "number", "q": "What is the largest value of f(x) = 5 − 2 cos x?", "answer": 7, "check": "5-2*(-1)", "why": ["You subtract 2 cos x, so f is largest when cos x is smallest: cos x = −1.", "5 − 2(−1) = 5 + 2 = **7**"]}
+   ]
+  },
+  {
+   "id": "fn-2", "name": "F2: Exponential, log, trig and inverse trig", "status": "covered",
+   "notes": [
+    "e^{a} × e^{b} = e^{a+b}. e^{x} is always positive. ln x undoes e^{x}, and ln 1 = 0.",
+    "ln a + ln b = ln(ab). ln a − ln b = ln(a/b). n ln a = ln(a^{n}).",
+    "csc = 1/sin, sec = 1/cos, cot = 1/tan. sin^{2}x + cos^{2}x = 1.",
+    "sin^{-1} gives −90° to 90°. cos^{-1} gives 0° to 180°. tan^{-1} gives between −90° and 90°.",
+    "sec^{-1}x = cos^{-1}(1/x), csc^{-1}x = sin^{-1}(1/x), cot^{-1}x = 90° − tan^{-1}x."
+   ],
+   "questions": [
+    {"id": "fn-2-01", "type": "number", "q": "Simplify e^{3 ln 2}.", "answer": 8, "check": "Math.exp(3*Math.log(2))", "why": ["3 ln 2 = ln(2^{3}) = ln 8", "e^{ln 8} = **8**"]},
+    {"id": "fn-2-02", "type": "number", "q": "Simplify ln(e^{4}) + ln 1.", "answer": 4, "check": "4+Math.log(1)", "why": ["ln(e^{4}) = 4, because ln undoes e", "ln 1 = 0", "4 + 0 = **4**"]},
+    {"id": "fn-2-03", "type": "mcq", "q": "Write ln 12 − ln 3 as a single log.", "options": ["ln 4", "ln 9", "ln 36", "4"], "why": ["ln a − ln b = ln(a/b), so ln(12/3) = **ln 4**"]},
+    {"id": "fn-2-04", "type": "mcq", "q": "Solve e^{2x} = 9.", "options": ["x = ln 3", "x = ln 9", "x = 2 ln 9", "x = 4.5"], "why": ["Take ln of both sides: 2x = ln 9", "ln 9 = ln(3^{2}) = 2 ln 3", "x = **ln 3**"]},
+    {"id": "fn-2-05", "type": "mcq", "q": "How many real solutions does e^{x} = −3 have?", "options": ["None", "One", "Two", "Infinitely many"], "why": ["e^{x} is always positive, whatever x is, so it can never equal −3."]},
+    {"id": "fn-2-06", "type": "mcq", "q": "What are csc 45° and sec 30°?", "options": ["√2 and [[2 // √3]]", "[[1 // √2]] and [[√3 // 2]]", "√2 and 2", "[[2 // √3]] and √2"], "why": ["csc 45° = 1 ÷ sin 45° = 1 ÷ [[1 // √2]] = √2", "sec 30° = 1 ÷ cos 30° = 1 ÷ [[√3 // 2]] = [[2 // √3]]"]},
+    {"id": "fn-2-07", "type": "number", "q": "cos x = [[5 // 13]] and x is in Q1. Find sin x. (A fraction is fine.)", "answer": 0.923076923, "answerText": "12/13", "check": "12/13", "why": ["sin^{2}x = 1 − cos^{2}x = 1 − [[25 // 169]] = [[144 // 169]]", "In Q1 sin is positive, so sin x = **[[12 // 13]]**"]},
+    {"id": "fn-2-08", "type": "number", "q": "Find cos^{-1}(−[[√3 // 2]]), in degrees.", "answer": 150, "unit": "°", "check": "Math.acos(-Math.sqrt(3)/2)*180/Math.PI", "why": ["cos 30° = [[√3 // 2]], so the basic angle is 30°.", "cos^{-1} answers between 0° and 180°, and a negative input lands in Q2.", "180° − 30° = **150°** (5π/6 rad)"]},
+    {"id": "fn-2-09", "type": "number", "q": "Find tan^{-1}(−1), in degrees.", "answer": -45, "unit": "°", "check": "Math.atan(-1)*180/Math.PI", "why": ["tan 45° = 1, and tan^{-1} answers between −90° and 90°.", "So tan^{-1}(−1) = **−45°** (−π/4 rad), not 135°."]},
+    {"id": "fn-2-10", "type": "number", "q": "Find sec^{-1}(2), in degrees.", "answer": 60, "unit": "°", "check": "Math.acos(1/2)*180/Math.PI", "why": ["sec^{-1}(2) = cos^{-1}([[1 // 2]]) = **60°** (π/3 rad)"]},
+    {"id": "fn-2-11", "type": "number", "q": "Find cot^{-1}(√3), in degrees.", "answer": 30, "unit": "°", "check": "90-Math.atan(Math.sqrt(3))*180/Math.PI", "why": ["cot^{-1}x = 90° − tan^{-1}x", "= 90° − 60° = **30°** (π/6 rad)"]}
+   ]
+  },
+  {
+   "id": "fn-3", "name": "F3: Hyperbolic and inverse hyperbolic", "status": "covered",
+   "notes": [
+    "sinh x = [[e^{x} − e^{−x} // 2]], cosh x = [[e^{x} + e^{−x} // 2]], tanh x = [[sinh x // cosh x]].",
+    "cosh^{2}x − sinh^{2}x = 1. 1 − tanh^{2}x = sech^{2}x. coth^{2}x − 1 = csch^{2}x.",
+    "sinh^{-1}x = ln(x + √(x^{2} + 1)) for all x. cosh^{-1}x = ln(x + √(x^{2} − 1)) for x ≥ 1.",
+    "tanh^{-1}x = [[1 // 2]] ln([[1 + x // 1 − x]]) for −1 < x < 1.",
+    "To solve: write with e^{x}, multiply by e^{x}, solve the quadratic in u = e^{x}, keep u > 0, then x = ln u."
+   ],
+   "questions": [
+    {"id": "fn-3-01", "type": "number", "q": "What is cosh 0?", "answer": 1, "check": "Math.cosh(0)", "why": ["cosh 0 = [[e^{0} + e^{0} // 2]] = [[1 + 1 // 2]] = **1**"]},
+    {"id": "fn-3-02", "type": "number", "q": "Find sinh(ln 3). (A fraction is fine.)", "answer": 1.33333333, "answerText": "4/3", "check": "Math.sinh(Math.log(3))", "why": ["e^{ln 3} = 3 and e^{−ln 3} = [[1 // 3]]", "sinh(ln 3) = (3 − [[1 // 3]]) ÷ 2 = [[8 // 3]] ÷ 2 = **[[4 // 3]]**"]},
+    {"id": "fn-3-03", "type": "number", "q": "Find tanh(ln 3). (A fraction is fine.)", "answer": 0.8, "answerText": "4/5", "check": "Math.tanh(Math.log(3))", "why": ["sinh(ln 3) = [[4 // 3]]", "cosh(ln 3) = (3 + [[1 // 3]]) ÷ 2 = [[5 // 3]]", "tanh(ln 3) = [[4 // 3]] ÷ [[5 // 3]] = **[[4 // 5]]**"]},
+    {"id": "fn-3-04", "type": "mcq", "q": "Which identity is correct?", "options": ["cosh^{2}x − sinh^{2}x = 1", "cosh^{2}x + sinh^{2}x = 1", "sinh^{2}x − cosh^{2}x = 1", "cosh^{2}x − sinh^{2}x = 0"], "why": ["Quick check with x = 0: 1^{2} − 0^{2} = 1."]},
+    {"id": "fn-3-05", "type": "mcq", "q": "1 − tanh^{2}x equals", "options": ["sech^{2}x", "csch^{2}x", "coth^{2}x", "−sech^{2}x"], "why": ["Divide every term of cosh^{2}x − sinh^{2}x = 1 by cosh^{2}x."]},
+    {"id": "fn-3-06", "type": "mcq", "q": "Solve cosh x = [[5 // 3]].", "options": ["x = ln 3 or x = −ln 3", "x = ln 3 only", "x = ln 5 or x = −ln 5", "x = 3 or x = [[1 // 3]]"], "why": ["e^{x} + e^{−x} = [[10 // 3]]", "Let u = e^{x}: 3u^{2} − 10u + 3 = 0", "(3u − 1)(u − 3) = 0, so u = 3 or u = [[1 // 3]]", "Both are positive, so keep both: x = ln 3 or x = ln([[1 // 3]]) = −ln 3", "Makes sense, because cosh is even."]},
+    {"id": "fn-3-07", "type": "mcq", "q": "Use the ln formula to find sinh^{-1}([[4 // 3]]).", "options": ["ln 3", "ln 4", "ln [[5 // 3]]", "ln 9"], "why": ["= ln([[4 // 3]] + √([[16 // 9]] + 1))", "= ln([[4 // 3]] + √([[25 // 9]]))", "= ln([[4 // 3]] + [[5 // 3]]) = ln([[9 // 3]]) = **ln 3**"]},
+    {"id": "fn-3-08", "type": "mcq", "q": "For which x does cosh^{-1}x exist?", "options": ["x ≥ 1", "all x", "−1 < x < 1", "x > 0"], "why": ["cosh is never less than 1, so there is nothing to undo below 1."]},
+    {"id": "fn-3-09", "type": "number", "q": "Find tanh^{-1}([[3 // 5]]) to 3 decimal places.", "answer": 0.693, "tol": 0.005, "check": "Math.atanh(0.6)", "why": ["= [[1 // 2]] ln([[1 + 3/5 // 1 − 3/5]])", "= [[1 // 2]] ln([[8/5 // 2/5]]) = [[1 // 2]] ln 4", "= ln 2 ≈ **0.693**"]},
+    {"id": "fn-3-10", "type": "mcq", "q": "In trig, cos 2x = cos^{2}x − sin^{2}x. Use Osborn's rule to get cosh 2x.", "options": ["cosh^{2}x + sinh^{2}x", "cosh^{2}x − sinh^{2}x", "2 sinh x cosh x", "1 − 2 sinh^{2}x"], "why": ["Swap cos for cosh and sin for sinh, then flip the sign of the term with two sines multiplied. The minus becomes a plus."]},
+    {"id": "fn-3-11", "type": "written", "q": "Prove that cosh(−x) = cosh x.", "answer": ["Replace x with −x in the definition:", "cosh(−x) = [[e^{−x} + e^{−(−x)} // 2]]", "= [[e^{−x} + e^{x} // 2]]", "= [[e^{x} + e^{−x} // 2]]", "= cosh x"], "why": ["Start from the definition and write every line. This makes cosh an even function."]},
+    {"id": "fn-3-12", "type": "written", "q": "Prove that cosh^{2}x − sinh^{2}x = 1.", "answer": ["cosh^{2}x = [[(e^{x} + e^{−x})^{2} // 4]] = [[e^{2x} + 2 + e^{−2x} // 4]]", "sinh^{2}x = [[(e^{x} − e^{−x})^{2} // 4]] = [[e^{2x} − 2 + e^{−2x} // 4]]", "Subtract: [[(e^{2x} + 2 + e^{−2x}) − (e^{2x} − 2 + e^{−2x}) // 4]]", "= [[2 + 2 // 4]] = [[4 // 4]] = 1"], "why": ["The step to show clearly is e^{x} × e^{−x} = e^{0} = 1. That is where the 2 comes from."]}
+   ]
+  },
+  {
+   "id": "lim-1", "name": "L1: Limits by substitution", "status": "covered",
+   "notes": [
+    "First thing to try, always: put the number in.",
+    "If you get a normal number, that is the limit.",
+    "If you get [[0 // 0]], that is not an answer. It means more work is needed (lesson L2)."
+   ],
+   "questions": [
+    {"id": "lim-1-01", "type": "number", "q": "Find the limit of x^{2} + 3x − 1 as x → 2.", "answer": 9, "check": "4+6-1", "why": ["(2)^{2} + 3(2) − 1", "= 4 + 6 − 1 = **9**"]},
+    {"id": "lim-1-02", "type": "number", "q": "Find the limit of [[x^{2} + 1 // x − 1]] as x → 3.", "answer": 5, "check": "10/2", "why": ["Top: 9 + 1 = 10", "Bottom: 3 − 1 = 2", "10 ÷ 2 = **5**"]},
+    {"id": "lim-1-03", "type": "number", "q": "Find the limit of 2x^{3} + 5 as x → −1.", "answer": 3, "check": "2*Math.pow(-1,3)+5", "why": ["(−1)^{3} = −1", "2(−1) + 5 = −2 + 5 = **3**"]},
+    {"id": "lim-1-04", "type": "number", "q": "Find the limit of cos x + e^{x} as x → 0.", "answer": 2, "check": "Math.cos(0)+Math.exp(0)", "why": ["cos 0 = 1 and e^{0} = 1", "1 + 1 = **2**"]},
+    {"id": "lim-1-05", "type": "mcq", "q": "You substitute and get [[0 // 0]]. What does that tell you?", "options": ["You need another method", "The limit is 0", "The limit is 1", "The limit does not exist"], "why": ["[[0 // 0]] is undecided. The limit may well exist. Factorise or rationalise first, then substitute again."]}
+   ]
+  },
+  {
+   "id": "lim-2", "name": "L2: Limits that give 0/0", "status": "soon",
+   "notes": [],
+   "questions": []
+  },
+  {
+   "id": "lim-3", "name": "L3 to L5: Infinity, one-sided and special limits", "status": "soon",
+   "notes": [],
+   "questions": []
+  },
+  {
+   "id": "cont", "name": "Continuity", "status": "soon",
+   "notes": [],
+   "questions": []
+  },
+  {
+   "id": "diff", "name": "Differentiation", "status": "soon",
+   "notes": [],
+   "questions": []
+  },
+  {
+   "id": "pdiff", "name": "Partial differentiation", "status": "soon",
+   "notes": [],
+   "questions": []
+  },
+  {
+   "id": "int", "name": "Integration", "status": "soon",
+   "notes": [],
+   "questions": []
+  }
+ ]
+}

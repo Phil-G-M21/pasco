@@ -1,0 +1,146 @@
+{
+ "id": "comm",
+ "name": "Communication Skills",
+ "topics": [
+  {
+   "id": "cm-1", "name": "Communication: meaning, elements and models", "status": "covered",
+   "notes": [
+    "Communication: a process of sharing information and interpreting meaning between two or more people, for a purpose, with feedback.",
+    "Four skills: listening, speaking, reading, writing. Dimensions: verbal, non-verbal, written, visual.",
+    "Elements: sender (source), encoding, message, channel, decoding, receiver, feedback, noise, context.",
+    "Models: **linear** (one way), **interactive** (give and take, with feedback), **transactional** (both people send and receive at once, and it changes over time).",
+    "Values (Wood, 2015): personal identity and health, relationship, professional, cultural."
+   ],
+   "questions": [
+    {"id": "cm-1-01", "type": "mcq", "q": "Which is the best definition of communication?", "options": ["Sharing information and interpreting meaning for feedback", "Speaking clearly and loudly to a large group", "Sending a message, whether or not it is received", "Writing a report that follows a set format"], "why": ["Look for three things in a definition: a process, shared information or meaning, and a response."]},
+    {"id": "cm-1-02", "type": "mcq", "q": "What are the four key language skills?", "options": ["Listening, speaking, reading, writing", "Thinking, speaking, reading, typing", "Listening, watching, reading, drawing", "Speaking, writing, editing, presenting"], "why": ["The slides call them the four cardinal functions of language."]},
+    {"id": "cm-1-03", "type": "mcq", "q": "You turn an idea in your head into words. This is called", "options": ["encoding", "decoding", "feedback", "noise"], "why": ["The sender encodes. The receiver decodes, turning the words back into meaning."]},
+    {"id": "cm-1-04", "type": "mcq", "q": "You explain a circuit to a friend on WhatsApp. What is WhatsApp?", "options": ["The channel", "The message", "The receiver", "The feedback"], "why": ["The channel is the medium that carries the message."]},
+    {"id": "cm-1-05", "type": "mcq", "q": "A friend replies \"I get it now\" after your explanation. That reply is", "options": ["feedback", "encoding", "noise", "context"], "why": ["Feedback is the receiver's response. It tells the sender whether the message worked."]},
+    {"id": "cm-1-06", "type": "mcq", "q": "A radio announcement with no way to reply fits which model?", "options": ["Linear", "Interactive", "Transactional", "Circular"], "why": ["Linear is one way: sender to receiver."]},
+    {"id": "cm-1-07", "type": "mcq", "q": "In which model do both people send and receive at the same time?", "options": ["Transactional", "Linear", "Interactive", "Written"], "why": ["In the interactive model they take turns. In the transactional model both are doing both, and it changes over time."]},
+    {"id": "cm-1-08", "type": "mcq", "q": "A road sign with a picture of a bend is which dimension of communication?", "options": ["Visual", "Verbal", "Written", "Spoken"], "why": ["It uses an image. Your tone and body language would be non-verbal."]},
+    {"id": "cm-1-09", "type": "written", "q": "List the elements of communication and say what each one does.", "answer": ["Sender (source): starts the message", "Encoding: turning the idea into words or signs", "Message: the information itself", "Channel: the medium that carries it", "Decoding: working out the meaning", "Receiver: the person it is meant for", "Feedback: the response", "Noise: anything that disturbs it"], "why": ["If the question asks for a diagram, draw them in this order with feedback going back to the sender."]},
+    {"id": "cm-1-10", "type": "written", "q": "Explain the three models of communication, with one example of each.", "answer": ["**Linear**: one way, no feedback. Example: a radio announcement.", "**Interactive**: give and take, with feedback. Example: exchanging emails with a lecturer.", "**Transactional**: both people send and receive at once, and it changes over time. Example: a face-to-face conversation."], "why": ["The examples are yours to choose. The learning outcome asks for practical examples, so always give one."]}
+   ]
+  },
+  {
+   "id": "cm-2", "name": "Barriers to communication", "status": "covered",
+   "notes": [
+    "A barrier is anything that badly affects one of the elements of communication.",
+    "**Physical**: the environment (distance, noise, power failure, equipment, and hunger or illness on your slide). **Psychological**: state of mind (anger, sadness).",
+    "**Language**: the code is not shared. **Transmission**: the channel itself causes the problem. **Prejudice**: negative attitudes to some people. **Physiological**: a condition of the body that makes communicating hard.",
+    "Others listed: cultural, perceptual, organisational, attitudinal, technological, emotional, semantic, filtering."
+   ],
+   "questions": [
+    {"id": "cm-2-01", "type": "mcq", "q": "The lights go off and the projector dies in the middle of a lecture. Which barrier?", "options": ["Physical", "Psychological", "Language", "Prejudice"], "why": ["Physical barriers come from the environment. Power failure is one of the examples on the slide."]},
+    {"id": "cm-2-02", "type": "mcq", "q": "You are too angry to take in what your friend is saying. Which barrier?", "options": ["Psychological", "Physical", "Physiological", "Language"], "why": ["It is about your state of mind."]},
+    {"id": "cm-2-03", "type": "mcq", "q": "A lecturer speaks French to a class that knows only English. Which barrier?", "options": ["Language", "Physical", "Prejudice", "Transmission"], "why": ["The code is not known to both sender and receiver."]},
+    {"id": "cm-2-04", "type": "mcq", "q": "A student ignores good advice because of where the speaker comes from. Which barrier?", "options": ["Prejudice", "Physical", "Transmission", "Physiological"], "why": ["A negative attitude towards some people."]},
+    {"id": "cm-2-05", "type": "mcq", "q": "A person has hearing loss and misses part of the talk. Which barrier?", "options": ["Physiological", "Psychological", "Prejudice", "Language"], "why": ["Physiological is about the body. Psychological is about the mind. The two are easy to mix up in an exam."]},
+    {"id": "cm-2-06", "type": "mcq", "q": "A team member hides bad news from the boss and reports only the good part. This is", "options": ["filtering", "encoding", "feedback", "a semantic barrier"], "why": ["Filtering means changing or holding back information before passing it on."]},
+    {"id": "cm-2-07", "type": "mcq", "q": "\"Bring the mouse\" gets you a computer mouse when you meant the animal. Which barrier?", "options": ["Semantic", "Physical", "Organisational", "Emotional"], "why": ["Semantic barriers come from words with more than one meaning."]},
+    {"id": "cm-2-08", "type": "written", "q": "Explain four barriers to effective communication, with an example of each.", "answer": ["Any four, for example:", "Physical: noise from a generator during a lecture", "Psychological: being too upset to concentrate", "Language: the speaker uses a language you do not know", "Prejudice: refusing to listen because of who is speaking", "Physiological: hearing loss", "Transmission: a bad phone line"], "why": ["Name it, explain it in one line, then give the example."]}
+   ]
+  },
+  {
+   "id": "cm-3", "name": "Hearing and listening", "status": "covered",
+   "notes": [
+    "**Hearing**: involuntary, physiological, non-selective, passive. **Listening**: voluntary, cognitive, selective, active.",
+    "Kinds of listening: active, critical, empathic.",
+    "Stages: receiving, understanding, evaluating, remembering, responding.",
+    "Non-listening: pseudo-listening (pretending), selective (only parts), defensive (hearing attacks that are not there), ambushing (listening to attack), monopolising (turning it back to yourself)."
+   ],
+   "questions": [
+    {"id": "cm-3-01", "type": "mcq", "q": "Which word describes hearing but not listening?", "options": ["Involuntary", "Active", "Selective", "Cognitive"], "why": ["Hearing just happens. The other three describe listening."]},
+    {"id": "cm-3-02", "type": "mcq", "q": "A car horn sounds down the street and you notice it without trying. This is", "options": ["hearing", "active listening", "critical listening", "empathic listening"], "why": ["No effort and no choice. It is the example on your slide."]},
+    {"id": "cm-3-03", "type": "mcq", "q": "What is the correct order of the listening process?", "options": ["Receiving, understanding, evaluating, remembering, responding", "Receiving, responding, understanding, remembering, evaluating", "Understanding, receiving, evaluating, responding, remembering", "Evaluating, receiving, remembering, understanding, responding"], "why": ["You have to receive it before you understand it, and responding comes last."]},
+    {"id": "cm-3-04", "type": "mcq", "q": "A friend tells you about a hard day and you try to feel what they feel. Which kind of listening?", "options": ["Empathic", "Critical", "Selective", "Pseudo-listening"], "why": ["Empathic is about feelings. Critical is about judging whether something is true or sound."]},
+    {"id": "cm-3-05", "type": "mcq", "q": "You check whether the claims in an advert are actually true. Which kind of listening?", "options": ["Critical", "Empathic", "Defensive", "Pseudo-listening"], "why": ["You are evaluating the message, not just taking it in."]},
+    {"id": "cm-3-06", "type": "mcq", "q": "A student nods all through the lecture but is thinking about football. This is", "options": ["pseudo-listening", "ambushing", "monopolising", "critical listening"], "why": ["Pseudo means false. They look like they are listening."]},
+    {"id": "cm-3-07", "type": "mcq", "q": "Someone listens closely only to find something to attack you with. This is", "options": ["ambushing", "monopolising", "pseudo-listening", "empathic listening"], "why": ["The attention is real, but the purpose is to attack."]},
+    {"id": "cm-3-08", "type": "mcq", "q": "Every time you speak, your friend turns the talk back to himself. This is", "options": ["monopolising", "ambushing", "defensive listening", "active listening"], "why": ["He takes over the conversation."]},
+    {"id": "cm-3-09", "type": "written", "q": "Give three differences between hearing and listening.", "answer": ["Hearing is involuntary, listening is voluntary", "Hearing is physiological (ears), listening is cognitive (brain and understanding)", "Hearing is non-selective, listening is selective", "Also: hearing is passive, listening is active"], "why": ["Write them side by side in a table with two columns."]}
+   ]
+  },
+  {
+   "id": "cm-4", "name": "Group and team communication", "status": "covered",
+   "notes": [
+    "Definition: a systematic process of exchanging and interpreting information among people who form a group or team.",
+    "Four forms (Wood): **task** (the work), **procedural** (organising it), **climate** (relationships and mood), **egocentric** (about self, harms the group).",
+    "Leadership: **democratic** (shared decisions), **autocratic** (leader decides alone), **laissez-faire** (leader leaves the group to it).",
+    "Strengths: resources, creativity, thoroughness, commitment. Limits: time, social loafing, pressure to conform."
+   ],
+   "questions": [
+    {"id": "cm-4-01", "type": "mcq", "q": "\"Let us vote on the title, then move to section two.\" Which form of group communication?", "options": ["Procedural", "Task", "Climate", "Egocentric"], "why": ["It organises how the group works and keeps it on track."]},
+    {"id": "cm-4-02", "type": "mcq", "q": "\"I tested the sensor and it reads 2 degrees too high.\" Which form?", "options": ["Task", "Procedural", "Climate", "Egocentric"], "why": ["It gives information about the work itself."]},
+    {"id": "cm-4-03", "type": "mcq", "q": "\"Good point, Ama. Let us hear from Kojo too.\" Which form?", "options": ["Climate", "Task", "Egocentric", "Procedural"], "why": ["It builds a good atmosphere and brings people in."]},
+    {"id": "cm-4-04", "type": "mcq", "q": "\"My idea is the only good one here. Stop wasting my time.\" Which form?", "options": ["Egocentric", "Climate", "Task", "Procedural"], "why": ["It is about the speaker, and it damages the group."]},
+    {"id": "cm-4-05", "type": "mcq", "q": "The leader makes every decision alone and gives orders. Which style?", "options": ["Autocratic", "Democratic", "Laissez-faire", "Participative"], "why": ["Participative is another name for democratic."]},
+    {"id": "cm-4-06", "type": "mcq", "q": "The leader says \"do whatever you feel is right\" and steps back. Which style?", "options": ["Laissez-faire", "Autocratic", "Democratic", "Procedural"], "why": ["Laissez-faire is French for \"let them do\"."]},
+    {"id": "cm-4-07", "type": "mcq", "q": "One member does nothing because he expects the others to carry him. This is called", "options": ["social loafing", "conformity", "commitment", "climate communication"], "why": ["It is one of the limitations of groups on the slide."]},
+    {"id": "cm-4-08", "type": "written", "q": "State two strengths and two limitations of working in groups.", "answer": ["Strengths, any two: more resources, creativity, thoroughness, commitment", "Limitations, any two: takes more time, social loafing, pressure to conform"], "why": ["Add a short reason to each. For example: more thorough, because members catch mistakes others miss."]}
+   ]
+  },
+  {
+   "id": "cm-5", "name": "Parts of speech", "status": "covered",
+   "notes": [
+    "Parts of speech: classes of words based on their **form and function** in a sentence.",
+    "The eight: noun, pronoun, verb, adverb, adjective, preposition, conjunction, interjection.",
+    "**Open** classes take new words and can change class: nouns, verbs, adjectives, adverbs. **Closed** classes do not: prepositions, conjunctions, pronouns.",
+    "The same word can be a different part of speech in another sentence. Look at what it is doing."
+   ],
+   "questions": [
+    {"id": "cm-5-01", "type": "mcq", "q": "Words are put into parts of speech according to their", "options": ["form and function", "length and spelling", "age and origin", "sound and rhythm"], "why": ["Quagie (2012): classification based on forms and functions in a sentence."]},
+    {"id": "cm-5-02", "type": "mcq", "q": "In \"The engineer **quickly** fixed the router\", what is \"quickly\"?", "options": ["Adverb", "Adjective", "Verb", "Noun"], "why": ["It tells you how she fixed it, so it describes the verb."]},
+    {"id": "cm-5-03", "type": "mcq", "q": "In \"We **test** every board\", what is \"test\"?", "options": ["Verb", "Noun", "Adjective", "Adverb"], "why": ["It is the action. In \"the test was hard\" the same word is a noun."]},
+    {"id": "cm-5-04", "type": "mcq", "q": "Which group contains only closed parts of speech?", "options": ["Prepositions and conjunctions", "Nouns and verbs", "Adjectives and nouns", "Verbs and adverbs"], "why": ["Closed classes hardly ever get new words. Open ones do: think of \"google\" becoming a verb."]},
+    {"id": "cm-5-05", "type": "mcq", "q": "In \"She left **because** it was late\", what is \"because\"?", "options": ["Conjunction", "Preposition", "Adverb", "Pronoun"], "why": ["It joins two clauses."]},
+    {"id": "cm-5-06", "type": "mcq", "q": "Which of these is a complex preposition?", "options": ["in front of", "under", "and", "quickly"], "why": ["Simple prepositions are one word (under). Complex ones use more than one (in front of, because of)."]},
+    {"id": "cm-5-07", "type": "mcq", "q": "In \"**Wow**, it finally compiled!\", what is \"Wow\"?", "options": ["Interjection", "Adjective", "Verb", "Conjunction"], "why": ["It shows sudden feeling and is not joined to the grammar of the sentence."]},
+    {"id": "cm-5-08", "type": "mcq", "q": "In \"The **faulty** wire caused the problem\", what is \"faulty\"?", "options": ["Adjective", "Noun", "Adverb", "Verb"], "why": ["It describes the noun wire."]}
+   ]
+  },
+  {
+   "id": "cm-6", "name": "Sentences and fragments", "status": "covered",
+   "notes": [
+    "A sentence is a set of words that makes complete sense. It has a **subject** (theme) and a **predicate** (rheme).",
+    "**Simple**: one main clause. **Compound**: two main clauses. **Complex**: main clause + dependent clause. **Compound-complex**: two main clauses + a dependent clause.",
+    "**Fragment**: an incomplete sentence. Types: dependent clause, subject, verb/auxiliary verb, afterthought, to-infinitive, noun phrase.",
+    "To fix one: study the structure, find what is missing, put it in."
+   ],
+   "questions": [
+    {"id": "cm-6-01", "type": "mcq", "q": "\"The boy eats all the food.\" What type of sentence is this?", "options": ["Simple", "Compound", "Complex", "Compound-complex"], "why": ["One subject, one verb, one complete idea."]},
+    {"id": "cm-6-02", "type": "mcq", "q": "\"Adisa wakes up early; she completes her assignment.\" What type of sentence is this?", "options": ["Compound", "Simple", "Complex", "Compound-complex"], "why": ["Two main clauses joined by a semicolon. Each one could stand alone."]},
+    {"id": "cm-6-03", "type": "mcq", "q": "\"I could not play the game because I was sick.\" What type of sentence is this?", "options": ["Complex", "Compound", "Simple", "Compound-complex"], "why": ["\"Because I was sick\" cannot stand alone, so it is a dependent clause."]},
+    {"id": "cm-6-04", "type": "mcq", "q": "\"When the bell rang, we left, but Kofi stayed.\" What type of sentence is this?", "options": ["Compound-complex", "Compound", "Complex", "Simple"], "why": ["Two main clauses (we left, Kofi stayed) and one dependent clause (when the bell rang)."]},
+    {"id": "cm-6-05", "type": "mcq", "q": "Which of these is a fragment?", "options": ["Because the network was down.", "The network was down.", "The network failed, so we left.", "Close the door."], "why": ["\"Because\" makes the reader wait for more. \"Close the door\" is complete: the subject \"you\" is understood."]},
+    {"id": "cm-6-06", "type": "mcq", "q": "\"To pass the exam.\" What kind of fragment is this?", "options": ["To-infinitive", "Subject", "Dependent clause", "Noun phrase"], "why": ["Fix: \"I study every day to pass the exam.\""]},
+    {"id": "cm-6-07", "type": "mcq", "q": "\"The students waiting outside the lab.\" What is missing?", "options": ["An auxiliary verb", "A subject", "A noun phrase", "A conjunction"], "why": ["Fix: \"The students **are** waiting outside the lab.\""]},
+    {"id": "cm-6-08", "type": "mcq", "q": "\"The tall man in the white lab coat.\" What kind of fragment is this?", "options": ["Noun phrase", "To-infinitive", "Dependent clause", "Afterthought"], "why": ["It names someone, but says nothing about him. There is no verb."]},
+    {"id": "cm-6-09", "type": "mcq", "q": "\"I like all my courses. Especially the practical ones.\" What is the second part?", "options": ["An afterthought fragment", "A complete simple sentence", "A dependent clause fragment", "A compound sentence"], "why": ["Fix: join it with a comma. \"I like all my courses, especially the practical ones.\""]},
+    {"id": "cm-6-10", "type": "written", "q": "Turn this fragment into a complete sentence and say what was missing: \"Fixed the router yesterday.\"", "answer": ["Example: \"**My brother** fixed the router yesterday.\"", "What was missing: the subject. Nobody is named as doing the action."], "why": ["Any sensible subject is fine."]}
+   ]
+  },
+  {
+   "id": "cm-7", "name": "Punctuation", "status": "covered",
+   "notes": [
+    "Punctuation marks are writing conventions and symbols that add meaning and show how to read a text. Two groups: external and internal.",
+    "Comma after an opening phrase. Semicolon between two main clauses. Colon before a list or explanation.",
+    "Apostrophe: one student's book, two students' books, it's = it is, its = belonging to it.",
+    "Why it matters: shows sentence structure, separates ideas, makes meaning clear, carries tone, avoids misreading, supports formal writing."
+   ],
+   "questions": [
+    {"id": "cm-7-01", "type": "mcq", "q": "Which sentence is correct?", "options": ["The robot lost its wheel.", "The robot lost it's wheel.", "The robot lost its' wheel.", "The robot lost its wheel's."], "why": ["It's always means it is. \"The robot lost it is wheel\" makes no sense."]},
+    {"id": "cm-7-02", "type": "mcq", "q": "One laptop belongs to one student. Which is correct?", "options": ["the student's laptop", "the students laptop", "the students' laptop", "the student laptop's"], "why": ["One owner: add 's. With many students it is students'."]},
+    {"id": "cm-7-03", "type": "mcq", "q": "Which sentence uses the semicolon correctly?", "options": ["It rained all night; the road was flooded.", "It rained; all night the road was flooded.", "Because it rained; the road was flooded.", "We need; wire, solder and a board."], "why": ["Both sides must be able to stand alone as sentences."]},
+    {"id": "cm-7-04", "type": "mcq", "q": "Which sentence uses the colon correctly?", "options": ["Bring three things: a pen, a ruler and a calculator.", "Bring: a pen, a ruler and a calculator.", "Bring three: things a pen, a ruler and a calculator.", "Bring three things a pen: a ruler and a calculator."], "why": ["What comes before the colon should be complete on its own."]},
+    {"id": "cm-7-05", "type": "mcq", "q": "Which sentence needs a comma, and has it in the right place?", "options": ["After the lecture, we went to the lab.", "After, the lecture we went to the lab.", "After the, lecture we went to the lab.", "After the lecture we, went to the lab."], "why": ["Put the comma after an opening phrase."]},
+    {"id": "cm-7-06", "type": "mcq", "q": "Which one is punctuated correctly?", "options": ["\"Where is the lab?\" she asked.", "\"Where is the lab\" she asked?", "\"Where is the lab,\" she asked?", "Where is the lab? \"she asked.\""], "why": ["The question mark belongs to the words she said, so it goes inside the quotation marks."]},
+    {"id": "cm-7-07", "type": "mcq", "q": "Which sentence uses capital letters correctly?", "options": ["We met Dr Mensah in Accra on Monday.", "We met dr Mensah in accra on Monday.", "We met Dr mensah in Accra on monday.", "we met Dr Mensah in Accra on Monday."], "why": ["Names, titles, places, days and the first word all take capitals."]},
+    {"id": "cm-7-08", "type": "written", "q": "Punctuate this: the test is on monday isnt it bring your id card a pen and a calculator phones are not allowed", "answer": ["The test is on Monday, isn't it? Bring your ID card, a pen and a calculator. Phones are not allowed."], "why": ["Check: capital M in Monday, comma before isn't it, apostrophe in isn't, question mark, commas in the list, and a full stop before Phones."]},
+    {"id": "cm-7-09", "type": "written", "q": "Give four reasons why punctuation matters in writing.", "answer": ["Any four:", "It shows sentence structure", "It separates ideas", "It makes meaning clear", "It conveys tone and emotion", "It avoids misinterpretation", "It supports formal and academic writing"], "why": ["These are the six points on the slide."]}
+   ]
+  }
+ ]
+}

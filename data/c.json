@@ -1,0 +1,159 @@
+{
+ "id": "c",
+ "name": "C Programming",
+ "topics": [
+  {
+   "id": "c-0", "name": "Chapter 1: Microcomputer systems", "status": "covered",
+   "notes": [
+    "n bits can hold 2^{n} values. 1 byte = 8 bits = 256 values. One hex digit = 4 bits.",
+    "CPU parts: ALU, control unit, registers, clock. Cycle: fetch, decode, execute.",
+    "PC holds the address of the next instruction. IR holds the instruction being decoded.",
+    "Address bus is one way (CPU outwards). Data bus and control bus go both ways.",
+    "Build stages: preprocess, compile, assemble, link. Then the OS loads it into RAM."
+   ],
+   "questions": [
+    {"id": "c-0-01", "type": "text", "q": "Convert 45 to binary.", "answer": "101101", "why": ["45 ÷ 2 = 22 r 1", "22 ÷ 2 = 11 r 0", "11 ÷ 2 = 5 r 1", "5 ÷ 2 = 2 r 1", "2 ÷ 2 = 1 r 0", "1 ÷ 2 = 0 r 1", "Read the remainders from bottom to top: **101101**"], "accept": ["00101101"]},
+    {"id": "c-0-02", "type": "text", "q": "Convert binary 1011 0110 to hexadecimal.", "answer": "B6", "why": ["Group in fours: 1011 = 11 = B, and 0110 = 6", "**B6**, written 0xB6 in C"]},
+    {"id": "c-0-03", "type": "number", "q": "Convert 0x3C to decimal.", "answer": 60, "check": "0x3C", "why": ["3 × 16 = 48", "C = 12", "48 + 12 = **60**"], "tol": 0},
+    {"id": "c-0-04", "type": "number", "q": "How many different values can 10 bits represent?", "answer": 1024, "check": "Math.pow(2,10)", "why": ["2^{10} = **1024**"], "tol": 0},
+    {"id": "c-0-05", "type": "number", "q": "A computer has a 20-bit address bus and each location holds one byte. What is the most memory it can have, in MB?", "answer": 1, "check": "Math.pow(2,20)/1024/1024", "why": ["2^{20} = 1 048 576 locations", "1 048 576 bytes = 1024 KB = **1 MB**"], "unit": "MB"},
+    {"id": "c-0-06", "type": "mcq", "q": "Which of these is a microcontroller?", "options": ["ESP32", "Intel Core i5", "AMD Ryzen", "Apple M-series"], "why": ["A microcontroller has the CPU, memory and I/O on one chip. The other three are microprocessors."]},
+    {"id": "c-0-07", "type": "mcq", "q": "Which part of the CPU does arithmetic and comparisons?", "options": ["ALU", "Control unit", "Program counter", "Clock"], "why": ["ALU = Arithmetic Logic Unit. The control unit decodes instructions and sends signals."]},
+    {"id": "c-0-08", "type": "mcq", "q": "What does the Program Counter (PC) hold?", "options": ["The address of the next instruction", "The instruction being decoded now", "The result of the last calculation", "The number of programs running"], "why": ["The instruction being decoded is in the Instruction Register (IR)."]},
+    {"id": "c-0-09", "type": "mcq", "q": "Which bus is one way only?", "options": ["Address bus", "Data bus", "Control bus", "All three"], "why": ["Only the CPU sends addresses, so they travel outwards from it. Data has to go both ways, for reading and writing."]},
+    {"id": "c-0-10", "type": "mcq", "q": "What happens to the contents of RAM when the power goes off?", "options": ["They are lost", "They are kept", "They move to the ROM", "They are saved to disk"], "why": ["RAM is volatile. ROM and Flash are non-volatile."]},
+    {"id": "c-0-11", "type": "mcq", "q": "What is the correct order of the instruction cycle?", "options": ["Fetch, decode, execute", "Decode, fetch, execute", "Fetch, execute, decode", "Execute, fetch, decode"], "why": ["You cannot work out what an instruction means before you have fetched it."]},
+    {"id": "c-0-12", "type": "mcq", "q": "What is the difference between polling and an interrupt?", "options": ["With an interrupt, the device signals the CPU", "With polling, the device signals the CPU", "Polling works only on microcontrollers", "An interrupt turns the CPU off"], "why": ["Polling: the CPU keeps asking each device. Interrupt: the device tells the CPU when it needs service."]},
+    {"id": "c-0-13", "type": "mcq", "q": "Which build stage deals with `#include <stdio.h>`?", "options": ["Preprocessing", "Compilation", "Assembly", "Linking"], "why": ["Every line that starts with # is handled by the preprocessor."]},
+    {"id": "c-0-14", "type": "mcq", "q": "You leave out a semicolon. Which build stage reports the error?", "options": ["Compilation", "Preprocessing", "Assembly", "Linking"], "why": ["Syntax errors are caught when C is translated to assembly."]},
+    {"id": "c-0-15", "type": "mcq", "q": "What does the linker do?", "options": ["Joins your code with library code such as printf", "Turns assembly language into machine code", "Removes the comments from your source file", "Copies the program from disk into RAM"], "why": ["Assembler makes the .o file, preprocessor removes comments, and the OS loader copies the program into RAM."]},
+    {"id": "c-0-16", "type": "mcq", "q": "What is the stored-program concept?", "options": ["Instructions are kept in memory, just like data", "Programs are always kept on the hard disk", "Each program needs its own separate CPU", "Data is stored inside the control unit"], "why": ["To change what the machine does, you change memory. No rewiring. This is the key idea of the von Neumann architecture."]},
+    {"id": "c-0-17", "type": "written", "q": "State four functions of an operating system, with an example of each.", "answer": ["Processor management: switching the CPU between programs, so music plays while you type", "Memory management: giving each program its own space", "File management: saving hello.c in a folder", "Device management: using a driver to run a printer", "Also accepted: security and users, and the user interface"], "why": ["An everyday example for each one gets you the second half of the marks."]}
+   ]
+  },
+  {
+   "id": "c-1", "name": "Chapter 2: Printf, scanf and variables", "status": "covered",
+   "notes": [
+    "%d int, %f float, %c char, %s string. %.2f prints 2 decimal places. %% prints a percent sign.",
+    "scanf needs &, because it has to know the address where the value should go.",
+    "Text goes in an array: char name[] = \"Ama\";",
+    "Names can use letters, digits and _, but cannot start with a digit or be a keyword."
+   ],
+   "questions": [
+    {"id": "c-1-01", "type": "mcq", "q": "What does a compiler do?", "options": ["Turns source code into machine code", "Runs the program line by line", "Stores files while the power is off", "Finds and fixes logic errors"], "why": ["gcc reads your .c file and produces a program the CPU can run. It catches syntax errors, but it will not fix your logic."]},
+    {"id": "c-1-02", "type": "mcq", "q": "Which line correctly reads an int called age?", "options": ["`scanf(\"%d\", &age);`", "`scanf(\"%d\", age);`", "`scanf(\"%f\", &age);`", "`scanf(&age, \"%d\");`"], "why": ["%d for int, and & to give scanf the address of age."]},
+    {"id": "c-1-03", "type": "mcq", "q": "Which line stores a name correctly?", "options": ["`char name[] = \"Ama\";`", "`char name = \"Ama\";`", "`string name = \"Ama\";`", "`char name[] = 'Ama';`"], "why": ["A plain char holds one character. A word needs an array, and text goes in double quotes."]},
+    {"id": "c-1-04", "type": "output", "q": "What does this print?", "code": ["float pi = 3.14159;", "printf(\"%.2f\", pi);"], "answer": "3.14", "why": ["%.2f means 2 digits after the decimal point."]},
+    {"id": "c-1-05", "type": "output", "q": "What does this print?", "code": ["int vat = 15;", "printf(\"VAT: %d%%\", vat);"], "answer": "VAT: 15%", "why": ["%d becomes 15 and %% becomes one percent sign."]},
+    {"id": "c-1-06", "type": "mcq", "q": "Which is a valid variable name?", "options": ["`_total2`", "`2total`", "`total-2`", "`float`"], "why": ["2total starts with a digit, total-2 means total minus 2, and float is a keyword."]}
+   ]
+  },
+  {
+   "id": "c-2", "name": "Chapter 3: Operators and expressions", "status": "covered",
+   "notes": [
+    "int ÷ int throws away the decimal part. Cast one side to float to keep it.",
+    "% gives the remainder. n % 10 is the last digit, n / 10 removes it.",
+    "x++ uses the old value and then adds 1. ++x adds 1 first and uses the new value.",
+    "= stores a value. == compares."
+   ],
+   "questions": [
+    {"id": "c-2-01", "type": "output", "q": "What does this print?", "code": ["printf(\"%d %d\", 17 / 5, 17 % 5);"], "answer": "3 2", "why": ["17 ÷ 5 = 3 with the decimal thrown away", "5 × 3 = 15, and 17 − 15 = 2 left over"]},
+    {"id": "c-2-02", "type": "output", "q": "What does this print?", "code": ["int x = 5;", "int a = x++;", "printf(\"%d %d\", a, x);"], "answer": "5 6", "why": ["x++ hands over the old value (5) first, so a = 5.", "Then x becomes 6."]},
+    {"id": "c-2-03", "type": "output", "q": "What does this print?", "code": ["int x = 5;", "int a = ++x;", "printf(\"%d %d\", a, x);"], "answer": "6 6", "why": ["++x adds 1 first, so x is 6, and then a gets 6."]},
+    {"id": "c-2-04", "type": "output", "q": "What does this print?", "code": ["float f = 5 / 2;", "printf(\"%.1f\", f);"], "answer": "2.0", "why": ["5 / 2 is int ÷ int, so it becomes 2 before it ever reaches f.", "Storing it in a float afterwards does not bring the .5 back."]},
+    {"id": "c-2-05", "type": "output", "q": "What does this print?", "code": ["float f = (float)5 / 2;", "printf(\"%.1f\", f);"], "answer": "2.5", "why": ["The cast makes 5 into 5.0 first, so the division is done with decimals."]},
+    {"id": "c-2-06", "type": "output", "q": "What does this print?", "code": ["int n = 472;", "printf(\"%d\", n / 10 % 10);"], "answer": "7", "why": ["472 / 10 = 47 (last digit removed)", "47 % 10 = **7** (the last digit of 47)"]},
+    {"id": "c-2-07", "type": "output", "q": "What does this print?", "code": ["printf(\"%d\", 2 + 3 * 4 % 5);"], "answer": "4", "why": ["* and % have the same priority, so go left to right.", "3 * 4 = 12, then 12 % 5 = 2", "2 + 2 = **4**"]},
+    {"id": "c-2-08", "type": "output", "q": "What does this print?", "code": ["printf(\"%d\", 5 > 3 > 1);"], "answer": "0", "why": ["Left to right: 5 > 3 is true, which is 1.", "Then 1 > 1 is false, which is **0**.", "To test a range, use &&."]},
+    {"id": "c-2-09", "type": "mcq", "q": "You write `int total;` and then `total = total + 5;` without giving total a starting value. What is in total?", "options": ["An unpredictable value", "Always 5", "Always 0", "Nothing, it will not compile"], "why": ["A local variable starts with whatever was already in that memory. Always start a total with = 0."]},
+    {"id": "c-2-10", "type": "output", "q": "What does this print?", "code": ["int a = 10, b = 3;", "printf(\"%d\", (a + b) * 2);"], "answer": "26", "why": ["Brackets first: 13. Then 13 * 2 = **26**"]},
+    {"id": "c-2-11", "type": "output", "q": "What does this print?", "code": ["int a = 10;", "printf(\"%d\", !(a == 10));"], "answer": "0", "why": ["a == 10 is true (1). ! flips it to **0**."]},
+    {"id": "c-2-12", "type": "output", "q": "What does this print?", "code": ["double x = 2.5;", "printf(\"%d\", (int)x * 2);"], "answer": "4", "why": ["The cast has higher priority, so it happens first: (int)2.5 = 2", "2 * 2 = **4**, not 5"]},
+    {"id": "c-2-13", "type": "output", "q": "Spot the difference. What does this print?", "code": ["int total = 7, count = 2;", "printf(\"%.1f %.1f\", (double)total / count, (double)(total / count));"], "answer": "3.5 3.0", "why": ["First one: 7.0 / 2 = 3.5", "Second one: 7 / 2 = 3 is done first, and then it becomes 3.0", "Cast the operand, not the finished answer."]},
+    {"id": "c-2-14", "type": "output", "q": "What does this print?", "code": ["int m = 135;", "printf(\"%d h %d min\", m / 60, m % 60);"], "answer": "2 h 15 min", "why": ["135 / 60 = 2 whole hours", "135 % 60 = 15 minutes left over"]},
+    {"id": "c-2-15", "type": "output", "q": "What does this print?", "code": ["int p = 10, q;", "q = p++;", "printf(\"%d %d %d\", p, q, p % q == 1);"], "answer": "11 10 1", "why": ["q takes the old value 10, then p becomes 11.", "11 % 10 = 1, and 1 == 1 is true, so **1**"]},
+    {"id": "c-2-16", "type": "output", "q": "What does this print?", "code": ["int a, b;", "a = b = 7;", "a -= 2;", "printf(\"%d %d\", a, b);"], "answer": "5 7", "why": ["= works right to left: b = 7, then a = 7. Then a drops to 5."]},
+    {"id": "c-2-17", "type": "mcq", "q": "In `count != 0 && total / count > 50`, what happens when count is 0?", "options": ["The division is skipped", "The program divides by zero", "Both sides are worked out", "It will not compile"], "why": ["The left side is false, so C already knows the answer and never looks at the right side. This is short-circuit evaluation."]},
+    {"id": "c-2-18", "type": "mcq", "q": "Which expression is a compile error?", "options": ["`7.5 % 2`", "`7 % 2`", "`7.5 / 2`", "`7 / 2.0`"], "why": ["% works only with integers."]}
+   ]
+  },
+  {
+   "id": "c-2b", "name": "Chapter 3: Algorithms, pseudocode and flowcharts", "status": "covered",
+   "notes": [
+    "An **algorithm** is a finite, ordered list of clear steps that solves a problem.",
+    "Properties: clear, ordered, finite, has input, has output, effective.",
+    "Flowchart symbols: oval = start/end, parallelogram = input/output, rectangle = process, diamond = decision.",
+    "Plan with an IPO table (Input, Process, Output), then pseudocode, then a desk check, then C."
+   ],
+   "questions": [
+    {"id": "c-2b-01", "type": "mcq", "q": "Which flowchart symbol shows a decision?", "options": ["Diamond", "Rectangle", "Parallelogram", "Oval"], "why": ["A diamond has one way in and two ways out: yes and no."]},
+    {"id": "c-2b-02", "type": "mcq", "q": "Which flowchart symbol is used for reading input?", "options": ["Parallelogram", "Rectangle", "Diamond", "Oval"], "why": ["Input and output share the parallelogram. A calculation goes in a rectangle."]},
+    {"id": "c-2b-03", "type": "mcq", "q": "What is a desk check?", "options": ["Tracing the algorithm by hand with sample values", "Compiling the program with warnings turned on", "Asking a classmate to run your program", "Checking that the hardware is connected"], "why": ["Also called a dry run. You do it before you touch the keyboard."]},
+    {"id": "c-2b-04", "type": "mcq", "q": "An algorithm that never ends breaks which property?", "options": ["Finite", "Clear", "Ordered", "Has input"], "why": ["Finite means it always comes to an end."]},
+    {"id": "c-2b-05", "type": "mcq", "q": "Which statement about pseudocode is true?", "options": ["It has no strict syntax rules", "It must be compiled before it runs", "It only works for C programs", "It is drawn using boxes and arrows"], "why": ["It is structured English for people to read. Boxes and arrows are a flowchart."]},
+    {"id": "c-2b-06", "type": "written", "q": "List the six properties of a good algorithm.", "answer": ["Clear: each step has one meaning", "Ordered: steps happen in a fixed sequence", "Finite: it always ends", "Has input", "Has output", "Effective: every step can actually be done"], "why": ["One word plus a short meaning for each."]},
+    {"id": "c-2b-07", "type": "written", "q": "Write pseudocode that reads a whole number and prints Even or Odd.", "answer": ["`BEGIN`", "`    READ n`", "`    IF n % 2 == 0 THEN`", "`        PRINT \"Even\"`", "`    ELSE`", "`        PRINT \"Odd\"`", "`    ENDIF`", "`END`"], "why": ["Desk check it with 14 (Even), 7 (Odd) and 0 (Even)."]}
+   ]
+  },
+  {
+   "id": "c-3", "name": "Chapter 4: if, else and switch", "status": "covered",
+   "notes": [
+    "In an else-if chain, the first true condition wins and the rest are skipped. Put the strictest test first.",
+    "In a switch, without break, C carries on into the next case.",
+    "(a, b) in a condition throws a away and tests only b. Use && for 'and'.",
+    "0 is false. Anything else is true."
+   ],
+   "questions": [
+    {"id": "c-3-01", "type": "output", "q": "What does this print?", "code": ["int day = 2;", "switch (day) {", "    case 1: printf(\"Mon \");", "    case 2: printf(\"Tue \");", "    case 3: printf(\"Wed \");", "}"], "answer": "Tue Wed", "why": ["It jumps to case 2 and prints Tue.", "There is no break, so it falls through and prints Wed too."]},
+    {"id": "c-3-02", "type": "output", "q": "What does this print?", "code": ["int score = 85;", "if (score >= 50)", "    printf(\"Pass\");", "else if (score >= 80)", "    printf(\"Excellent\");", "else", "    printf(\"Fail\");"], "answer": "Pass", "why": ["85 >= 50 is already true, so the rest is skipped.", "Excellent can never print. The 80 test has to come first."]},
+    {"id": "c-3-03", "type": "output", "q": "Look closely at the condition. What does this print?", "code": ["int x = 3;", "if (x = 0)", "    printf(\"A\");", "else", "    printf(\"B\");"], "answer": "B", "why": ["x = 0 stores 0 in x. The value of that is 0, which is false, so else runs.", "To compare, write x == 0."]},
+    {"id": "c-3-04", "type": "output", "q": "There is a comma in the condition. What does this print?", "code": ["int a = 0, b = 5;", "if (a > 1, b > 1)", "    printf(\"yes\");", "else", "    printf(\"no\");"], "answer": "yes", "why": ["The comma throws away a > 1 and tests only b > 1, which is true.", "If you meant both, write a > 1 && b > 1. That would print no."]},
+    {"id": "c-3-05", "type": "output", "q": "What does this print?", "code": ["int c = 9;", "switch (c) {", "    case 1: printf(\"one\"); break;", "    case 2: printf(\"two\"); break;", "    default: printf(\"other\");", "}"], "answer": "other", "why": ["No case matches 9, so default runs."]},
+    {"id": "c-3-06", "type": "mcq", "q": "Which condition is true only when mark is from 50 to 59?", "options": ["`mark >= 50 && mark < 60`", "`mark >= 50 || mark < 60`", "`50 <= mark < 60`", "`mark >= 50, mark < 60`"], "why": ["|| is true for every number. 50 <= mark < 60 compares 0 or 1 with 60, so it is always true. The comma only tests mark < 60."]},
+    {"id": "c-3-07", "type": "written", "q": "Write a C program that reads an electricity unit count and prints Low (under 50), Normal (50 to 299) or High (300 and above).", "answer": ["`#include <stdio.h>`", "`int main(void) {`", "`    int units;`", "`    printf(\"Units: \");`", "`    scanf(\"%d\", &units);`", "`    if (units >= 300)`", "`        printf(\"High\\n\");`", "`    else if (units >= 50)`", "`        printf(\"Normal\\n\");`", "`    else`", "`        printf(\"Low\\n\");`", "`    return 0;`", "`}`"], "why": ["Yours does not need to look the same. Check three things: & in scanf, the order of the tests, and that 50 and 300 land in the right group."]}
+   ]
+  },
+  {
+   "id": "c-4", "name": "Chapter 4: Loops and nested loops", "status": "covered",
+   "notes": [
+    "Every loop has four parts: initialisation, condition, body, update.",
+    "while and for check first, so the body may run zero times. do-while always runs at least once.",
+    "In nested loops, the inner loop runs all the way through for each step of the outer loop.",
+    "break leaves the loop. continue skips to the next round."
+   ],
+   "questions": [
+    {"id": "c-4-01", "type": "output", "q": "What does this print?", "code": ["int sum = 0;", "for (int i = 1; i <= 5; i++)", "    sum += i;", "printf(\"%d\", sum);"], "answer": "15", "why": ["1 + 2 + 3 + 4 + 5 = **15**"]},
+    {"id": "c-4-02", "type": "number", "q": "How many times does the body of `for (int i = 0; i <= 4; i++)` run?", "answer": 5, "unit": "times", "check": "4-0+1", "why": ["i takes the values 0, 1, 2, 3, 4. That is **5**, not 4.", "For exactly 4, write i < 4."]},
+    {"id": "c-4-03", "type": "output", "q": "What does this print?", "code": ["int i = 10;", "do {", "    printf(\"%d \", i);", "    i++;", "} while (i <= 5);"], "answer": "10", "why": ["do-while runs the body first and checks after. It prints 10, then 11 <= 5 is false.", "A while loop here would print nothing."]},
+    {"id": "c-4-04", "type": "output", "q": "What does this print?", "code": ["int n = 472, sum = 0;", "while (n > 0) {", "    sum += n % 10;", "    n /= 10;", "}", "printf(\"%d\", sum);"], "answer": "13", "why": ["n = 472: add 2, n becomes 47", "n = 47: add 7, n becomes 4", "n = 4: add 4, n becomes 0 and the loop stops", "2 + 7 + 4 = **13**"]},
+    {"id": "c-4-05", "type": "output", "q": "What does this print? Type each line on its own line.", "code": ["for (int r = 1; r <= 3; r++) {", "    for (int c = 1; c <= r; c++)", "        printf(\"%d\", c);", "    printf(\"\\n\");", "}"], "answer": "1\n12\n123", "why": ["The inner loop goes up to r, so each row is one longer.", "r = 1: 1", "r = 2: 12", "r = 3: 123"]},
+    {"id": "c-4-06", "type": "number", "q": "The outer loop runs 3 times and the inner loop runs 4 times. How many times does the inner body run altogether?", "answer": 12, "unit": "times", "check": "3*4", "why": ["The inner loop does its full 4 rounds for each of the 3 outer rounds: 3 × 4 = **12**"]},
+    {"id": "c-4-07", "type": "output", "q": "What does this print?", "code": ["for (int i = 1; i <= 5; i++) {", "    if (i == 3) continue;", "    printf(\"%d \", i);", "}"], "answer": "1 2 4 5", "why": ["continue skips the printf only when i is 3. The loop itself keeps going."]},
+    {"id": "c-4-08", "type": "output", "q": "What does this print?", "code": ["for (int i = 1; i <= 5; i++) {", "    if (i == 3) break;", "    printf(\"%d \", i);", "}"], "answer": "1 2", "why": ["break leaves the loop completely as soon as i reaches 3."]},
+    {"id": "c-4-09", "type": "output", "q": "There is a semicolon after the for. What does this print?", "code": ["int i;", "for (i = 0; i < 3; i++);", "    printf(\"%d\", i);"], "answer": "3", "why": ["The semicolon is the whole loop body, so the loop runs with nothing in it.", "printf runs once afterwards, when i is already 3."]},
+    {"id": "c-4-10", "type": "output", "q": "What does this print?", "code": ["for (int i = 0; i < 5, i < 3; i++)", "    printf(\"%d \", i);"], "answer": "0 1 2", "why": ["The comma means only the last test counts, so this is the same as i < 3."]},
+    {"id": "c-4-11", "type": "mcq", "q": "Why does this never stop: `int i = 1; while (i <= 3) { printf(\"%d\", i); }`", "options": ["i is never changed", "i starts at the wrong value", "while needs a semicolon", "<= should be =="], "why": ["The update part is missing. i stays 1, so i <= 3 is always true. Add i++; inside the braces."]},
+    {"id": "c-4-12", "type": "written", "q": "Write nested for loops that print a times table with 3 rows and 5 columns (row × column).", "answer": ["`for (int row = 1; row <= 3; row++) {`", "`    for (int col = 1; col <= 5; col++)`", "`        printf(\"%4d\", row * col);`", "`    printf(\"\\n\");`", "`}`"], "why": ["The newline goes after the inner loop and inside the outer one. If it is inside the inner loop, every number gets its own line."]}
+   ]
+  },
+  {
+   "id": "c-5", "name": "Functions, scope and return", "status": "covered",
+   "notes": [
+    "A variable made inside a function exists only in that function.",
+    "C passes a copy. Changing the copy does not change the original.",
+    "To get a value out of a function, return it and store it where you called it."
+   ],
+   "questions": [
+    {"id": "c-5-01", "type": "output", "q": "What does this program print?", "full": true, "code": ["#include <stdio.h>", "void change(int x) {", "    x = 99;", "}", "int main(void) {", "    int x = 5;", "    change(x);", "    printf(\"%d\", x);", "    return 0;", "}"], "answer": "5", "why": ["change gets a copy of x. It sets the copy to 99, and the copy disappears when the function ends."]},
+    {"id": "c-5-02", "type": "output", "q": "What does this program print?", "full": true, "code": ["#include <stdio.h>", "int twice(int n) {", "    return n * 2;", "}", "int main(void) {", "    int a = twice(4);", "    printf(\"%d\", a + twice(a));", "    return 0;", "}"], "answer": "24", "why": ["twice(4) = 8, so a = 8", "twice(a) = 16", "8 + 16 = **24**"]},
+    {"id": "c-5-03", "type": "mcq", "q": "numberOfItems() works out `total` inside itself. meanOfItems() needs that value. What should you do?", "options": ["Return it and pass it as an argument", "Declare total again in meanOfItems()", "Print it so the next function sees it", "Use the same variable name in both"], "why": ["Same name does not mean same variable. A new total inside meanOfItems() starts with garbage in it."]},
+    {"id": "c-5-04", "type": "mcq", "q": "What does `void` in front of a function name mean?", "options": ["It does not return a value", "It does not take any arguments", "It cannot be called from main", "It returns 0 by default"], "why": ["void before the name is about what comes out. void inside the brackets is about what goes in."]}
+   ]
+  },
+  {
+   "id": "c-6", "name": "Chapters 6 to 10: Arrays, pointers, files, interfacing, debugging", "status": "soon",
+   "notes": [],
+   "questions": []
+  }
+ ]
+}

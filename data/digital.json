@@ -1,0 +1,44 @@
+{
+ "id": "digital",
+ "name": "Digital Electronics",
+ "topics": [
+  {
+   "id": "dg-1", "name": "JK flip-flops", "status": "covered",
+   "notes": [
+    "J = 0, K = 0: hold. J = 0, K = 1: reset. J = 1, K = 0: set. J = 1, K = 1: toggle.",
+    "Excitation table (Q to Q+): 0→0 needs J = 0, K = X. 0→1 needs J = 1, K = X. 1→0 needs J = X, K = 1. 1→1 needs J = X, K = 0.",
+    "X means don't care: 0 or 1 both work.",
+    "An active-low reset must be held HIGH, or the flip-flop stays at 0."
+   ],
+   "questions": [
+    {"id": "dg-1-01", "type": "mcq", "q": "J = 1 and K = 1. What does the flip-flop do at the clock edge?", "options": ["Toggles", "Sets to 1", "Resets to 0", "Holds its value"], "why": ["Both 1 means flip to the opposite of whatever Q was."]},
+    {"id": "dg-1-02", "type": "mcq", "q": "J = 0 and K = 0. What does the flip-flop do at the clock edge?", "options": ["Holds its value", "Toggles", "Resets to 0", "Sets to 1"], "why": ["Nothing is asking it to set or reset, so Q stays as it was."]},
+    {"id": "dg-1-03", "type": "mcq", "q": "Q has to go from 0 to 1. What must J and K be?", "options": ["J = 1, K = X", "J = X, K = 1", "J = 0, K = X", "J = X, K = 0"], "why": ["Set (1, 0) gives 1, and toggle (1, 1) also gives 1. J must be 1 and K does not matter."]},
+    {"id": "dg-1-04", "type": "mcq", "q": "Q has to go from 1 to 0. What must J and K be?", "options": ["J = X, K = 1", "J = 1, K = X", "J = X, K = 0", "J = 0, K = X"], "why": ["Reset (0, 1) and toggle (1, 1) both give 0. K must be 1 and J does not matter."]},
+    {"id": "dg-1-05", "type": "mcq", "q": "Q has to stay at 1. What must J and K be?", "options": ["J = X, K = 0", "J = X, K = 1", "J = 0, K = X", "J = 1, K = X"], "why": ["Hold (0, 0) and set (1, 0) both keep it at 1. K must be 0."]},
+    {"id": "dg-1-06", "type": "mcq", "q": "The reset pin is active low. For normal counting it should be", "options": ["tied to 5 V", "tied to GND", "left with no wire", "tied to the clock"], "why": ["Active low means it resets when LOW. Hold it HIGH so the flip-flop is free to change."]}
+   ]
+  },
+  {
+   "id": "dg-2", "name": "Synchronous MOD-6 counter", "status": "covered",
+   "notes": [
+    "MOD-6 has 6 states: 000 to 101 (0 to 5), then back to 000. It needs 3 flip-flops.",
+    "Unused states 110 and 111 are don't-cares in the K-maps.",
+    "J_{0} = K_{0} = 1. J_{1} = Q_{2}'·Q_{0}. K_{1} = Q_{0}. J_{2} = Q_{1}·Q_{0}. K_{2} = Q_{0}.",
+    "Synchronous: every flip-flop shares the same clock, so they change together."
+   ],
+   "questions": [
+    {"id": "dg-2-01", "type": "number", "q": "How many flip-flops does a MOD-6 counter need?", "answer": 3, "check": "Math.ceil(Math.log2(6))", "why": ["2 flip-flops give 4 states, too few. 3 give 8 states, enough for 6."]},
+    {"id": "dg-2-02", "type": "number", "q": "How many flip-flops does a MOD-10 counter need?", "answer": 4, "check": "Math.ceil(Math.log2(10))", "why": ["2^{3} = 8 is too few. 2^{4} = 16 is enough, so **4**."]},
+    {"id": "dg-2-03", "type": "mcq", "q": "In a MOD-6 up counter, what comes after Q_{2}Q_{1}Q_{0} = 101?", "options": ["000", "110", "111", "001"], "why": ["101 is 5, the last state, so the next clock takes it back to 000."]},
+    {"id": "dg-2-04", "type": "mcq", "q": "What makes a counter synchronous?", "options": ["All flip-flops share the same clock", "Each flip-flop clocks the next one", "It counts at the same speed as a 555", "It resets itself when power comes on"], "why": ["When each flip-flop clocks the next one, that is a ripple (asynchronous) counter."]},
+    {"id": "dg-2-05", "type": "mcq", "q": "Why is J_{0} = K_{0} = 1 in the MOD-6 counter?", "options": ["Q_{0} changes on every clock pulse", "Q_{0} is always equal to 1", "Q_{0} is the most significant bit", "Q_{0} is not used in the count"], "why": ["Down the Q_{0} column: 0, 1, 0, 1, 0, 1. It flips every time, so it toggles every time."]},
+    {"id": "dg-2-06", "type": "mcq", "q": "What is the simplified equation for J_{2}?", "options": ["Q_{1}·Q_{0}", "Q_{2}'·Q_{0}", "Q_{0}", "Q_{1} + Q_{0}"], "why": ["Q_{2} goes 0 to 1 only at 011 → 100, which is when Q_{1} and Q_{0} are both 1."]},
+    {"id": "dg-2-07", "type": "mcq", "q": "J_{1} = Q_{2}'·Q_{0}. Why is Q_{2}' needed?", "options": ["To stop Q_{1} going high after 101", "To make Q_{1} toggle on every pulse", "To hold the clock line low at 000", "To set Q_{2} when the count reaches 3"], "why": ["At 101, Q_{0} is 1, but the next state must be 000. Q_{2}' is 0 there, so J_{1} = 0 and Q_{1} stays at 0. Without it the counter would go to 010."]},
+    {"id": "dg-2-08", "type": "mcq", "q": "The counter powers up in the unused state 110. What happens?", "options": ["110 → 111 → 000, then it counts normally", "110 → 000 straight away, then it counts", "It stays stuck in 110 until it is reset", "It goes back and forth between 110 and 111"], "why": ["At 110: Q_{0} toggles to 1, the other two hold, giving 111.", "At 111: all three go to 0, giving 000.", "So it corrects itself."]},
+    {"id": "dg-2-09", "type": "number", "q": "The clock of a MOD-6 counter runs at 600 Hz. What is the frequency at Q_{2}?", "answer": 100, "unit": "Hz", "check": "600/6", "why": ["Q_{2} goes through one full cycle every 6 clock pulses.", "600 ÷ 6 = **100 Hz**"]},
+    {"id": "dg-2-10", "type": "written", "q": "Write out the present-state / next-state table for a MOD-6 up counter.", "answer": ["000 → 001", "001 → 010", "010 → 011", "011 → 100", "100 → 101", "101 → 000", "110 → XXX (unused)", "111 → XXX (unused)"], "why": ["Do not leave out the two unused states. They are what make the K-maps simple."]}
+   ]
+  }
+ ]
+}

@@ -1,0 +1,302 @@
+{
+ "id": "mechanics",
+ "name": "Mechanics I",
+ "topics": [
+  {
+   "id": "ph-1", "name": "Units and dimensions", "status": "covered",
+   "notes": [
+    "km/h to m/s: divide by 3.6. g/cm^{3} to kg/m^{3}: multiply by 1000.",
+    "Areas square the factor and volumes cube it: 1 m^{2} = 10^{4} cm^{2}, 1 m^{3} = 10^{6} cm^{3}.",
+    "To find the units of a constant: rearrange for it first, then put the units in and cancel.",
+    "A dimension check catches wrong powers and wrong variables. It cannot catch a wrong number."
+   ],
+   "questions": [
+    {"id": "ph-1-01", "type": "number", "q": "Convert 72 km/h to m/s.", "answer": 20, "unit": "m/s", "check": "72*1000/3600", "why": ["72 km = 72 000 m", "1 h = 3600 s", "72 000 ÷ 3600 = **20 m/s**"]},
+    {"id": "ph-1-02", "type": "number", "q": "A pump puts 10 gallons in a tank in 5 minutes. 1 gallon = 3.785 × 10^{-3} m^{3}. Find the flow rate in m^{3}/s.", "answer": 0.0001262, "unit": "m^{3}/s", "check": "10*3.785e-3/300", "why": ["Step 1, total volume: 10 × 3.785 × 10^{-3} = 0.03785 m^{3}", "Step 2, time: 5 × 60 = 300 s", "Step 3, divide: 0.03785 ÷ 300 = **1.26 × 10^{-4} m^{3}/s**"]},
+    {"id": "ph-1-03", "type": "number", "q": "A block has mass 39 g and volume 5.0 cm^{3}. Find its density in kg/m^{3}.", "answer": 7800, "unit": "kg/m^{3}", "check": "39/5*1000", "why": ["39 ÷ 5.0 = 7.8 g/cm^{3}", "1 g/cm^{3} = 1000 kg/m^{3}", "7.8 × 1000 = **7800 kg/m^{3}**"]},
+    {"id": "ph-1-04", "type": "number", "q": "Convert 250 cm^{2} to m^{2}.", "answer": 0.025, "unit": "m^{2}", "check": "250/1e4", "why": ["1 m = 100 cm, so 1 m^{2} = 100 × 100 = 10 000 cm^{2}", "250 ÷ 10 000 = **0.025 m^{2}**"]},
+    {"id": "ph-1-05", "type": "mcq", "q": "What are the dimensions of force?", "options": ["[M L T^{-2}]", "[M L T^{-1}]", "[M L^{2} T^{-2}]", "[L T^{-2}]"], "why": ["F = ma", "[M] × [L T^{-2}] = **[M L T^{-2}]**"]},
+    {"id": "ph-1-06", "type": "mcq", "q": "F = [[GMm // r^{2}]]. What are the SI units of G?", "options": ["m^{3} kg^{-1} s^{-2}", "m^{2} kg^{-1} s^{-2}", "m^{3} kg^{-2} s^{-2}", "kg m^{3} s^{-2}"], "why": ["Rearrange: G = [[F r^{2} // M m]]", "Units: (kg m s^{-2} × m^{2}) ÷ kg^{2}", "One kg cancels: **m^{3} kg^{-1} s^{-2}**"]},
+    {"id": "ph-1-07", "type": "mcq", "q": "Someone writes x = at^{2}, forgetting the ½. Will a dimension check catch it?", "options": ["No, pure numbers have no dimension", "Yes, both sides will not match", "Yes, but only in SI units", "No, because x is not a length"], "why": ["[L T^{-2}] × [T^{2}] = [L] with or without the ½. The check is blind to plain numbers."]},
+    {"id": "ph-1-08", "type": "written", "q": "The period of a pendulum is T = 2π√(L/g). Show that the right side has the dimension of time.", "answer": ["L is a length: [L]", "g is an acceleration: [L T^{-2}]", "L/g: [L] ÷ [L T^{-2}] = [T^{2}]", "√(L/g): √[T^{2}] = [T]", "2π is a number, so it has no dimension. The right side is [T]."], "why": ["Say out loud that 2π is dimensionless. It is an easy mark to forget."]}
+   ]
+  },
+  {
+   "id": "ph-2", "name": "Vectors: components and unit vectors", "status": "covered",
+   "notes": [
+    "A_{x} = A cos θ, A_{y} = A sin θ, with θ measured from the +x axis.",
+    "A = √(A_{x}^{2} + A_{y}^{2}). ‖A‖, |A| and plain A all mean the magnitude.",
+    "θ = tan^{-1}(A_{y} / A_{x}). If A_{x} is negative, add 180°.",
+    "Unit vector = the vector ÷ its magnitude."
+   ],
+   "questions": [
+    {"id": "ph-2-01", "type": "mcq", "q": "Which of these is a scalar?", "options": ["Speed", "Displacement", "Force", "Acceleration"], "why": ["Speed has size only. Velocity is the vector version."]},
+    {"id": "ph-2-02", "type": "number", "q": "A 10 N force acts at 30° above the +x axis. Find its x component.", "answer": 8.66, "unit": "N", "check": "10*Math.cos(Math.PI/6)", "why": ["F_{x} = F cos θ = 10 × cos 30°", "= 10 × 0.866 = **8.66 N**"]},
+    {"id": "ph-2-03", "type": "number", "q": "A_{x} = 5 m and A_{y} = 12 m. Find the magnitude of A.", "answer": 13, "unit": "m", "check": "Math.hypot(5,12)", "why": ["A = √(5^{2} + 12^{2}) = √(25 + 144) = √169 = **13 m**", "Carry the unit from the question."]},
+    {"id": "ph-2-04", "type": "number", "q": "A_{x} = −4 m and A_{y} = −4 m. Find the direction of A, measured anticlockwise from +x, in degrees (0° to 360°).", "answer": 225, "unit": "°", "check": "180+Math.atan(1)*180/Math.PI", "why": ["tan^{-1}(−4 / −4) = tan^{-1}(1) = 45°", "A_{x} is negative, so add 180°", "45° + 180° = **225°** (5π/4 rad), in Q3"]},
+    {"id": "ph-2-05", "type": "mcq", "q": "What is the unit vector in the direction of 3î + 4ĵ?", "options": ["0.6î + 0.8ĵ", "0.8î + 0.6ĵ", "0.43î + 0.57ĵ", "15î + 20ĵ"], "why": ["Magnitude = √(9 + 16) = 5", "Divide each part by 5: **0.6î + 0.8ĵ**", "Check: 0.36 + 0.64 = 1"]},
+    {"id": "ph-2-06", "type": "number", "q": "A = 2î + 3ĵ and B = 4î + 5ĵ, both in metres. Find the magnitude of A + B.", "answer": 10, "unit": "m", "check": "Math.hypot(6,8)", "why": ["A + B = 6î + 8ĵ", "√(36 + 64) = √100 = **10 m**", "You add components first. Adding the two magnitudes would be wrong."]},
+    {"id": "ph-2-07", "type": "number", "q": "F_{1} = (8, 6, −3) N and F_{2} = (−3, 2, 7) N. Find the magnitude of the resultant.", "answer": 10.25, "unit": "N", "check": "Math.sqrt(105)", "why": ["R = (8 − 3, 6 + 2, −3 + 7) = (5, 8, 4) N", "√(25 + 64 + 16) = √105 = **10.25 N**"]}
+   ]
+  },
+  {
+   "id": "ph-3", "name": "Dot product and cross product", "status": "covered",
+   "notes": [
+    "A · B = A_{x}B_{x} + A_{y}B_{y} + A_{z}B_{z} = AB cos θ. The answer is a number.",
+    "Dot product 0 means perpendicular. Negative means the angle is more than 90°.",
+    "|A × B| = AB sin θ. The answer is a vector at 90° to both. Parallel vectors give 0.",
+    "î × ĵ = k̂, ĵ × k̂ = î, k̂ × î = ĵ. Swap the order and the sign flips."
+   ],
+   "questions": [
+    {"id": "ph-3-01", "type": "number", "q": "A = 2î + 3ĵ − k̂ and B = 4î − 2ĵ + 5k̂. Find A · B.", "answer": -3, "check": "8-6-5", "why": ["(2)(4) + (3)(−2) + (−1)(5)", "= 8 − 6 − 5 = **−3**"]},
+    {"id": "ph-3-02", "type": "mcq", "q": "Two non-zero vectors have a dot product of 0. They are", "options": ["perpendicular", "parallel", "equal in size", "opposite in direction"], "why": ["AB cos θ = 0 with A and B not zero means cos θ = 0, so θ = 90° (π/2 rad)."]},
+    {"id": "ph-3-03", "type": "number", "q": "F_{1} = (8, 6, −3) and F_{2} = (−3, 2, 7). Find the angle between them, in degrees.", "answer": 113.7, "tol": 0.01, "unit": "°", "check": "Math.acos(-33/Math.sqrt(109*62))*180/Math.PI", "why": ["Dot product: −24 + 12 − 21 = −33", "Magnitudes: √109 = 10.44 and √62 = 7.874", "cos θ = −33 ÷ (10.44 × 7.874) = −0.401", "θ = **113.7°** (1.98 rad)", "A negative dot product means the angle must be over 90°, so this fits."]},
+    {"id": "ph-3-04", "type": "number", "q": "A = 2î + ĵ and B = î + 3ĵ. A × B points along k̂. What is its k̂ component?", "answer": 5, "check": "2*3-1*1", "why": ["k̂ part = A_{x}B_{y} − A_{y}B_{x}", "= (2)(3) − (1)(1) = 6 − 1 = **5**"]},
+    {"id": "ph-3-05", "type": "mcq", "q": "You know A × B = 5k̂. What is B × A?", "options": ["−5k̂", "5k̂", "0", "You must work it out again"], "why": ["Swapping the order flips the sign. No calculation needed."]},
+    {"id": "ph-3-06", "type": "mcq", "q": "What is k̂ × ĵ?", "options": ["−î", "î", "0", "−k̂"], "why": ["The cycle is î → ĵ → k̂ → î.", "ĵ × k̂ = î goes with the cycle. k̂ × ĵ goes against it, so it is **−î**."]},
+    {"id": "ph-3-07", "type": "number", "q": "|A| = 4, |B| = 5 and the angle between them is 30°. Find |A × B|.", "answer": 10, "check": "4*5*Math.sin(Math.PI/6)", "why": ["AB sin θ = 4 × 5 × sin 30°", "= 20 × 0.5 = **10**"]},
+    {"id": "ph-3-08", "type": "mcq", "q": "The cross product of two parallel vectors is", "options": ["0, because sin 0° = 0", "AB, because cos 0° = 1", "1, because they line up", "−AB, because it flips"], "why": ["|A × B| = AB sin θ, and θ = 0° gives 0. The dot product is the one that is largest when they are parallel."]}
+   ]
+  },
+  {
+   "id": "ph-4", "name": "Coordinate systems", "status": "covered",
+   "notes": [
+    "Cartesian: (x, y, z). Cylindrical: (r, θ, z). Spherical: one distance from the origin and two angles.",
+    "Cylindrical to Cartesian: x = r cos θ, y = r sin θ, z stays the same.",
+    "Cartesian to cylindrical: r = √(x^{2} + y^{2}), θ = tan^{-1}(y/x) in the right quadrant."
+   ],
+   "questions": [
+    {"id": "ph-4-01", "type": "mcq", "q": "Spherical coordinates locate a point using", "options": ["one distance and two angles", "two distances and one angle", "three distances", "three angles"], "why": ["Two distances and one angle is cylindrical. Three distances is Cartesian."]},
+    {"id": "ph-4-02", "type": "number", "q": "A point has cylindrical coordinates r = 4 m, θ = 60°, z = 3 m. Find x.", "answer": 2, "unit": "m", "check": "4*Math.cos(Math.PI/3)", "why": ["x = r cos θ = 4 × cos 60°", "= 4 × 0.5 = **2 m**"]},
+    {"id": "ph-4-03", "type": "number", "q": "A point is at (3, 4, 7) m in Cartesian coordinates. Find its cylindrical r.", "answer": 5, "unit": "m", "check": "Math.hypot(3,4)", "why": ["r = √(x^{2} + y^{2}) = √(9 + 16) = **5 m**", "z is not used. r is the distance from the z-axis, not from the origin."]},
+    {"id": "ph-4-04", "type": "number", "q": "A point has cylindrical coordinates r = 6 m, θ = 40°, z = 8 m. How far is it from the origin?", "answer": 10, "unit": "m", "check": "Math.hypot(6,8)", "why": ["Now z does count: √(r^{2} + z^{2}) = √(36 + 64) = **10 m**", "The angle does not affect the distance."]}
+   ]
+  },
+  {
+   "id": "ph-5", "name": "Points on a line and projection", "status": "covered",
+   "notes": [
+    "Point on the line from A to B: A + t(B − A). t = 0 is A, t = 1 is B, t = 0.5 is the midpoint.",
+    "Collinear: PR must be the same multiple of PQ in every component.",
+    "Scalar projection of u onto v = [[u · v // ‖v‖]]. Vector projection = [[u · v // ‖v‖^{2}]] times v.",
+    "Perpendicular part = u − (vector projection). Check: its dot product with v is 0."
+   ],
+   "questions": [
+    {"id": "ph-5-01", "type": "mcq", "q": "A is (1, 2) and B is (5, 10). Which point is at t = 0.75 on the line from A to B?", "options": ["(4, 8)", "(3, 6)", "(3.75, 7.5)", "(2, 4)"], "why": ["B − A = (4, 8)", "0.75 × (4, 8) = (3, 6)", "Add A: (1 + 3, 2 + 6) = **(4, 8)**"]},
+    {"id": "ph-5-02", "type": "mcq", "q": "P(1, 0, 2), Q(3, 1, 5), R(7, 3, 12). Are they collinear?", "options": ["No, the z ratio is different", "Yes, every ratio is 3", "No, the x ratio is different", "Yes, they share the same y step"], "why": ["PQ = (2, 1, 3) and PR = (6, 3, 10)", "Ratios: 6/2 = 3, 3/1 = 3, 10/3 = 3.33", "z does not match, so they are **not collinear**"]},
+    {"id": "ph-5-03", "type": "mcq", "q": "Find the midpoint of P(2, 0, −4) and R(6, 8, 2).", "options": ["(4, 4, −1)", "(4, 4, −3)", "(2, 4, 3)", "(8, 8, −2)"], "why": ["Average each coordinate:", "(2 + 6)/2 = 4, (0 + 8)/2 = 4, (−4 + 2)/2 = −1"]},
+    {"id": "ph-5-04", "type": "mcq", "fig": "projection", "q": "What does the length marked X stand for?", "options": ["The scalar projection of u onto v", "The scalar projection of v onto u", "The magnitude of the cross product", "The part of u perpendicular to v"], "why": ["X is the shadow that u casts along v: ‖u‖ cos θ, which equals [[u · v // ‖v‖]]."]},
+    {"id": "ph-5-05", "type": "number", "q": "u = 4î + 2ĵ and v = 3î + 4ĵ. Find the scalar projection of u onto v.", "answer": 4, "check": "(12+8)/5", "why": ["u · v = 12 + 8 = 20", "‖v‖ = √(9 + 16) = 5", "20 ÷ 5 = **4**"]},
+    {"id": "ph-5-06", "type": "number", "q": "a = 2î + 3ĵ + k̂ and b = î + 2ĵ + 2k̂. Find the scalar projection of a onto b. (A fraction is fine.)", "answer": 3.33333333, "answerText": "10/3", "check": "(2+6+2)/Math.sqrt(1+4+4)", "why": ["a · b = (2)(1) + (3)(2) + (1)(2) = 10", "‖b‖ = √(1 + 4 + 4) = 3", "[[10 // 3]] ≈ **3.33**"]},
+    {"id": "ph-5-07", "type": "mcq", "q": "a = 2î + 3ĵ + k̂, b = î + 2ĵ + 2k̂, a · b = 10, ‖b‖ = 3. What is the vector projection of a onto b?", "options": ["[[10 // 9]](î + 2ĵ + 2k̂)", "[[10 // 3]](î + 2ĵ + 2k̂)", "[[10 // 9]](2î + 3ĵ + k̂)", "[[3 // 10]](î + 2ĵ + 2k̂)"], "why": ["Divide by ‖b‖^{2} = 9, then multiply by **b**, the vector you project onto."]},
+    {"id": "ph-5-08", "type": "mcq", "q": "a = 2î + 3ĵ + k̂ and b = î + 2ĵ + 2k̂. The vector projection of a onto b is [[10 // 9]]b. What is the part of a perpendicular to b?", "options": ["[[1 // 9]](8î + 7ĵ − 11k̂)", "[[1 // 9]](8î − 7ĵ + 11k̂)", "[[1 // 3]](8î + 7ĵ − 11k̂)", "[[1 // 9]](28î + 47ĵ + 29k̂)"], "why": ["î: 2 − [[10 // 9]] = [[8 // 9]]", "ĵ: 3 − [[20 // 9]] = [[7 // 9]]", "k̂: 1 − [[20 // 9]] = −[[11 // 9]]", "Check against b: 8(1) + 7(2) − 11(2) = 8 + 14 − 22 = 0"]},
+    {"id": "ph-5-09", "type": "mcq", "q": "A scalar projection comes out as −1.46. What does the minus sign mean?", "options": ["The angle is more than 90°", "You made an arithmetic mistake", "The vectors are perpendicular", "The vector has negative length"], "why": ["The shadow points backwards, opposite to v. That happens when the angle is between 90° and 180°."]}
+   ]
+  },
+  {
+   "id": "ph-6", "name": "Lecture 2: Work, power, torque, triple products", "status": "ready",
+   "notes": [
+    "Work W = F · d = Fd cos θ. Average power P = [[W // t]]. Also P = F · v.",
+    "Torque τ = r × F, size rF sin θ. Moment arm d = [[τ // F]].",
+    "Cross product, part by part: î: r_{y}F_{z} − r_{z}F_{y}, ĵ: r_{z}F_{x} − r_{x}F_{z}, k̂: r_{x}F_{y} − r_{y}F_{x}.",
+    "Area of parallelogram = |u × v|. Triangle = half of that.",
+    "a · (b × c) gives a volume (use the size). Zero means the three vectors are coplanar.",
+    "BAC-CAB: u × (v × w) = v(u · w) − w(u · v)."
+   ],
+   "questions": [
+    {"id": "ph-6-01", "type": "number", "q": "F = (3, −1, 2) N moves an object through d = (4, 2, 1) m. Find the work done.", "answer": 12, "check": "3*4+(-1)*2+2*1", "why": ["W = F · d = (3)(4) + (−1)(2) + (2)(1)", "= 12 − 2 + 2 = **12 J**"], "unit": "J"},
+    {"id": "ph-6-02", "type": "number", "q": "A 50 N force at 60° to the direction of motion pulls a box 8 m. Find the work done.", "answer": 200, "check": "50*8*Math.cos(Math.PI/3)", "why": ["W = Fd cos θ = 50 × 8 × cos 60°", "= 400 × 0.5 = **200 J**"], "unit": "J"},
+    {"id": "ph-6-03", "type": "number", "q": "200 J of work is done in 4 s. Find the average power.", "answer": 50, "check": "200/4", "why": ["P = W ÷ t = 200 ÷ 4 = **50 W**"], "unit": "W"},
+    {"id": "ph-6-04", "type": "mcq", "q": "The work done by a force comes out negative. What does that mean?", "options": ["The force opposes the motion", "The object did not move", "The force is at 90° to the motion", "The answer must be wrong"], "why": ["The angle between F and d is more than 90° (π/2 rad), so cos θ is negative. Friction does this."]},
+    {"id": "ph-6-05", "type": "number", "q": "F = (4, 3, 0) N acts on a body moving at v = (2, −1, 5) m/s. Find the power.", "answer": 5, "check": "8-3", "why": ["P = F · v = (4)(2) + (3)(−1) + (0)(5)", "= 8 − 3 = **5 W**"], "unit": "W"},
+    {"id": "ph-6-06", "type": "number", "q": "r = 2î + ĵ m and F = 3î + 4ĵ N. The torque points along k̂. Find its size.", "answer": 5, "check": "2*4-1*3", "why": ["k̂ part = r_{x}F_{y} − r_{y}F_{x}", "= (2)(4) − (1)(3) = 8 − 3 = **5 N m**"], "unit": "N m"},
+    {"id": "ph-6-07", "type": "mcq", "q": "r = î + 2ĵ + 3k̂ m and F = 2î + k̂ N. Find τ = r × F in N m.", "options": ["2î + 5ĵ − 4k̂", "2î − 5ĵ − 4k̂", "2î + 5ĵ + 4k̂", "2î + 3k̂"], "why": ["î: r_{y}F_{z} − r_{z}F_{y} = (2)(1) − (3)(0) = 2", "ĵ: r_{z}F_{x} − r_{x}F_{z} = (3)(2) − (1)(1) = 5", "k̂: r_{x}F_{y} − r_{y}F_{x} = (1)(0) − (2)(2) = −4", "Watch the ĵ part. Its order is z then x, and that is where the sign usually goes wrong."]},
+    {"id": "ph-6-08", "type": "number", "q": "A 5 N force gives a torque of 20 N m. Find the moment arm.", "answer": 4, "check": "20/5", "why": ["d = τ ÷ F = 20 ÷ 5 = **4 m**"], "unit": "m"},
+    {"id": "ph-6-09", "type": "number", "q": "|u × v| = 12 square units. What is the area of the triangle with sides u and v?", "answer": 6, "check": "12/2", "why": ["The parallelogram has area 12. The triangle is half of it: **6**"]},
+    {"id": "ph-6-10", "type": "number", "q": "a = (1, 2, 0), b = (0, 1, 3), c = (2, 0, 1). Find a · (b × c).", "answer": 13, "check": "1*1+2*6+0*(-2)", "why": ["b × c, î: (1)(1) − (3)(0) = 1", "ĵ: (3)(2) − (0)(1) = 6", "k̂: (0)(0) − (1)(2) = −2", "a · (1, 6, −2) = 1 + 12 + 0 = **13**"]},
+    {"id": "ph-6-11", "type": "mcq", "q": "a · (b × c) = 0. What does that tell you?", "options": ["The three vectors lie in one plane", "The three vectors are all perpendicular", "The three vectors are all equal", "One of the vectors is negative"], "why": ["The box they form has no volume, so it is flat. Coplanar."]},
+    {"id": "ph-6-12", "type": "mcq", "q": "u = (1, 0, 1), v = (2, 1, 0), w = (0, 3, 1). Use BAC-CAB to find u × (v × w).", "options": ["(2, −5, −2)", "(2, 7, 2)", "(−2, 5, 2)", "(4, −1, −1)"], "why": ["u · w = 0 + 0 + 1 = 1", "u · v = 2 + 0 + 0 = 2", "v(1) − w(2) = (2, 1, 0) − (0, 6, 2) = **(2, −5, −2)**"]}
+   ]
+  },
+  {
+   "id": "ph-7", "name": "Lecture 3: Motion in a straight line", "status": "ready",
+   "notes": [
+    "Average velocity = [[displacement // time]]. Average speed = [[total distance // time]].",
+    "v = v_{i} + at. x = x_{i} + v_{i}t + [[1 // 2]]at^{2}. v^{2} = v_{i}^{2} + 2aΔx. Δx = [[v_{i} + v // 2]]t.",
+    "x-t graph: slope is velocity. v-t graph: slope is acceleration, area is displacement.",
+    "a and v with the same sign: speeding up. Opposite signs: slowing down.",
+    "Free fall (up positive): a = −9.8 m/s^{2} all the way, even at the top where v = 0."
+   ],
+   "questions": [
+    {"id": "ph-7-01", "type": "number", "q": "You walk 90 m east, then 50 m west, in 20 s. Find your average velocity (east positive).", "answer": 2, "check": "(90-50)/20", "why": ["Displacement = 90 − 50 = 40 m", "40 ÷ 20 = **2 m/s east**"], "unit": "m/s"},
+    {"id": "ph-7-02", "type": "number", "q": "You walk 90 m east, then 50 m west, in 20 s. Find your average **speed**.", "answer": 7, "check": "(90+50)/20", "why": ["Distance = 90 + 50 = 140 m", "140 ÷ 20 = **7 m/s**", "Speed uses the whole path. Velocity uses only start and finish."], "unit": "m/s"},
+    {"id": "ph-7-03", "type": "number", "q": "A car at constant 15 m/s passes the 20 m mark at t = 0. Where is it at t = 8 s?", "answer": 140, "check": "20+15*8", "why": ["x = x_{i} + vt = 20 + 15 × 8", "= 20 + 120 = **140 m**"], "unit": "m"},
+    {"id": "ph-7-04", "type": "number", "q": "A car goes from rest to 24 m/s in 8 s. Find its acceleration.", "answer": 3, "check": "24/8", "why": ["v = v_{i} + at", "24 = 0 + 8a, so a = **3 m/s^{2}**"], "unit": "m/s^{2}"},
+    {"id": "ph-7-05", "type": "number", "q": "A car starts from rest and accelerates at 3 m/s^{2} for 8 s. How far does it go?", "answer": 96, "check": "0.5*3*64", "why": ["Δx = v_{i}t + [[1 // 2]]at^{2} = 0 + [[1 // 2]] × 3 × 64", "= **96 m**"], "unit": "m"},
+    {"id": "ph-7-06", "type": "number", "q": "A car at 20 m/s brakes at 5 m/s^{2}. How far does it travel before it stops?", "answer": 40, "check": "400/10", "why": ["v^{2} = v_{i}^{2} + 2aΔx", "0 = 400 − 10Δx", "Δx = **40 m**"], "unit": "m"},
+    {"id": "ph-7-07", "type": "mcq", "q": "You double your speed. With the same brakes, the stopping distance becomes", "options": ["4 times as long", "2 times as long", "8 times as long", "the same"], "why": ["d = [[v_{0}^{2} // 2a]]. The speed is squared, so doubling it gives 2^{2} = 4."]},
+    {"id": "ph-7-08", "type": "mcq", "q": "You know v_{i}, a and Δx, and you want v. There is no time given. Which equation?", "options": ["v^{2} = v_{i}^{2} + 2aΔx", "v = v_{i} + at", "Δx = v_{i}t + [[1 // 2]]at^{2}", "Δx = [[v_{i} + v // 2]]t"], "why": ["Pick the equation that does not contain the thing you were not given."]},
+    {"id": "ph-7-09", "type": "mcq", "q": "What is the area under a velocity-time graph?", "options": ["Displacement", "Acceleration", "Average speed", "Change in velocity"], "why": ["Slope of v-t is acceleration. Area under v-t is displacement. Area under a-t is change in velocity."]},
+    {"id": "ph-7-10", "type": "mcq", "q": "v = −6 m/s and a = +2 m/s^{2}. What is the object doing?", "options": ["Slowing down", "Speeding up", "Standing still", "Moving at constant speed"], "why": ["Opposite signs means slowing down. It moves in the −x direction and its speed is dropping."]},
+    {"id": "ph-7-11", "type": "mcq", "q": "A ball is at the very top of its flight. Its velocity and acceleration are", "options": ["0 and 9.8 m/s^{2} downwards", "0 and 0", "9.8 m/s and 0", "9.8 m/s and 9.8 m/s^{2} upwards"], "why": ["It stops for an instant, but gravity never switches off. If a were 0, it would hang there."]},
+    {"id": "ph-7-12", "type": "number", "q": "A ball is thrown straight up at 14.7 m/s. How long does it take to reach the top? (g = 9.8 m/s^{2})", "answer": 1.5, "check": "14.7/9.8", "why": ["At the top v = 0", "0 = 14.7 − 9.8t", "t = 14.7 ÷ 9.8 = **1.5 s**"], "unit": "s"},
+    {"id": "ph-7-13", "type": "number", "q": "A ball is thrown straight up at 14.7 m/s. How high does it go? (g = 9.8 m/s^{2})", "answer": 11.0, "check": "14.7*14.7/19.6", "why": ["v^{2} = v_{i}^{2} − 2gh", "0 = 216.1 − 19.6h", "h = **11.0 m**"], "unit": "m"},
+    {"id": "ph-7-14", "type": "mcq", "q": "In a motion diagram the dots get further apart. The object is", "options": ["speeding up", "slowing down", "at constant velocity", "changing direction"], "why": ["The dots are at equal time steps, so a bigger gap means more distance in the same time."]}
+   ]
+  },
+  {
+   "id": "ph-8", "name": "Lecture 3: Motion using calculus", "status": "ready",
+   "notes": [
+    "Turn this on after you have done differentiation in maths. It uses the power rule: t^{n} becomes n t^{n−1}.",
+    "v = [[dx // dt]], a = [[dv // dt]]. At rest means v = 0.",
+    "Going backwards: integrate a to get v, integrate v to get x, and add the starting value each time."
+   ],
+   "questions": [
+    {"id": "ph-8-01", "type": "number", "q": "x(t) = 2t^{2} + 4t + 1 (metres). Find v at t = 3 s.", "answer": 16, "check": "4*3+4", "why": ["v = dx/dt = 4t + 4", "v(3) = 12 + 4 = **16 m/s**"], "unit": "m/s"},
+    {"id": "ph-8-02", "type": "number", "q": "x(t) = t^{2} − 6t + 2. When is the particle at rest?", "answer": 3, "check": "6/2", "why": ["v = 2t − 6", "At rest: 2t − 6 = 0, so t = **3 s**"], "unit": "s"},
+    {"id": "ph-8-03", "type": "number", "q": "v(t) = 5t − t^{2} m/s. Find the acceleration at t = 4 s.", "answer": -3, "check": "5-8", "why": ["a = dv/dt = 5 − 2t", "a(4) = 5 − 8 = **−3 m/s^{2}**"], "unit": "m/s^{2}"},
+    {"id": "ph-8-04", "type": "number", "q": "a(t) = 6t m/s^{2} and v = 2 m/s at t = 0. Find v at t = 2 s.", "answer": 14, "check": "2+3*4", "why": ["Integrate: v = 2 + 3t^{2}", "v(2) = 2 + 3 × 4 = **14 m/s**", "Forgetting the starting 2 m/s is the usual mistake."], "unit": "m/s"}
+   ]
+  },
+  {
+   "id": "ph-9", "name": "Lecture 4: Projectiles, circles and relative velocity", "status": "ready",
+   "notes": [
+    "Projectile: horizontal and vertical are separate. v_{x} = v_{0} cos θ stays constant. v_{y} = v_{0} sin θ − gt.",
+    "H = [[(v_{0} sin θ)^{2} // 2g]]. R = [[v_{0}^{2} sin 2θ // g]] (only when it lands at launch height). Longest range at 45°.",
+    "Circular motion: a_{c} = [[v^{2} // r]] towards the centre, T = [[2πr // v]], ω = [[v // r]].",
+    "If the speed also changes: a = √(a_{t}^{2} + a_{c}^{2}).",
+    "Relative velocity: v_{AB} = v_{A} − v_{B}, using vectors."
+   ],
+   "questions": [
+    {"id": "ph-9-01", "type": "number", "q": "A particle moves from A(1, 2, 2) m to B(3, 5, 8) m. Find the size of its displacement.", "answer": 7, "check": "Math.sqrt(4+9+36)", "why": ["Δr = (2, 3, 6) m", "√(4 + 9 + 36) = √49 = **7 m**"], "unit": "m"},
+    {"id": "ph-9-02", "type": "mcq", "q": "Ignoring air, what stays constant during projectile flight?", "options": ["The horizontal velocity", "The vertical velocity", "The total speed", "The height"], "why": ["Gravity acts only downwards, so nothing changes v_{x}."]},
+    {"id": "ph-9-03", "type": "number", "q": "A ball is kicked at 28 m/s at 30° above the ground. Find its maximum height. (g = 9.8)", "answer": 10, "check": "196/19.6", "why": ["v_{0} sin 30° = 28 × 0.5 = 14 m/s", "H = 14^{2} ÷ 19.6 = 196 ÷ 19.6 = **10 m**"], "unit": "m"},
+    {"id": "ph-9-04", "type": "number", "q": "A ball is kicked at 28 m/s at 30° above the ground. How long is it in the air? (g = 9.8)", "answer": 2.86, "check": "28/9.8", "why": ["Time up = 14 ÷ 9.8 = 1.43 s", "Total = 2 × 1.43 = **2.86 s**"], "unit": "s"},
+    {"id": "ph-9-05", "type": "number", "q": "A ball is kicked at 28 m/s at 30° above the ground. Find the range. (g = 9.8)", "answer": 69.3, "check": "784*Math.sin(Math.PI/3)/9.8", "why": ["R = [[v_{0}^{2} sin 2θ // g]] = [[784 × sin 60° // 9.8]]", "= [[784 × 0.866 // 9.8]] = **69.3 m**"], "unit": "m"},
+    {"id": "ph-9-06", "type": "mcq", "q": "Which launch angle gives the longest range on level ground?", "options": ["45° (π/4)", "30° (π/6)", "60° (π/3)", "90° (π/2)"], "why": ["R depends on sin 2θ, which is largest (1) when 2θ = 90°."]},
+    {"id": "ph-9-07", "type": "number", "q": "A car goes round a bend of radius 40 m at 12 m/s. Find its centripetal acceleration.", "answer": 3.6, "check": "144/40", "why": ["a_{c} = v^{2} ÷ r = 144 ÷ 40 = **3.6 m/s^{2}** towards the centre"], "unit": "m/s^{2}"},
+    {"id": "ph-9-08", "type": "mcq", "q": "An object moves in a circle at constant speed. Is it accelerating?", "options": ["Yes, its direction keeps changing", "No, its speed is constant", "No, the forces on it balance", "Only when it goes faster"], "why": ["Velocity includes direction. The acceleration points to the centre."]},
+    {"id": "ph-9-09", "type": "number", "q": "A car on a circular track has a_{c} = 4 m/s^{2} and is braking at 3 m/s^{2}. Find its total acceleration.", "answer": 5, "check": "Math.hypot(3,4)", "why": ["The two are at right angles: √(3^{2} + 4^{2}) = **5 m/s^{2}**"], "unit": "m/s^{2}"},
+    {"id": "ph-9-10", "type": "number", "q": "Two cars drive towards each other at 25 m/s and 15 m/s. What is their relative speed?", "answer": 40, "check": "25+15", "why": ["v_{AB} = 25 − (−15) = **40 m/s**"], "unit": "m/s"},
+    {"id": "ph-9-11", "type": "number", "q": "A boat heads north at 8 m/s relative to the water. The river flows east at 6 m/s. Find its speed relative to the shore.", "answer": 10, "check": "Math.hypot(8,6)", "why": ["At right angles, so √(8^{2} + 6^{2}) = √100 = **10 m/s**"], "unit": "m/s"},
+    {"id": "ph-9-12", "type": "number", "q": "A boat heads north at 8 m/s across a river flowing east at 6 m/s. The river is 160 m wide. How far downstream does it land?", "answer": 120, "check": "160/8*6", "why": ["Time to cross uses only the northward speed: 160 ÷ 8 = 20 s", "Drift = 6 × 20 = **120 m**"], "unit": "m"}
+   ]
+  },
+  {
+   "id": "ph-10", "name": "Lecture 5: Newton's laws", "status": "ready",
+   "notes": [
+    "First law: with no net force, velocity stays constant. Second law: F_{net} = ma. Third law: F_{12} = −F_{21}, on **different** objects.",
+    "Mass (kg) is the same everywhere. Weight W = mg (N) changes with place.",
+    "Lift going up with acceleration a: N = m(g + a). Accelerating down: N = m(g − a). Free fall: N = 0.",
+    "Frictionless incline: a = g sin θ, N = mg cos θ.",
+    "Atwood machine: a = [[(m_{2} − m_{1})g // m_{1} + m_{2}]], T = m_{1}(g + a), with m_{2} the heavier one."
+   ],
+   "questions": [
+    {"id": "ph-10-01", "type": "mcq", "q": "A box slides at constant velocity. The net force on it is", "options": ["zero", "in the direction of motion", "against the direction of motion", "equal to its weight"], "why": ["Constant velocity means a = 0, so F_{net} = 0. Motion does not need a net force. Changing motion does."]},
+    {"id": "ph-10-02", "type": "number", "q": "Forces (4, 1) N, (−1, 5) N and (0, −2) N act on an object. Find the size of the net force.", "answer": 5, "check": "Math.hypot(3,4)", "why": ["x: 4 − 1 + 0 = 3 N", "y: 1 + 5 − 2 = 4 N", "√(9 + 16) = **5 N**"], "unit": "N"},
+    {"id": "ph-10-03", "type": "number", "q": "A 24 N force pulls a 6 kg box on a frictionless floor. Find the acceleration.", "answer": 4, "check": "24/6", "why": ["a = F ÷ m = 24 ÷ 6 = **4 m/s^{2}**"], "unit": "m/s^{2}"},
+    {"id": "ph-10-04", "type": "mcq", "q": "Which of these is an inertial frame?", "options": ["A train at constant velocity", "A car braking at a junction", "A spinning merry-go-round", "A bus going round a bend"], "why": ["Inertial means not accelerating. Going round a bend counts as accelerating, even at constant speed."]},
+    {"id": "ph-10-05", "type": "mcq", "q": "A book rests on a table. What is the reaction to the weight of the book (Earth pulling the book)?", "options": ["The book pulling the Earth up", "The table pushing the book up", "The book pushing the table down", "The friction between them"], "why": ["Third law pairs swap the two objects: Earth pulls book, book pulls Earth. The table push belongs to a different pair."]},
+    {"id": "ph-10-06", "type": "mcq", "q": "Action and reaction are equal and opposite. Why do they not cancel?", "options": ["They act on different objects", "One is always slightly bigger", "They act at different times", "They are not real forces"], "why": ["Forces can only cancel if they act on the same object."]},
+    {"id": "ph-10-07", "type": "number", "q": "A 60 kg student stands in a lift accelerating upwards at 2 m/s^{2}. What does the scale read, in newtons? (g = 9.8)", "answer": 708, "check": "60*11.8", "why": ["N = m(g + a) = 60 × (9.8 + 2)", "= 60 × 11.8 = **708 N**"], "unit": "N"},
+    {"id": "ph-10-08", "type": "mcq", "q": "Why does an astronaut in orbit feel weightless?", "options": ["They are in free fall, with no normal force", "There is no gravity at that height", "Their mass becomes zero in space", "The spacecraft pushes them upwards"], "why": ["At 400 km gravity is still about 89% of its value on the ground. What is missing is a surface pushing back."]},
+    {"id": "ph-10-09", "type": "number", "q": "A block slides down a frictionless 30° slope. Find its acceleration. (g = 9.8)", "answer": 4.9, "check": "9.8*0.5", "why": ["a = g sin θ = 9.8 × sin 30°", "= 9.8 × 0.5 = **4.9 m/s^{2}**", "The mass does not matter."], "unit": "m/s^{2}"},
+    {"id": "ph-10-10", "type": "number", "q": "A 10 N force pushes a 3 kg block, which pushes a 2 kg block in front of it (no friction). Find the contact force between them.", "answer": 4, "check": "2*10/5", "why": ["Together: a = 10 ÷ 5 = 2 m/s^{2}", "Only the contact force acts on the 2 kg block: 2 × 2 = **4 N**"], "unit": "N"},
+    {"id": "ph-10-11", "type": "number", "q": "An Atwood machine has masses 4 kg and 6 kg. Find the acceleration. (g = 9.8)", "answer": 1.96, "check": "2*9.8/10", "why": ["a = [[(6 − 4) × 9.8 // 6 + 4]] = [[19.6 // 10]] = **1.96 m/s^{2}**"], "unit": "m/s^{2}"},
+    {"id": "ph-10-12", "type": "number", "q": "An Atwood machine with masses 4 kg and 6 kg accelerates at 1.96 m/s^{2}. Find the tension. (g = 9.8)", "answer": 47.0, "check": "4*(9.8+1.96)", "why": ["T = m_{1}(g + a) = 4 × 11.76 = **47.0 N**", "It must be between 39.2 N and 58.8 N, the two weights. It is."], "unit": "N"}
+   ]
+  },
+  {
+   "id": "ph-11", "name": "Lecture 6: Work, energy and rotation", "status": "ready",
+   "notes": [
+    "W_{net} = ΔK = [[1 // 2]]mv_{2}^{2} − [[1 // 2]]mv_{1}^{2}. Spring energy = [[1 // 2]]kx^{2}. Gravity energy = mgh.",
+    "P = [[W // t]] = Fv. For rotation P = τω. Efficiency = [[P_{out} // P_{in}]] × 100%.",
+    "Rotation copies straight-line motion: ω = ω_{0} + αt, θ = ω_{0}t + [[1 // 2]]αt^{2}, τ = Iα, K = [[1 // 2]]Iω^{2}, L = Iω.",
+    "I: ring MR^{2}, solid disk [[1 // 2]]MR^{2}, solid sphere [[2 // 5]]MR^{2}, rod about its centre [[1 // 12]]ML^{2}.",
+    "**Slide mistake**: Example 2 (the disk) gives K_{rot} = 5.0 × 10^{3} J. [[1 // 2]](0.18)(333.3)^{2} is really **1.0 × 10^{4} J**. The other four answers are right."
+   ],
+   "questions": [
+    {"id": "ph-11-01", "type": "mcq", "q": "The net work done on an object equals its change in", "options": ["kinetic energy", "potential energy", "momentum", "power"], "why": ["That is the work-energy theorem: W_{net} = ΔK."]},
+    {"id": "ph-11-02", "type": "number", "q": "A net 160 J of work is done on a 5 kg crate, starting from rest. Find its final speed.", "answer": 8, "check": "Math.sqrt(320/5)", "why": ["160 = [[1 // 2]] × 5 × v^{2} = 2.5v^{2}", "v^{2} = 64, v = **8 m/s**"], "unit": "m/s"},
+    {"id": "ph-11-03", "type": "mcq", "q": "Which force is conservative?", "options": ["Gravity", "Friction", "Air resistance", "Kinetic drag in water"], "why": ["For a conservative force the work depends only on where you start and finish. Springs are conservative too."]},
+    {"id": "ph-11-04", "type": "number", "q": "A spring with k = 400 N/m is stretched by 0.1 m. Find the energy stored.", "answer": 2, "check": "0.5*400*0.01", "why": ["U = [[1 // 2]]kx^{2} = 0.5 × 400 × 0.01 = **2 J**"], "unit": "J"},
+    {"id": "ph-11-05", "type": "number", "q": "A machine takes in 500 W and gives out 400 W of useful power. Find its efficiency.", "answer": 80, "check": "400/500*100", "why": ["400 ÷ 500 × 100% = **80%**"], "unit": "%"},
+    {"id": "ph-11-06", "type": "number", "q": "Find the moment of inertia of a solid disk of mass 4 kg and radius 0.30 m.", "answer": 0.18, "check": "0.5*4*0.09", "why": ["I = [[1 // 2]]MR^{2} = 0.5 × 4 × 0.09 = **0.18 kg m^{2}**"], "unit": "kg m^{2}"},
+    {"id": "ph-11-07", "type": "number", "q": "A torque of 12 N m acts on a body with I = 3 kg m^{2}. Find the angular acceleration.", "answer": 4, "check": "12/3", "why": ["α = τ ÷ I = 12 ÷ 3 = **4 rad/s^{2}**"], "unit": "rad/s^{2}"},
+    {"id": "ph-11-08", "type": "number", "q": "A wheel starts from rest with α = 4 rad/s^{2}. Find its angular speed after 5 s.", "answer": 20, "check": "4*5", "why": ["ω = ω_{0} + αt = 0 + 20 = **20 rad/s**"], "unit": "rad/s"},
+    {"id": "ph-11-09", "type": "number", "q": "The disk from the Lecture 6 example has I = 0.18 kg m^{2} and ω = 333.3 rad/s. Work out its rotational kinetic energy yourself.", "answer": 10000, "check": "0.5*0.18*333.33*333.33", "why": ["K = [[1 // 2]]Iω^{2} = 0.5 × 0.18 × (333.3)^{2}", "= 0.09 × 111 111 = **10 000 J**", "The slide says 5 000 J. That is a mistake.", "You can check it: work = τθ = 12 × 833.3 = 10 000 J."], "unit": "J"},
+    {"id": "ph-11-10", "type": "mcq", "q": "A ring and a solid disk have the same mass and radius. Which has the bigger moment of inertia?", "options": ["The ring, its mass is further out", "The disk, it has more material", "They are the same", "It depends on the speed"], "why": ["Ring MR^{2}, disk [[1 // 2]]MR^{2}. Mass further from the axis counts for more."]},
+    {"id": "ph-11-11", "type": "mcq", "q": "When is angular momentum conserved?", "options": ["When the external torque is zero", "When the speed is constant", "When the mass is zero", "When the radius is constant"], "why": ["τ = [[dL // dt]], so no torque means L does not change. A skater pulls in their arms, I drops and ω rises."]}
+   ]
+  },
+  {
+   "id": "ph-12", "name": "Lecture 6: Equilibrium, fluids, gravity and SHM", "status": "ready",
+   "notes": [
+    "Static equilibrium needs both: ΣF = 0 **and** Στ = 0.",
+    "Stress = [[F // A]], strain = [[ΔL // L]], Young modulus Y = [[stress // strain]].",
+    "P = P_{0} + ρgh. Buoyant force = ρ_{fluid}V_{sub}g. Hydraulic lift: [[F_{1} // A_{1}]] = [[F_{2} // A_{2}]].",
+    "Continuity: A_{1}v_{1} = A_{2}v_{2}. Bernoulli: P + [[1 // 2]]ρv^{2} + ρgy = constant.",
+    "Orbit: v = √(GM/r). Kepler: T^{2} is proportional to r^{3}. Escape speed: √(2GM/r).",
+    "SHM: F = −kx, ω = √(k/m), v_{max} = ωA, E = [[1 // 2]]kA^{2}. Pendulum: T = 2π√(L/g)."
+   ],
+   "questions": [
+    {"id": "ph-12-01", "type": "mcq", "q": "For a rigid body to be in static equilibrium you need", "options": ["ΣF = 0 and Στ = 0", "ΣF = 0 only", "Στ = 0 only", "ΣF = ma"], "why": ["Two equal and opposite forces at different points still make it turn, so the torque condition is needed too."]},
+    {"id": "ph-12-02", "type": "number", "q": "A wire of area 2 × 10^{-6} m^{2} carries a load of 100 N. Find the stress.", "answer": 50000000.0, "check": "100/2e-6", "why": ["Stress = F ÷ A = 100 ÷ (2 × 10^{-6}) = **5 × 10^{7} Pa**"], "unit": "Pa"},
+    {"id": "ph-12-03", "type": "number", "q": "Find the extra pressure 10 m below the surface of water. (ρ = 1000 kg/m^{3}, g = 9.8)", "answer": 98000, "check": "1000*9.8*10", "why": ["ρgh = 1000 × 9.8 × 10 = **98 000 Pa**", "That is about one extra atmosphere."], "unit": "Pa"},
+    {"id": "ph-12-04", "type": "number", "q": "In a hydraulic lift A_{1} = 0.01 m^{2}, A_{2} = 0.5 m^{2} and F_{1} = 60 N. Find F_{2}.", "answer": 3000, "check": "60*0.5/0.01", "why": ["F_{2} = F_{1} × [[A_{2} // A_{1}]] = 60 × 50 = **3000 N**"], "unit": "N"},
+    {"id": "ph-12-05", "type": "mcq", "q": "The buoyant force on an object equals", "options": ["the weight of the fluid displaced", "the weight of the object itself", "the mass of the object in air", "the pressure at the surface"], "why": ["Archimedes' principle. It equals the object's own weight only when it floats."]},
+    {"id": "ph-12-06", "type": "number", "q": "Water flows at 3 m/s in a pipe of diameter 6 cm. The pipe narrows to 3 cm. Find the new speed.", "answer": 12, "check": "3*4", "why": ["Area goes with diameter squared: (6/3)^{2} = 4 times smaller", "v_{2} = 3 × 4 = **12 m/s**"], "unit": "m/s"},
+    {"id": "ph-12-07", "type": "mcq", "q": "In a horizontal pipe, where the fluid speeds up the pressure", "options": ["drops", "rises", "stays the same", "becomes zero"], "why": ["Bernoulli: P + [[1 // 2]]ρv^{2} is constant, so if v goes up, P comes down."]},
+    {"id": "ph-12-08", "type": "number", "q": "A 0.5 kg block is on a spring with k = 200 N/m. Find ω.", "answer": 20, "check": "Math.sqrt(400)", "why": ["ω = √(k/m) = √(200 ÷ 0.5) = √400 = **20 rad/s**"], "unit": "rad/s"},
+    {"id": "ph-12-09", "type": "number", "q": "An oscillator has ω = 20 rad/s and amplitude 0.10 m. Find its maximum speed.", "answer": 2, "check": "20*0.1", "why": ["v_{max} = ωA = 20 × 0.10 = **2.0 m/s**, at the middle"], "unit": "m/s"},
+    {"id": "ph-12-10", "type": "number", "q": "Find the period of a 1.0 m pendulum. (g = 9.8)", "answer": 2.007, "check": "2*Math.PI*Math.sqrt(1/9.8)", "why": ["T = 2π√(1.0 ÷ 9.8) = 2π × 0.319", "= **2.01 s**", "The mass of the bob does not matter."], "unit": "s"},
+    {"id": "ph-12-11", "type": "mcq", "q": "A satellite moves to an orbit with 4 times the radius. Its period becomes", "options": ["8 times longer", "4 times longer", "2 times longer", "16 times longer"], "why": ["T^{2} goes with r^{3}: 4^{3} = 64, and √64 = **8**."]},
+    {"id": "ph-12-12", "type": "mcq", "q": "Resonance happens when the driving frequency is", "options": ["close to the natural frequency", "much larger than the natural frequency", "equal to zero", "exactly half the amplitude"], "why": ["That is when the amplitude is largest. Engineers design bridges and machines to stay away from it."]}
+   ]
+  },
+  {
+   "id": "ph-13", "name": "Lecture 7: Waves and sound", "status": "ready",
+   "notes": [
+    "v = fλ. k = [[2π // λ]]. ω = 2πf. Also v = [[ω // k]].",
+    "Transverse: vibration at 90° to travel (string, light). Longitudinal: along the travel (sound).",
+    "String: v = √(T/µ). Sound in a fluid: v = √(B/ρ). In a gas: v = √(γRT/M).",
+    "Standing wave: nodes do not move, neighbouring nodes are λ/2 apart. String fixed at both ends: λ_{n} = [[2L // n]].",
+    "Beats: f_{b} = |f_{1} − f_{2}|. Doppler: f′ = f [[v ± v_{o} // v ∓ v_{s}]], top signs for moving closer."
+   ],
+   "questions": [
+    {"id": "ph-13-01", "type": "mcq", "q": "Which of these is a longitudinal wave?", "options": ["Sound in air", "Light", "A wave on a string", "Radio waves"], "why": ["The air vibrates along the direction the sound travels, in compressions and rarefactions."]},
+    {"id": "ph-13-02", "type": "number", "q": "Sound of frequency 680 Hz travels at 340 m/s. Find its wavelength.", "answer": 0.5, "check": "340/680", "why": ["λ = v ÷ f = 340 ÷ 680 = **0.50 m**"], "unit": "m"},
+    {"id": "ph-13-03", "type": "number", "q": "A string has tension 180 N and mass per length 5.0 × 10^{-2} kg/m. Find the wave speed.", "answer": 60, "check": "Math.sqrt(180/0.05)", "why": ["v = √(T/µ) = √(180 ÷ 0.05) = √3600 = **60 m/s**"], "unit": "m/s"},
+    {"id": "ph-13-04", "type": "number", "q": "A wave is y = 0.02 sin(4x − 80t), in SI units. Find its speed.", "answer": 20, "check": "80/4", "why": ["Compare with A sin(kx − ωt): k = 4, ω = 80", "v = ω ÷ k = 80 ÷ 4 = **20 m/s**"], "unit": "m/s"},
+    {"id": "ph-13-05", "type": "mcq", "q": "What does a wave carry from place to place?", "options": ["Energy", "Matter", "Both matter and energy", "Mass only"], "why": ["The medium only vibrates around its own spot."]},
+    {"id": "ph-13-06", "type": "mcq", "q": "Points on a standing wave that never move are called", "options": ["nodes", "antinodes", "crests", "rarefactions"], "why": ["Antinodes are the places with the biggest movement."]},
+    {"id": "ph-13-07", "type": "number", "q": "A string 0.6 m long is fixed at both ends. Find the wavelength of its first standing wave (n = 1).", "answer": 1.2, "check": "2*0.6", "why": ["λ_{1} = [[2L // 1]] = 2 × 0.6 = **1.2 m**", "Only half a wave fits on the string."], "unit": "m"},
+    {"id": "ph-13-08", "type": "number", "q": "Two tuning forks of 256 Hz and 260 Hz sound together. How many beats per second do you hear?", "answer": 4, "check": "260-256", "why": ["f_{b} = |260 − 256| = **4 Hz**"], "unit": "Hz"},
+    {"id": "ph-13-09", "type": "mcq", "q": "Two identical waves meet exactly out of phase (φ = π, 180°). The resulting amplitude is", "options": ["0", "A", "2A", "A/2"], "why": ["A_{res} = 2A cos(φ/2) = 2A cos 90° = 0. That is destructive interference."]},
+    {"id": "ph-13-10", "type": "number", "q": "An ambulance with a 700 Hz siren drives towards you at 30 m/s. Sound travels at 340 m/s. What frequency do you hear?", "answer": 767.7, "check": "700*340/310", "why": ["Source moving towards you: f′ = f × [[v // v − v_{s}]]", "= 700 × [[340 // 310]] = **768 Hz**", "Moving closer must give a higher frequency, so this makes sense."], "unit": "Hz"},
+    {"id": "ph-13-11", "type": "mcq", "q": "When air gets hotter, the speed of sound in it", "options": ["increases", "decreases", "stays the same", "drops to zero"], "why": ["v = √(γRT/M), so it goes up with T."]}
+   ]
+  },
+  {
+   "id": "ph-14", "name": "Lecture 7: Thermodynamics", "status": "ready",
+   "notes": [
+    "Heat is energy moving because of a temperature difference. Temperature relates to the average kinetic energy of the particles.",
+    "Q = mcΔT. Change of phase: Q = mL. T(K) = °C + 273.15.",
+    "Linear expansion: ΔL = αL_{0}ΔT. Area uses about 2α, volume about 3α.",
+    "First law: ΔU = Q − W. Isochoric: W = 0. Adiabatic: Q = 0. Isothermal (ideal gas): ΔU = 0.",
+    "Engine: W = Q_{H} − Q_{C}, efficiency η = 1 − [[Q_{C} // Q_{H}]], always below 1.",
+    "The Lecture 7 outline also lists electromagnetism and optics, but they are not in the file you sent."
+   ],
+   "questions": [
+    {"id": "ph-14-01", "type": "mcq", "q": "What is heat?", "options": ["Energy transferred because of a temperature difference", "The total energy stored inside a body", "A measure of how hot or cold a body is", "The average kinetic energy of the particles"], "why": ["Heat is energy in transit. How hot something is, is its temperature."]},
+    {"id": "ph-14-02", "type": "number", "q": "How much heat raises 2 kg of water by 10 °C? (c = 4200 J/kg °C)", "answer": 84000, "check": "2*4200*10", "why": ["Q = mcΔT = 2 × 4200 × 10 = **84 000 J**"], "unit": "J"},
+    {"id": "ph-14-03", "type": "number", "q": "A 2.0 m steel rod warms by 50 °C. α = 1.2 × 10^{-5} per °C. Find its expansion in mm.", "answer": 1.2, "check": "1.2e-5*2*50*1000", "why": ["ΔL = αL_{0}ΔT = 1.2 × 10^{-5} × 2.0 × 50", "= 1.2 × 10^{-3} m = **1.2 mm**"], "unit": "mm"},
+    {"id": "ph-14-04", "type": "number", "q": "A gas takes in 500 J of heat and does 200 J of work. Find its change in internal energy.", "answer": 300, "check": "500-200", "why": ["ΔU = Q − W = 500 − 200 = **300 J**"], "unit": "J"},
+    {"id": "ph-14-05", "type": "mcq", "q": "In an adiabatic process", "options": ["no heat enters or leaves", "the volume is constant", "the temperature is constant", "no work is done"], "why": ["Constant volume is isochoric. Constant temperature is isothermal."]},
+    {"id": "ph-14-06", "type": "number", "q": "An engine absorbs 800 J and rejects 600 J. Find its efficiency as a percentage.", "answer": 25, "check": "(1-600/800)*100", "why": ["W = 800 − 600 = 200 J", "η = 200 ÷ 800 = 0.25 = **25%**"], "unit": "%"},
+    {"id": "ph-14-07", "type": "mcq", "q": "Which law says heat cannot flow by itself from cold to hot?", "options": ["The second law", "The first law", "The zeroth law", "The law of expansion"], "why": ["That is the Clausius statement. The Kelvin-Planck version says no engine can turn all its heat into work."]},
+    {"id": "ph-14-08", "type": "mcq", "q": "A is in thermal equilibrium with C, and B is too. So A and B are in equilibrium with each other. Which law?", "options": ["The zeroth law", "The first law", "The second law", "Fourier's law"], "why": ["It is the basis for having temperature at all."]},
+    {"id": "ph-14-09", "type": "number", "q": "1 kg of water at 80 °C is mixed with 3 kg at 20 °C. Find the final temperature, ignoring losses.", "answer": 35, "check": "(80+60)/4", "why": ["Same substance, so c cancels.", "T_{f} = [[1 × 80 + 3 × 20 // 1 + 3]] = [[140 // 4]] = **35 °C**"], "unit": "°C"}
+   ]
+  }
+ ]
+}

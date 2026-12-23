@@ -1,0 +1,1133 @@
+{
+ "questions": [
+  {
+   "id": "w-maths-1",
+   "course": "maths",
+   "topic": "cx-3",
+   "title": "Powers and roots of a complex number",
+   "intro": "Let z = 1 + √3 i.",
+   "parts": [
+    {
+     "q": "Find the modulus and argument of z.",
+     "marks": 3,
+     "scheme": [
+      "r = √(1 + 3) = 2 (1)",
+      "tan^{-1}(√3/1) = 60° (1)",
+      "z is in Q1, so θ = 60° (π/3 rad) (1)"
+     ]
+    },
+    {
+     "q": "Use De Moivre to find z^{6} in the form a + bi.",
+     "marks": 3,
+     "scheme": [
+      "z^{6} = 2^{6}∠(6 × 60°) (1)",
+      "= 64∠360° (1)",
+      "= 64 + 0i (1)"
+     ]
+    },
+    {
+     "q": "Find all three cube roots of z in polar form.",
+     "marks": 4,
+     "scheme": [
+      "Modulus of each root = 2^{1/3} ≈ 1.26 (1)",
+      "Angles = [[60° + 360°k // 3]] for k = 0, 1, 2 (1)",
+      "20°, 140°, 260° (π/9, 7π/9, 13π/9 rad) (2)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "Math.pow(2,1/3)",
+     1.26
+    ],
+    [
+     "Math.pow(2,6)*Math.cos(6*Math.PI/3)",
+     64
+    ]
+   ]
+  },
+  {
+   "id": "w-maths-2",
+   "course": "maths",
+   "topic": "cx-3",
+   "title": "Solve and factorise",
+   "intro": "This is the same kind of question as your assignment, with new numbers.",
+   "parts": [
+    {
+     "q": "Solve z^{4} + 16 = 0. Give all four roots in the form a + bi.",
+     "marks": 6,
+     "scheme": [
+      "z^{4} = −16 = 16∠180° (1)",
+      "Modulus of each root = 16^{1/4} = 2 (1)",
+      "Angles = [[180° + 360°k // 4]] = 45°, 135°, 225°, 315° (π/4, 3π/4, 5π/4, 7π/4 rad) (2)",
+      "√2 + √2 i, −√2 + √2 i, −√2 − √2 i, √2 − √2 i (2)"
+     ]
+    },
+    {
+     "q": "Hence write z^{4} + 16 as two quadratics with real coefficients.",
+     "marks": 4,
+     "scheme": [
+      "Pair each root with its conjugate (1)",
+      "√2 ± √2 i: sum 2√2, product 4, giving z^{2} − 2√2 z + 4 (1)",
+      "−√2 ± √2 i: sum −2√2, product 4, giving z^{2} + 2√2 z + 4 (1)",
+      "z^{4} + 16 = (z^{2} − 2√2 z + 4)(z^{2} + 2√2 z + 4) (1)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "2*Math.cos(Math.PI/4)",
+     1.41421
+    ],
+    [
+     "8-Math.pow(2*Math.SQRT2,2)+0",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "w-maths-3",
+   "course": "maths",
+   "topic": "cx-3",
+   "title": "Regions and domains",
+   "intro": "Consider the region |2z − 4 + 6i| < 8.",
+   "parts": [
+    {
+     "q": "Find the centre and radius of the region.",
+     "marks": 3,
+     "scheme": [
+      "Factor out 2: 2|z − 2 + 3i| < 8 (1)",
+      "|z − (2 − 3i)| < 4 (1)",
+      "Centre 2 − 3i, radius 4 (1)"
+     ]
+    },
+    {
+     "q": "Sketch it on an Argand diagram.",
+     "marks": 3,
+     "scheme": [
+      "Axes labelled Re and Im (1)",
+      "Circle with centre (2, −3) and radius 4 (1)",
+      "Dashed boundary with the inside shaded (1)"
+     ]
+    },
+    {
+     "q": "State, with reasons, whether it is a domain.",
+     "marks": 3,
+     "scheme": [
+      "Open, because the boundary is not included (<) (1)",
+      "Connected, because it is one piece (1)",
+      "Open and connected, so it **is** a domain (1)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "8/2",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "w-maths-4",
+   "course": "maths",
+   "topic": "fn-3",
+   "title": "Hyperbolic functions",
+   "intro": "Show every step.",
+   "parts": [
+    {
+     "q": "Prove from the definitions that cosh^{2}x − sinh^{2}x = 1.",
+     "marks": 4,
+     "scheme": [
+      "Correct definitions of cosh x and sinh x (1)",
+      "cosh^{2}x = [[e^{2x} + 2 + e^{−2x} // 4]] (1)",
+      "sinh^{2}x = [[e^{2x} − 2 + e^{−2x} // 4]] (1)",
+      "Subtract to get [[4 // 4]] = 1 (1)"
+     ]
+    },
+    {
+     "q": "Solve sinh x = [[4 // 3]], giving the exact answer.",
+     "marks": 5,
+     "scheme": [
+      "e^{x} − e^{−x} = [[8 // 3]] (1)",
+      "Multiply by 3e^{x}, let u = e^{x}: 3u^{2} − 8u − 3 = 0 (1)",
+      "(3u + 1)(u − 3) = 0 (1)",
+      "u = 3 only, because e^{x} is positive (1)",
+      "x = ln 3 (1)"
+     ]
+    },
+    {
+     "q": "Hence find tanh x for that value of x.",
+     "marks": 2,
+     "scheme": [
+      "cosh x = √(1 + sinh^{2}x) = √(1 + [[16 // 9]]) = [[5 // 3]] (1)",
+      "tanh x = [[4 // 3]] ÷ [[5 // 3]] = [[4 // 5]] (1)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "Math.sinh(Math.log(3))",
+     1.3333333333333333
+    ],
+    [
+     "Math.tanh(Math.log(3))",
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "w-mech-1",
+   "course": "mechanics",
+   "topic": "ph-5",
+   "title": "Projection from start to finish",
+   "intro": "Let a = 2î + 3ĵ + k̂ and b = î + 2ĵ + 2k̂.",
+   "parts": [
+    {
+     "q": "Find a · b.",
+     "marks": 2,
+     "scheme": [
+      "(2)(1) + (3)(2) + (1)(2) (1)",
+      "= 10 (1)"
+     ]
+    },
+    {
+     "q": "Find the angle between a and b.",
+     "marks": 3,
+     "scheme": [
+      "|a| = √14, |b| = 3 (1)",
+      "cos θ = [[10 // 3√14]] = 0.891 (1)",
+      "θ = 27.0° (0.47 rad) (1)"
+     ]
+    },
+    {
+     "q": "Find the vector projection of a onto b.",
+     "marks": 3,
+     "scheme": [
+      "[[a · b // |b|^{2}]] b (1)",
+      "= [[10 // 9]](î + 2ĵ + 2k̂) (1)",
+      "= 1.11î + 2.22ĵ + 2.22k̂ (1)"
+     ]
+    },
+    {
+     "q": "Find the part of a that is perpendicular to b, and show that it is.",
+     "marks": 4,
+     "scheme": [
+      "a − proj = [[8 // 9]]î + [[7 // 9]]ĵ − [[11 // 9]]k̂ (2)",
+      "Dot with b: [[8 + 14 − 22 // 9]] (1)",
+      "= 0, so it is perpendicular (1)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "Math.acos(10/(3*Math.sqrt(14)))*180/Math.PI",
+     27.0
+    ]
+   ]
+  },
+  {
+   "id": "w-mech-2",
+   "course": "mechanics",
+   "topic": "ph-6",
+   "title": "Torque and moment arm",
+   "intro": "A force F = 2î + k̂ N acts at the point r = î + 2ĵ + 3k̂ m, measured from the pivot.",
+   "parts": [
+    {
+     "q": "Find the torque τ = r × F.",
+     "marks": 4,
+     "scheme": [
+      "î: (2)(1) − (3)(0) = 2 (1)",
+      "ĵ: (3)(2) − (1)(1) = 5 (1)",
+      "k̂: (1)(0) − (2)(2) = −4 (1)",
+      "τ = 2î + 5ĵ − 4k̂ N m, with the unit (1)"
+     ]
+    },
+    {
+     "q": "Find the magnitude of the torque.",
+     "marks": 2,
+     "scheme": [
+      "√(4 + 25 + 16) = √45 (1)",
+      "= 6.71 N m (1)"
+     ]
+    },
+    {
+     "q": "Find the moment arm.",
+     "marks": 2,
+     "scheme": [
+      "|F| = √5 = 2.24 N (1)",
+      "d = 6.71 ÷ 2.24 = 3.0 m (1)"
+     ]
+    },
+    {
+     "q": "Check that τ is perpendicular to r.",
+     "marks": 2,
+     "scheme": [
+      "(1)(2) + (2)(5) + (3)(−4) (1)",
+      "= 2 + 10 − 12 = 0 (1)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "Math.sqrt(45)",
+     6.71
+    ],
+    [
+     "Math.sqrt(45)/Math.sqrt(5)",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "w-mech-3",
+   "course": "mechanics",
+   "topic": "ph-7",
+   "title": "Ball thrown from a building",
+   "intro": "A ball is thrown straight up at 19.6 m/s from the top of a building 24.5 m high. It misses the building on the way down. Take g = 9.8 m/s^{2}.",
+   "parts": [
+    {
+     "q": "How long does it take to reach its highest point?",
+     "marks": 2,
+     "scheme": [
+      "0 = 19.6 − 9.8t (1)",
+      "t = 2.0 s (1)"
+     ]
+    },
+    {
+     "q": "How high above the **ground** is the highest point?",
+     "marks": 3,
+     "scheme": [
+      "h = [[19.6^{2} // 2 × 9.8]] (1)",
+      "= 19.6 m above the roof (1)",
+      "19.6 + 24.5 = 44.1 m above the ground (1)"
+     ]
+    },
+    {
+     "q": "How long is the ball in the air altogether?",
+     "marks": 3,
+     "scheme": [
+      "Fall from rest: 44.1 = [[1 // 2]] × 9.8 × t^{2} (1)",
+      "t = 3.0 s (1)",
+      "Total = 2.0 + 3.0 = 5.0 s (1)"
+     ]
+    },
+    {
+     "q": "How fast is it moving just before it hits the ground?",
+     "marks": 2,
+     "scheme": [
+      "v = 9.8 × 3.0 (1)",
+      "= 29.4 m/s downwards (1)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "19.6/9.8",
+     2
+    ],
+    [
+     "19.6*19.6/19.6+24.5",
+     44.1
+    ],
+    [
+     "Math.sqrt(2*44.1/9.8)",
+     3
+    ],
+    [
+     "9.8*3",
+     29.4
+    ]
+   ]
+  },
+  {
+   "id": "w-mech-4",
+   "course": "mechanics",
+   "topic": "ph-9",
+   "title": "Projectile motion",
+   "intro": "A ball is kicked from level ground at 28 m/s, at 30° above the horizontal. Ignore air resistance. Take g = 9.8 m/s^{2}.",
+   "parts": [
+    {
+     "q": "Find the horizontal and vertical parts of the starting velocity.",
+     "marks": 2,
+     "scheme": [
+      "v_{x} = 28 cos 30° = 24.2 m/s (1)",
+      "v_{y} = 28 sin 30° = 14 m/s (1)"
+     ]
+    },
+    {
+     "q": "Find the maximum height.",
+     "marks": 2,
+     "scheme": [
+      "H = [[14^{2} // 19.6]] (1)",
+      "= 10 m (1)"
+     ]
+    },
+    {
+     "q": "Find the total time in the air.",
+     "marks": 2,
+     "scheme": [
+      "T = [[2 × 14 // 9.8]] (1)",
+      "= 2.86 s (1)"
+     ]
+    },
+    {
+     "q": "Find the range.",
+     "marks": 2,
+     "scheme": [
+      "R = v_{x}T = 24.2 × 2.86 (1)",
+      "= 69.3 m (1)"
+     ]
+    },
+    {
+     "q": "Give the velocity just before landing, as a size and a direction.",
+     "marks": 2,
+     "scheme": [
+      "24.2î − 14ĵ, size 28 m/s (1)",
+      "30° below the horizontal (1)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "28*Math.cos(Math.PI/6)*2*14/9.8",
+     69.3
+    ],
+    [
+     "28*Math.cos(Math.PI/6)",
+     24.2
+    ]
+   ]
+  },
+  {
+   "id": "w-mech-5",
+   "course": "mechanics",
+   "topic": "ph-10",
+   "title": "Atwood machine",
+   "intro": "Masses of 4 kg and 6 kg hang from a light string over a frictionless pulley. Take g = 9.8 m/s^{2}.",
+   "parts": [
+    {
+     "q": "Draw a free-body diagram for each mass.",
+     "marks": 3,
+     "scheme": [
+      "Tension up and weight down on both (1)",
+      "The same T on both sides (1)",
+      "Direction of acceleration marked: 6 kg down, 4 kg up (1)"
+     ]
+    },
+    {
+     "q": "Write Newton's second law for each mass.",
+     "marks": 2,
+     "scheme": [
+      "T − 4g = 4a (1)",
+      "6g − T = 6a (1)"
+     ]
+    },
+    {
+     "q": "Find the acceleration.",
+     "marks": 2,
+     "scheme": [
+      "Add the equations: 2g = 10a (1)",
+      "a = 1.96 m/s^{2} (1)"
+     ]
+    },
+    {
+     "q": "Find the tension, and check it with the other mass.",
+     "marks": 3,
+     "scheme": [
+      "T = 4(9.8 + 1.96) (1)",
+      "= 47.0 N (1)",
+      "Check: 6(9.8 − 1.96) = 47.0 N (1)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "19.6/10",
+     1.96
+    ],
+    [
+     "4*(9.8+1.96)",
+     47.04
+    ],
+    [
+     "6*(9.8-1.96)",
+     47.04
+    ]
+   ]
+  },
+  {
+   "id": "w-mech-6",
+   "course": "mechanics",
+   "topic": "ph-12",
+   "title": "Water in a narrowing pipe",
+   "intro": "Water (ρ = 1000 kg/m^{3}) flows through a horizontal pipe. The diameter goes from 6 cm to 3 cm. In the wide part the speed is 3 m/s and the pressure is 200 kPa.",
+   "parts": [
+    {
+     "q": "Find the speed in the narrow part.",
+     "marks": 3,
+     "scheme": [
+      "A_{1}v_{1} = A_{2}v_{2} (1)",
+      "Area ratio = (6/3)^{2} = 4 (1)",
+      "v_{2} = 12 m/s (1)"
+     ]
+    },
+    {
+     "q": "Find the pressure in the narrow part.",
+     "marks": 4,
+     "scheme": [
+      "P_{1} + [[1 // 2]]ρv_{1}^{2} = P_{2} + [[1 // 2]]ρv_{2}^{2} (1)",
+      "P_{2} = 200 000 + 500(9 − 144) (1)",
+      "= 200 000 − 67 500 (1)",
+      "= 132 500 Pa (132.5 kPa) (1)"
+     ]
+    },
+    {
+     "q": "Explain in one sentence why the pressure changes.",
+     "marks": 1,
+     "scheme": [
+      "The water speeds up, so kinetic energy per volume rises and the pressure has to fall (1)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "3*4",
+     12
+    ],
+    [
+     "200000+500*(9-144)",
+     132500
+    ]
+   ]
+  },
+  {
+   "id": "w-mech-7",
+   "course": "mechanics",
+   "topic": "ph-12",
+   "title": "Mass on a spring",
+   "intro": "A 2 kg block on a spring (k = 50 N/m) oscillates with amplitude 0.20 m.",
+   "parts": [
+    {
+     "q": "Find the angular frequency and the period.",
+     "marks": 3,
+     "scheme": [
+      "ω = √(50/2) = 5 rad/s (2)",
+      "T = 2π/5 = 1.26 s (1)"
+     ]
+    },
+    {
+     "q": "Find the maximum speed.",
+     "marks": 2,
+     "scheme": [
+      "v_{max} = ωA (1)",
+      "= 5 × 0.20 = 1.0 m/s (1)"
+     ]
+    },
+    {
+     "q": "Find the total energy.",
+     "marks": 2,
+     "scheme": [
+      "E = [[1 // 2]]kA^{2} (1)",
+      "= 0.5 × 50 × 0.04 = 1.0 J (1)"
+     ]
+    },
+    {
+     "q": "Find the speed when x = 0.12 m.",
+     "marks": 3,
+     "scheme": [
+      "v^{2} = ω^{2}(A^{2} − x^{2}) (1)",
+      "= 25(0.04 − 0.0144) = 0.64 (1)",
+      "v = 0.80 m/s (1)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "2*Math.PI/5",
+     1.26
+    ],
+    [
+     "0.5*50*0.04",
+     1
+    ],
+    [
+     "Math.sqrt(25*(0.04-0.0144))",
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "w-chem-1",
+   "course": "chemistry",
+   "topic": "chem-2a",
+   "title": "Germanium unit cell",
+   "intro": "Germanium has the same diamond cubic structure as silicon, with a lattice parameter of 0.566 nm.",
+   "parts": [
+    {
+     "q": "Show that there are 8 atoms in one unit cell.",
+     "marks": 4,
+     "scheme": [
+      "Corners: 8 × [[1 // 8]] = 1 (1)",
+      "Faces: 6 × [[1 // 2]] = 3 (1)",
+      "Inside: 4 (1)",
+      "Total = 8 (1)"
+     ]
+    },
+    {
+     "q": "Find the volume of the cell in cm^{3}.",
+     "marks": 3,
+     "scheme": [
+      "0.566 nm = 0.566 × 10^{-7} cm (1)",
+      "V = a^{3} (1)",
+      "= 1.81 × 10^{-22} cm^{3} (1)"
+     ]
+    },
+    {
+     "q": "Find the number of germanium atoms per cm^{3}.",
+     "marks": 2,
+     "scheme": [
+      "8 ÷ (1.81 × 10^{-22}) (1)",
+      "= 4.4 × 10^{22} atoms/cm^{3} (1)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "Math.pow(0.566e-7,3)",
+     1.81e-22
+    ],
+    [
+     "8/Math.pow(0.566e-7,3)",
+     4.4e+22
+    ]
+   ]
+  },
+  {
+   "id": "w-chem-2",
+   "course": "chemistry",
+   "topic": "chem-2b",
+   "title": "Carrier density when silicon is hot",
+   "intro": "Use n_{i} = BT^{3/2}e^{−Eg/2kT} with B = 5.23 × 10^{15}, Eg = 1.1 eV and k = 86 × 10^{-6} eV/K.",
+   "parts": [
+    {
+     "q": "Find n_{i} for silicon at 400 K.",
+     "marks": 5,
+     "scheme": [
+      "T^{3/2} = 400 × 20 = 8000 (1)",
+      "B T^{3/2} = 4.18 × 10^{19} (1)",
+      "Eg/2kT = 1.1 ÷ 0.0688 = 15.99 (1)",
+      "e^{−15.99} = 1.14 × 10^{-7} (1)",
+      "n_{i} = 4.8 × 10^{12} electrons/cm^{3} (1)"
+     ]
+    },
+    {
+     "q": "How many times bigger is this than at 300 K (1.5 × 10^{10})?",
+     "marks": 2,
+     "scheme": [
+      "4.8 × 10^{12} ÷ 1.5 × 10^{10} (1)",
+      "About 320 times (1)"
+     ]
+    },
+    {
+     "q": "Use your answer to explain the negative temperature coefficient.",
+     "marks": 2,
+     "scheme": [
+      "More heat breaks more bonds, so there are more carriers (1)",
+      "More carriers means lower resistance as temperature rises (1)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "5.23e15*8000*Math.exp(-1.1/(2*86e-6*400))",
+     4800000000000.0
+    ],
+    [
+     "5.23e15*8000*Math.exp(-1.1/(2*86e-6*400))/1.5e10",
+     320
+    ]
+   ]
+  },
+  {
+   "id": "w-chem-3",
+   "course": "chemistry",
+   "topic": "chem-3",
+   "title": "N-type and p-type silicon",
+   "intro": "Use labelled diagrams where they help.",
+   "parts": [
+    {
+     "q": "What is doping, and why is it done?",
+     "marks": 2,
+     "scheme": [
+      "Adding impurity atoms to a pure semiconductor (1)",
+      "To control (increase) its conductivity (1)"
+     ]
+    },
+    {
+     "q": "Draw a phosphorus atom in a silicon lattice and explain why the result is n-type.",
+     "marks": 4,
+     "scheme": [
+      "P bonded to four Si neighbours (1)",
+      "Phosphorus has 5 valence electrons and 4 are used in bonds (1)",
+      "One spare electron shown and free to move (1)",
+      "Electrons are the majority carriers, so it is n-type, and P is a donor (1)"
+     ]
+    },
+    {
+     "q": "Draw a boron atom in a silicon lattice and explain why the result is p-type.",
+     "marks": 4,
+     "scheme": [
+      "B bonded to its Si neighbours with one bond incomplete (1)",
+      "Boron has only 3 valence electrons (1)",
+      "The missing electron is shown as a hole (1)",
+      "Holes are the majority carriers, so it is p-type, and B is an acceptor (1)"
+     ]
+    },
+    {
+     "q": "State where the donor and acceptor levels sit on a band diagram.",
+     "marks": 2,
+     "scheme": [
+      "Donor level just below the conduction band (1)",
+      "Acceptor level just above the valence band (1)"
+     ]
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "w-chem-4",
+   "course": "chemistry",
+   "topic": "chem-5",
+   "title": "PN junction and diode current",
+   "intro": "Take q = 1.602 × 10^{-19} C and k = 1.38 × 10^{-23} J/K.",
+   "parts": [
+    {
+     "q": "Explain how the depletion region forms.",
+     "marks": 5,
+     "scheme": [
+      "Concentration difference across the junction (1)",
+      "Holes diffuse p to n, electrons diffuse n to p (1)",
+      "Fixed charges are left: negative on p, positive on n (1)",
+      "These set up an electric field (1)",
+      "The field stops further diffusion (1)"
+     ]
+    },
+    {
+     "q": "A diode has I_{0} = 0.005 A. Find the current when V = 0.04 V and T = 290 K.",
+     "marks": 5,
+     "scheme": [
+      "I = I_{0}(e^{qV/kT} − 1) (1)",
+      "qV = 6.41 × 10^{-21} J (1)",
+      "kT = 4.00 × 10^{-21} J (1)",
+      "e^{1.60} = 4.96 (1)",
+      "I = 0.005 × 3.96 = 0.0198 A (1)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "0.005*(Math.exp(1.602e-19*0.04/(1.38e-23*290))-1)",
+     0.0198
+    ]
+   ]
+  },
+  {
+   "id": "w-c-1",
+   "course": "c",
+   "topic": "c-4",
+   "title": "Class marks program",
+   "intro": "Write it on paper first, the way you will in the exam. Then type it in and test it.",
+   "parts": [
+    {
+     "q": "Write an IPO table for a program that reads n marks and prints the average, the highest mark and how many passed (50 or more).",
+     "marks": 3,
+     "scheme": [
+      "Input: n and each mark (1)",
+      "Process: add up, track the highest, count passes, divide (1)",
+      "Output: average, highest, number passed (1)"
+     ]
+    },
+    {
+     "q": "Write the C program, using a for loop.",
+     "marks": 10,
+     "scheme": [
+      "#include and a correct main (1)",
+      "n read with & in scanf (1)",
+      "sum and counters start at 0 (2)",
+      "Loop runs exactly n times (1)",
+      "Sum updated inside the loop (1)",
+      "Highest found correctly (1)",
+      "Passes counted with >= 50 (1)",
+      "Average uses a float cast, not integer division (1)",
+      "Handles n = 0 without dividing by zero (1)"
+     ]
+    },
+    {
+     "q": "Desk check it with the marks 40, 70 and 50.",
+     "marks": 2,
+     "scheme": [
+      "Average 53.33, highest 70 (1)",
+      "Passed 2 (1)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "160/3",
+     53.33
+    ]
+   ],
+   "code": "#include <stdio.h>\nint main(void) {\n    int n, i, mark, sum = 0, high = 0, passed = 0;\n    printf(\"How many students? \");\n    scanf(\"%d\", &n);\n    if (n <= 0) {\n        printf(\"No students.\\n\");\n        return 0;\n    }\n    for (i = 1; i <= n; i++) {\n        printf(\"Mark %d: \", i);\n        scanf(\"%d\", &mark);\n        sum += mark;\n        if (mark > high)\n            high = mark;\n        if (mark >= 50)\n            passed++;\n    }\n    printf(\"Average: %.2f\\n\", (float)sum / n);\n    printf(\"Highest: %d\\n\", high);\n    printf(\"Passed: %d\\n\", passed);\n    return 0;\n}"
+  },
+  {
+   "id": "w-c-2",
+   "course": "c",
+   "topic": "c-4",
+   "title": "Trace a nested loop",
+   "intro": "Trace this code on paper:\n`int i, j, total = 0;`\n`for (i = 1; i <= 3; i++) {`\n`    for (j = i; j <= 3; j++) {`\n`        total += j;`\n`        printf(\"%d \", j);`\n`    }`\n`    printf(\"\\n\");`\n`}`\n`printf(\"%d\", total);`",
+   "parts": [
+    {
+     "q": "Draw a table with columns i, j and total, and fill in every step.",
+     "marks": 6,
+     "scheme": [
+      "i = 1: j = 1, 2, 3 and total = 1, 3, 6 (2)",
+      "i = 2: j = 2, 3 and total = 8, 11 (2)",
+      "i = 3: j = 3 and total = 14 (2)"
+     ]
+    },
+    {
+     "q": "Write exactly what is printed.",
+     "marks": 3,
+     "scheme": [
+      "1 2 3 (1)",
+      "2 3 then 3 on the next line (1)",
+      "14 on the last line (1)"
+     ]
+    },
+    {
+     "q": "How many times does the inner body run?",
+     "marks": 1,
+     "scheme": [
+      "3 + 2 + 1 = 6 times (1)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "1+2+3+2+3+3",
+     14
+    ]
+   ]
+  },
+  {
+   "id": "w-c-3",
+   "course": "c",
+   "topic": "c-0",
+   "title": "Number systems and the CPU",
+   "intro": "Show your working for every conversion.",
+   "parts": [
+    {
+     "q": "Convert 200 to binary and to hexadecimal.",
+     "marks": 4,
+     "scheme": [
+      "Repeated division by 2 with remainders shown (1)",
+      "1100 1000 (1)",
+      "Grouped in fours: C and 8 (1)",
+      "0xC8 (1)"
+     ]
+    },
+    {
+     "q": "Convert 0x2F to decimal.",
+     "marks": 2,
+     "scheme": [
+      "2 × 16 + 15 (1)",
+      "= 47 (1)"
+     ]
+    },
+    {
+     "q": "Describe the fetch-decode-execute cycle, naming the registers used.",
+     "marks": 6,
+     "scheme": [
+      "Fetch: address in the PC is copied to the MAR (1)",
+      "The instruction comes back into the MDR and is copied to the IR (1)",
+      "The PC moves on to the next instruction (1)",
+      "Decode: the control unit works out what the instruction means (1)",
+      "Execute: the ALU or another unit carries it out (1)",
+      "The result goes to a register or memory, and the cycle repeats (1)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "0xC8",
+     200
+    ],
+    [
+     "0x2F",
+     47
+    ]
+   ]
+  },
+  {
+   "id": "w-eng-1",
+   "course": "engtech",
+   "topic": "en-4",
+   "title": "Design a solar phone charger",
+   "intro": "A village has no mains power. You are asked to design a shared solar phone charger, using the engineering design process.",
+   "parts": [
+    {
+     "q": "Write a problem statement for this project.",
+     "marks": 2,
+     "scheme": [
+      "Says who is affected and what the problem is (1)",
+      "Does not name a solution (1)"
+     ]
+    },
+    {
+     "q": "Give two criteria, one negotiable constraint and one non-negotiable constraint.",
+     "marks": 4,
+     "scheme": [
+      "Two features or performance targets, e.g. charges 10 phones a day (2)",
+      "A negotiable limit, e.g. colour or size of the case (1)",
+      "A non-negotiable limit, e.g. must be electrically safe (1)"
+     ]
+    },
+    {
+     "q": "Describe how you would use any five steps of the design process.",
+     "marks": 10,
+     "scheme": [
+      "For each step: named correctly (1) and applied to **this** project, not just defined (1)"
+     ]
+    },
+    {
+     "q": "Name one ethical issue and say how you would deal with it.",
+     "marks": 2,
+     "scheme": [
+      "A real issue, e.g. battery disposal or user safety (1)",
+      "A sensible action (1)"
+     ]
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "w-eng-2",
+   "course": "engtech",
+   "topic": "en-1",
+   "title": "NE555 calculations",
+   "intro": "On a scope set to 200 µs per square, one cycle covers 4 squares and the output is HIGH for 1 square. The LED branch has a 470 Ω resistor with 5.4 V across it.",
+   "parts": [
+    {
+     "q": "Find the period and the frequency.",
+     "marks": 4,
+     "scheme": [
+      "T = 4 × 200 = 800 µs (2)",
+      "f = 1 ÷ (800 × 10^{-6}) = 1250 Hz (2)"
+     ]
+    },
+    {
+     "q": "Find the duty cycle.",
+     "marks": 2,
+     "scheme": [
+      "200 ÷ 800 (1)",
+      "= 25% (1)"
+     ]
+    },
+    {
+     "q": "Find the LED current. Is it under the 15 mA limit?",
+     "marks": 2,
+     "scheme": [
+      "5.4 ÷ 470 = 11.5 mA (1)",
+      "Yes, it is under 15 mA (1)"
+     ]
+    },
+    {
+     "q": "The supply changes to 5 V, the output HIGH is 3.5 V and the LED drops 2.0 V. Find the resistor needed for 10 mA.",
+     "marks": 2,
+     "scheme": [
+      "(3.5 − 2.0) ÷ 0.010 (1)",
+      "= 150 Ω (1)"
+     ]
+    }
+   ],
+   "verify": [
+    [
+     "1/800e-6",
+     1250
+    ],
+    [
+     "5.4/470*1000",
+     11.5
+    ],
+    [
+     "1.5/0.01",
+     150
+    ]
+   ]
+  },
+  {
+   "id": "w-comm-1",
+   "course": "comm",
+   "topic": "cm-1",
+   "title": "The communication process",
+   "intro": "Answer in full sentences.",
+   "parts": [
+    {
+     "q": "Define communication.",
+     "marks": 2,
+     "scheme": [
+      "A process of sharing information (1)",
+      "Between two or more people, for a purpose or with feedback (1)"
+     ]
+    },
+    {
+     "q": "Draw and label the communication process.",
+     "marks": 6,
+     "scheme": [
+      "Sender, encoding, message/channel, decoding, receiver (4)",
+      "Feedback arrow back to the sender (1)",
+      "Noise or context shown (1)"
+     ]
+    },
+    {
+     "q": "Explain three barriers to communication, with an example of each from campus life.",
+     "marks": 6,
+     "scheme": [
+      "For each barrier: a clear explanation (1) and a fitting example (1)"
+     ]
+    },
+    {
+     "q": "Give one way to overcome each barrier you named.",
+     "marks": 3,
+     "scheme": [
+      "One sensible solution for each (3)"
+     ]
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "w-comm-2",
+   "course": "comm",
+   "topic": "cm-6",
+   "title": "Sentences and punctuation",
+   "intro": "Write neatly. Spelling and punctuation count.",
+   "parts": [
+    {
+     "q": "Write one simple, one compound, one complex and one compound-complex sentence about your course.",
+     "marks": 8,
+     "scheme": [
+      "For each: correct type (1) and correct punctuation (1)"
+     ]
+    },
+    {
+     "q": "Say what is missing in each fragment and fix it: (i) \"Because the lab was locked.\" (ii) \"Submitted the report late.\" (iii) \"The students waiting outside.\"",
+     "marks": 6,
+     "scheme": [
+      "(i) No main clause. E.g. \"Because the lab was locked, we went home.\" (2)",
+      "(ii) No subject. E.g. \"Kwame submitted the report late.\" (2)",
+      "(iii) No auxiliary verb. E.g. \"The students **are** waiting outside.\" (2)"
+     ]
+    },
+    {
+     "q": "Explain the difference between open and closed parts of speech, with two examples of each.",
+     "marks": 4,
+     "scheme": [
+      "Open classes take new words and can change class, closed ones do not (2)",
+      "Open: e.g. nouns, verbs (1)",
+      "Closed: e.g. prepositions, conjunctions (1)"
+     ]
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "w-comm-3",
+   "course": "comm",
+   "topic": "cm-3",
+   "title": "Listening and working in groups",
+   "intro": "Use examples from your own group work.",
+   "parts": [
+    {
+     "q": "Distinguish between hearing and listening, giving three differences.",
+     "marks": 6,
+     "scheme": [
+      "Three correct differences, each with both sides stated, e.g. involuntary against voluntary (6)"
+     ]
+    },
+    {
+     "q": "List the five stages of the listening process.",
+     "marks": 5,
+     "scheme": [
+      "Receiving, understanding, evaluating, remembering, responding (5)"
+     ]
+    },
+    {
+     "q": "Compare democratic, autocratic and laissez-faire leadership.",
+     "marks": 6,
+     "scheme": [
+      "For each: how decisions are made (1) and one advantage or disadvantage (1)"
+     ]
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "w-dig-1",
+   "course": "digital",
+   "topic": "dg-2",
+   "title": "Design a MOD-5 counter",
+   "intro": "You have done MOD-6. Now design a synchronous **MOD-5** up counter (000 to 100, then back to 000) with JK flip-flops.",
+   "parts": [
+    {
+     "q": "How many flip-flops do you need, and which states are unused?",
+     "marks": 2,
+     "scheme": [
+      "3 flip-flops (1)",
+      "101, 110, 111 are unused (1)"
+     ]
+    },
+    {
+     "q": "Draw the present-state / next-state table.",
+     "marks": 5,
+     "scheme": [
+      "000→001, 001→010, 010→011, 011→100, 100→000 (4)",
+      "Unused states marked X (1)"
+     ]
+    },
+    {
+     "q": "Use the JK excitation table and K-maps to find all six input equations.",
+     "marks": 6,
+     "scheme": [
+      "J_{0} = Q_{2}' (1)",
+      "K_{0} = 1 (1)",
+      "J_{1} = Q_{0} (1)",
+      "K_{1} = Q_{0} (1)",
+      "J_{2} = Q_{1}·Q_{0} (1)",
+      "K_{2} = 1 (1)"
+     ]
+    },
+    {
+     "q": "Is the counter self-correcting? Check each unused state.",
+     "marks": 4,
+     "scheme": [
+      "101 → 010 (1)",
+      "110 → 010 (1)",
+      "111 → 000 (1)",
+      "All of them return to the count, so yes (1)"
+     ]
+    },
+    {
+     "q": "Draw the logic circuit.",
+     "marks": 3,
+     "scheme": [
+      "Three flip-flops sharing one clock (1)",
+      "One AND gate feeding J_{2} (1)",
+      "All the other inputs wired to match your equations (1)"
+     ]
+    }
+   ],
+   "verify": []
+  }
+ ]
+}
