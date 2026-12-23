@@ -1,22 +1,21 @@
 {
   "updated": "2026-12-23",
-  "exam": {
-    "name": "End-of-semester exams",
-    "date": "2027-01-20"
-  },
-  "courses": [
+  "perSubject": 10,
+  "subjects": [
     "maths",
     "mechanics",
     "chemistry",
     "c",
+    "electronics",
+    "logic",
+    "computers",
     "engtech",
-    "comm",
-    "digital"
+    "comm"
   ],
   "log": [
     {
       "date": "2026-12-23",
-      "text": "First set. Seven courses, built from your lessons and lecture notes."
+      "text": "Nine subjects. Added Electronics, Logic gates and digital, and CPUs, GPUs and hardware."
     }
   ]
 }

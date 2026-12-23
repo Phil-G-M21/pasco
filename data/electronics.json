@@ -1,0 +1,152 @@
+{
+ "id": "electronics",
+ "name": "Electronics",
+ "topics": [
+  {
+   "id": "el-1", "name": "Voltage, current, resistance and power",
+   "notes": [
+    "Current is the flow of charge (amps). Voltage is the push (volts). Resistance limits the flow (ohms).",
+    "Ohm's law: V = IR. Power: P = VI = I^{2}R = [[V^{2} // R]].",
+    "Energy = power × time. 1 kWh is 1000 W for one hour."
+   ],
+   "questions": [
+    {"id": "el-1-01", "type": "mcq", "q": "What is electric current?", "options": ["The flow of charge", "The push that moves charge", "The opposition to flow", "The energy used per second"], "why": ["The push is voltage, the opposition is resistance, and energy per second is power."]},
+    {"id": "el-1-02", "type": "number", "q": "12 V is applied across a 4 kΩ resistor. Find the current in mA.", "answer": 3, "check": "12/4000*1000", "why": ["I = V ÷ R = 12 ÷ 4000 = 0.003 A", "= **3 mA**", "Shortcut: volts ÷ kilo-ohms gives milliamps."], "unit": "mA"},
+    {"id": "el-1-03", "type": "number", "q": "A part takes 20 mA from a 5 V supply. What resistance is it equal to?", "answer": 250, "check": "5/0.02", "why": ["20 mA = 0.02 A", "R = V ÷ I = 5 ÷ 0.02 = **250 Ω**"], "unit": "Ω"},
+    {"id": "el-1-04", "type": "number", "q": "A phone charger gives 5 V at 2 A. How much power is that?", "answer": 10, "check": "5*2", "why": ["P = VI = 5 × 2 = **10 W**"], "unit": "W"},
+    {"id": "el-1-05", "type": "number", "q": "10 V is across a 50 Ω resistor. How much power does it turn into heat?", "answer": 2, "check": "100/50", "why": ["P = [[V^{2} // R]] = 100 ÷ 50 = **2 W**", "A normal small resistor is rated 0.25 W, so this one would burn."], "unit": "W"},
+    {"id": "el-1-06", "type": "mcq", "q": "The current through a resistor doubles. The heat it gives off becomes", "options": ["4 times as much", "2 times as much", "8 times as much", "half as much"], "why": ["P = I^{2}R. Doubling I gives 2^{2} = 4."]},
+    {"id": "el-1-07", "type": "number", "q": "A 60 W fan runs for 5 hours. How many kWh does it use?", "answer": 0.3, "check": "60*5/1000", "why": ["60 × 5 = 300 Wh", "300 ÷ 1000 = **0.3 kWh**"], "unit": "kWh"},
+    {"id": "el-1-08", "type": "number", "q": "A 2000 mAh battery feeds a circuit that takes 100 mA. About how many hours does it last?", "answer": 20, "check": "2000/100", "why": ["2000 ÷ 100 = **20 hours**", "Real life is a bit less, because batteries lose some energy."], "unit": "hours"},
+    {"id": "el-1-09", "type": "mcq", "q": "A bird sits safely on one high-voltage wire. Why is it not shocked?", "options": ["There is almost no voltage across its body", "Its feathers block all of the current", "The wire carries no current at all", "Birds have no resistance in their feet"], "why": ["Current needs a voltage **difference**. Both feet are at nearly the same voltage."]}
+   ]
+  },
+  {
+   "id": "el-2", "name": "Series, parallel and voltage dividers",
+   "notes": [
+    "Series: same current, resistances add. Parallel: same voltage, currents add.",
+    "Two in parallel: [[R_{1}R_{2} // R_{1} + R_{2}]].",
+    "Divider: V_{out} = V_{in} × [[R_{2} // R_{1} + R_{2}]].",
+    "Kirchhoff: current into a point = current out. Voltages round a loop add to 0."
+   ],
+   "questions": [
+    {"id": "el-2-01", "type": "number", "q": "Resistors of 100 Ω, 220 Ω and 330 Ω are in series. Find the total.", "answer": 650, "check": "100+220+330", "why": ["Just add: 100 + 220 + 330 = **650 Ω**"], "unit": "Ω"},
+    {"id": "el-2-02", "type": "number", "q": "Two 100 Ω resistors are in parallel. Find the total.", "answer": 50, "check": "100*100/200", "why": ["Two equal resistors in parallel give half: **50 Ω**"], "unit": "Ω"},
+    {"id": "el-2-03", "type": "number", "q": "A 6 Ω and a 3 Ω resistor are in parallel. Find the total.", "answer": 2, "check": "18/9", "why": ["[[6 × 3 // 6 + 3]] = [[18 // 9]] = **2 Ω**", "The answer is always smaller than the smallest one."], "unit": "Ω"},
+    {"id": "el-2-04", "type": "number", "q": "In this divider V_{in} = 9 V, R_{1} = 2 kΩ and R_{2} = 1 kΩ. Find V_{out}.", "answer": 3, "check": "9*1/3", "why": ["V_{out} = 9 × [[1 // 2 + 1]] = 9 × [[1 // 3]] = **3 V**"], "unit": "V", "fig": "divider"},
+    {"id": "el-2-05", "type": "number", "q": "You drop a 5 V signal for an ESP32 pin with this divider: R_{1} = 1 kΩ, R_{2} = 2 kΩ. Find V_{out}.", "answer": 3.33, "check": "5*2/3", "why": ["V_{out} = 5 × [[2 // 1 + 2]] = **3.33 V**", "That is safe for a 3.3 V pin. A direct 5 V could kill it."], "unit": "V", "fig": "divider"},
+    {"id": "el-2-06", "type": "mcq", "q": "In a series circuit, what is the same everywhere?", "options": ["The current", "The voltage", "The resistance", "The power"], "why": ["There is only one path, so the same charge flows through every part."]},
+    {"id": "el-2-07", "type": "mcq", "q": "One LED in a series string burns out and goes open. What happens to the rest?", "options": ["They all go off", "They all get brighter", "Only the next one goes off", "Nothing changes"], "why": ["An open part breaks the only path. In parallel, the others would stay on."]},
+    {"id": "el-2-08", "type": "number", "q": "A 6 Ω and a 3 Ω resistor are in parallel across 12 V. Find the total current.", "answer": 6, "check": "12/6+12/3", "why": ["Through 6 Ω: 12 ÷ 6 = 2 A", "Through 3 Ω: 12 ÷ 3 = 4 A", "Total = **6 A**"], "unit": "A"},
+    {"id": "el-2-09", "type": "number", "q": "5 A flows into a junction. 2 A leaves by one wire. How much leaves by the only other wire?", "answer": 3, "check": "5-2", "why": ["Kirchhoff's current law: in = out", "5 − 2 = **3 A**"], "unit": "A"}
+   ]
+  },
+  {
+   "id": "el-3", "name": "Resistors, capacitors and inductors",
+   "notes": [
+    "Colour code: black 0, brown 1, red 2, orange 3, yellow 4, green 5, blue 6, violet 7, grey 8, white 9.",
+    "Capacitors store energy in an electric field, inductors in a magnetic field.",
+    "RC time constant τ = RC. After about 5τ the capacitor is full.",
+    "Capacitors combine the opposite way to resistors: they add in parallel."
+   ],
+   "questions": [
+    {"id": "el-3-01", "type": "number", "q": "A resistor has bands red, red, brown. What is its value?", "answer": 220, "check": "22*10", "why": ["Red = 2, red = 2, brown = × 10", "22 × 10 = **220 Ω**"], "unit": "Ω"},
+    {"id": "el-3-02", "type": "number", "q": "A resistor has bands orange, orange, orange. What is its value in kΩ?", "answer": 33, "check": "33*1000/1000", "why": ["33 × 1000 = 33 000 Ω = **33 kΩ**"], "unit": "kΩ"},
+    {"id": "el-3-03", "type": "number", "q": "A 1 kΩ resistor has a gold band (±5%). What is the lowest value it could really have, in ohms?", "answer": 950, "check": "1000*0.95", "why": ["5% of 1000 = 50", "1000 − 50 = **950 Ω**"], "unit": "Ω", "tol": 0.002},
+    {"id": "el-3-04", "type": "mcq", "q": "Where does a capacitor store its energy?", "options": ["In an electric field", "In a magnetic field", "In a chemical reaction", "In moving electrons"], "why": ["An inductor uses a magnetic field. A battery uses chemistry."]},
+    {"id": "el-3-05", "type": "number", "q": "R = 10 kΩ and C = 100 µF. Find the time constant.", "answer": 1, "check": "10e3*100e-6", "why": ["τ = RC = 10 000 × 0.0001 = **1 s**"], "unit": "s"},
+    {"id": "el-3-06", "type": "mcq", "q": "About how many time constants does it take to charge a capacitor fully?", "options": ["5", "1", "2", "50"], "why": ["After 1τ it is at 63%. After 5τ it is over 99%."]},
+    {"id": "el-3-07", "type": "number", "q": "A 10 µF and a 22 µF capacitor are in parallel. Find the total.", "answer": 32, "check": "10+22", "why": ["Capacitors in parallel add: **32 µF**"], "unit": "µF"},
+    {"id": "el-3-08", "type": "number", "q": "Two 10 µF capacitors are in series. Find the total.", "answer": 5, "check": "100/20", "why": ["Same formula as resistors in parallel: [[10 × 10 // 20]] = **5 µF**"], "unit": "µF"},
+    {"id": "el-3-09", "type": "mcq", "q": "What happens if you connect an electrolytic capacitor the wrong way round?", "options": ["It can heat up and burst", "It charges twice as fast", "It turns into a resistor", "Nothing, it has no direction"], "why": ["It has a marked negative leg. Always check the stripe."]},
+    {"id": "el-3-10", "type": "mcq", "q": "Why do you often see a 100 nF capacitor next to a chip?", "options": ["It smooths fast dips in the supply", "It makes the chip run at a higher speed", "It stores the program when power is off", "It lowers the supply voltage to the chip"], "why": ["This is a decoupling capacitor. Put it as close to the power pins as you can."]}
+   ]
+  },
+  {
+   "id": "el-4", "name": "Diodes, LEDs and power supplies",
+   "notes": [
+    "A diode lets current through one way only. A silicon diode drops about 0.7 V.",
+    "LED resistor: R = [[V_{supply} − V_{LED} // I]].",
+    "Rectifier: turns AC into DC. A bridge rectifier uses 4 diodes, then a capacitor smooths the output.",
+    "A flyback diode across a coil protects the transistor when the coil switches off."
+   ],
+   "questions": [
+    {"id": "el-4-01", "type": "mcq", "q": "What does a diode do?", "options": ["Lets current flow one way only", "Makes a small current larger", "Stores charge for a short time", "Changes its resistance with light"], "why": ["Think of a one-way valve."]},
+    {"id": "el-4-02", "type": "number", "q": "An LED drops 2 V and needs 10 mA. The supply is 5 V. What resistor do you need?", "answer": 300, "check": "3/0.01", "why": ["5 − 2 = 3 V left for the resistor", "R = 3 ÷ 0.01 = **300 Ω**", "330 Ω is the nearest common value above it."], "unit": "Ω"},
+    {"id": "el-4-03", "type": "mcq", "q": "On a new LED, the longer leg is the", "options": ["anode (+)", "cathode (−)", "gate", "collector"], "why": ["Long leg to plus. The flat side of the case marks the cathode."]},
+    {"id": "el-4-04", "type": "mcq", "q": "You connect an LED straight to 5 V with no resistor. What happens?", "options": ["Too much current flows and it burns out", "It lights at the right brightness", "It stays off to protect itself", "It makes the supply voltage go up"], "why": ["Past its forward voltage an LED has almost no resistance, so something has to limit the current."]},
+    {"id": "el-4-05", "type": "mcq", "q": "What does a rectifier do?", "options": ["Turns AC into DC", "Turns DC into AC", "Steps the voltage up", "Keeps the voltage constant"], "why": ["DC to AC is an inverter. Changing AC voltage is a transformer. Keeping it constant is a regulator."]},
+    {"id": "el-4-06", "type": "number", "q": "How many diodes are in a full bridge rectifier?", "answer": 4, "check": "4", "why": ["Two conduct on each half of the AC wave: **4** in total"]},
+    {"id": "el-4-07", "type": "mcq", "q": "Why put a diode across a relay or motor coil?", "options": ["To carry the voltage spike when it switches off", "To make the coil pull in with more force", "To let the coil run directly from the mains", "To light up when the coil is working"], "why": ["A coil fights a sudden stop in current with a big voltage spike. The flyback diode gives it a safe path."]},
+    {"id": "el-4-08", "type": "mcq", "q": "A Zener diode is mostly used to", "options": ["hold a steady voltage", "produce light", "amplify a signal", "store energy"], "why": ["It conducts backwards at a fixed voltage, so it works as a simple reference."]},
+    {"id": "el-4-09", "type": "number", "q": "A silicon diode and a resistor are in series across 5 V. About how much voltage is left for the resistor?", "answer": 4.3, "check": "5-0.7", "why": ["5 − 0.7 = **4.3 V**"], "unit": "V"}
+   ]
+  },
+  {
+   "id": "el-5", "name": "Transistors",
+   "notes": [
+    "BJT legs: base, collector, emitter. Controlled by current: I_{C} = βI_{B}.",
+    "MOSFET legs: gate, drain, source. Controlled by voltage.",
+    "A transistor lets a weak signal switch a big load. It can also amplify.",
+    "A pull-down resistor keeps the gate LOW when nothing is driving it."
+   ],
+   "questions": [
+    {"id": "el-5-01", "type": "mcq", "q": "Which are the three legs of a BJT?", "options": ["Base, collector, emitter", "Gate, drain, source", "Anode, cathode, gate", "Input, output, ground"], "why": ["Gate, drain and source belong to a MOSFET."]},
+    {"id": "el-5-02", "type": "mcq", "q": "What controls a MOSFET?", "options": ["The voltage on its gate", "The current into its base", "The light falling on it", "The heat of its case"], "why": ["Hardly any current goes into the gate. A BJT needs base current."]},
+    {"id": "el-5-03", "type": "number", "q": "A transistor has β = 100 and a base current of 0.1 mA. Find the collector current in mA.", "answer": 10, "check": "100*0.1", "why": ["I_{C} = βI_{B} = 100 × 0.1 = **10 mA**"], "unit": "mA"},
+    {"id": "el-5-04", "type": "mcq", "q": "Why not drive a motor straight from a microcontroller pin?", "options": ["The pin cannot supply enough current", "The motor only runs on AC mains", "The pin gives out too much voltage", "The motor would run backwards"], "why": ["A pin gives around 20 to 40 mA. Even a small motor can need hundreds. Use a transistor or a driver."]},
+    {"id": "el-5-05", "type": "mcq", "q": "What does logic-level MOSFET mean?", "options": ["It turns fully on with 3.3 V or 5 V at the gate", "It can work as an AND gate by itself", "It needs no connection to ground", "It outputs only 0 V or 5 V"], "why": ["An ordinary MOSFET may need 10 V at the gate and would run hot from a 5 V pin."]},
+    {"id": "el-5-06", "type": "mcq", "q": "Why add a resistor from the gate to ground?", "options": ["To keep it off when the pin is not driving it", "To make the MOSFET switch on much faster", "To limit the current through the load", "To raise the voltage at the drain"], "why": ["A gate with nothing driving it can float and switch on by itself."]},
+    {"id": "el-5-07", "type": "mcq", "q": "A transistor used as a switch should be either", "options": ["fully on or fully off", "always half on", "on for one second only", "connected to AC"], "why": ["Half on means voltage and current together, which is heat."]}
+   ]
+  },
+  {
+   "id": "el-6", "name": "The 555 timer",
+   "notes": [
+    "Astable: no stable state, keeps switching. Monostable: one pulse per trigger. Bistable: a flip-flop.",
+    "The capacitor swings between [[1 // 3]]Vcc and [[2 // 3]]Vcc.",
+    "f = [[1 // T]]. Duty cycle = [[t_{on} // T]] × 100%."
+   ],
+   "questions": [
+    {"id": "en-1-01", "type": "mcq", "q": "What does astable mean?", "options": ["It has no stable state and keeps switching", "It has one stable state and needs a trigger", "It has two stable states and holds either", "It switches once and then stays HIGH"], "why": ["One stable state is monostable. Two is bistable, which is a flip-flop."]},
+    {"id": "en-1-02", "type": "mcq", "q": "Which pin of the NE555 is the output?", "options": ["Pin 3", "Pin 1", "Pin 7", "Pin 8"], "why": ["1 is ground, 3 is output, 7 is discharge, 8 is the supply."]},
+    {"id": "en-1-04", "type": "mcq", "q": "Between which two voltages does the timing capacitor charge and discharge?", "options": ["[[1 // 3]]Vcc and [[2 // 3]]Vcc", "0 and Vcc", "[[1 // 2]]Vcc and Vcc", "0 and [[1 // 2]]Vcc"], "why": ["Three equal resistors inside the chip set the two levels at one third and two thirds of the supply."]},
+    {"id": "en-1-06", "type": "number", "q": "The period is 800 µs. Find the frequency in Hz.", "answer": 1250, "unit": "Hz", "check": "1/800e-6", "why": ["T = 800 × 10^{-6} s", "f = 1 ÷ (800 × 10^{-6}) = **1250 Hz**"]},
+    {"id": "en-1-07", "type": "number", "q": "t_{on} = 200 µs and T = 800 µs. Find the duty cycle.", "answer": 25, "unit": "%", "check": "200/800*100", "why": ["D = 200 ÷ 800 × 100% = **25%**"]},
+    {"id": "en-1-10", "type": "mcq", "q": "You need to switch a 12 V, 1 A load from a 555. Why add a MOSFET?", "options": ["The 555 can only supply about 200 mA", "The 555 cannot run from 12 V", "The MOSFET changes the frequency", "The MOSFET protects the capacitor"], "why": ["1 A is about 5 times too much for the output pin. The 555 drives the gate and the MOSFET carries the load current."]}
+   ]
+  },
+  {
+   "id": "el-7", "name": "Measuring and building",
+   "notes": [
+    "Voltage: meter in parallel. Current: meter in series. Resistance: power off.",
+    "On a breadboard, the 5 holes in a short row are joined. The long rails carry power.",
+    "Everything in one circuit needs a common ground."
+   ],
+   "questions": [
+    {"id": "el-7-01", "type": "mcq", "q": "How do you connect a multimeter to measure current?", "options": ["In series, so the current goes through it", "In parallel, across the part", "To the supply terminals directly", "To one side of the part only"], "why": ["Put it across a supply in current mode and you make a short circuit. That blows the fuse."]},
+    {"id": "el-7-02", "type": "mcq", "q": "Before you measure resistance you should", "options": ["switch the power off", "switch the power on", "heat the resistor first", "join it to ground"], "why": ["The meter sends its own small current. Outside power ruins the reading and can harm the meter."]},
+    {"id": "el-7-03", "type": "mcq", "q": "Two circuits with separate supplies must talk to each other. What must they share?", "options": ["Ground", "The same battery", "The same clock speed", "The same LED colour"], "why": ["Voltage is measured between two points. Without a common ground, \"5 V\" means nothing to the other side."]},
+    {"id": "el-7-04", "type": "mcq", "q": "What is a short circuit?", "options": ["A path with almost no resistance", "A circuit with very few parts", "A break in the wire", "A circuit that runs for a short time"], "why": ["The current shoots up. A break is an open circuit."]},
+    {"id": "el-7-05", "type": "mcq", "q": "A dull, lumpy solder joint that cracks easily is called a", "options": ["cold joint", "dry cell", "bridge", "via"], "why": ["Heat the pad and the leg together, then feed the solder in."]},
+    {"id": "el-7-06", "type": "mcq", "q": "What is a schematic?", "options": ["A drawing of how parts connect, using symbols", "A photo of the finished circuit board", "A list of parts and where to buy them", "A program that runs on the circuit"], "why": ["It shows connections, not where the parts sit. The PCB layout shows the positions."]}
+   ]
+  },
+  {
+   "id": "el-8", "name": "Build it: electronics projects",
+   "notes": [
+    "Work out the voltage and current first, then choose the parts.",
+    "Test one block at a time before joining them."
+   ],
+   "questions": [
+    {"id": "el-8-01", "type": "mcq", "q": "Build: a night light that turns on in the dark. Which sensor?", "options": ["Light-dependent resistor (LDR)", "Thermistor", "Microphone", "Push button"], "why": ["The resistance of an LDR falls in bright light. Put it in a voltage divider and read the voltage."]},
+    {"id": "el-8-02", "type": "mcq", "q": "Build: a plant waterer with a 12 V pump run by a 5 V board. What goes between them?", "options": ["A MOSFET with a flyback diode", "A 470 Ω resistor", "A second LED", "A longer wire"], "why": ["The MOSFET switches the 12 V. The diode takes the spike from the pump motor."]},
+    {"id": "el-8-03", "type": "number", "q": "Build: 3 LEDs in series, 2 V each, 20 mA, on a 9 V battery. Which resistor?", "answer": 150, "check": "3/0.02", "why": ["LEDs use 3 × 2 = 6 V", "9 − 6 = 3 V left", "3 ÷ 0.02 = **150 Ω**"], "unit": "Ω"},
+    {"id": "el-8-04", "type": "number", "q": "Build: a solar lamp. The LED uses 3 W for 6 hours a night. How many Wh must the battery hold at least?", "answer": 18, "check": "3*6", "why": ["3 × 6 = **18 Wh**", "In practice pick something bigger, because you should not empty a battery completely."], "unit": "Wh"},
+    {"id": "el-8-05", "type": "mcq", "q": "Your ESP32 resets every time the motor starts. What is the most likely cause?", "options": ["The motor pulls the supply voltage down", "The program has a spelling mistake", "The WiFi password is wrong", "The motor is turning the wrong way"], "why": ["Starting current is high. Give the motor its own supply (common ground) and add a big capacitor."]},
+    {"id": "el-8-06", "type": "mcq", "q": "Your push button reads randomly when nobody touches it. What is missing?", "options": ["A pull-up or pull-down resistor", "A bigger battery", "A faster processor", "A second push button"], "why": ["The pin is floating. The resistor gives it a definite level when the button is open."]},
+    {"id": "el-8-07", "type": "mcq", "q": "One press of your button counts as 3 or 4 presses. Why?", "options": ["The contacts bounce when they close", "The button is wired backwards", "The supply voltage is too low", "The LED is using too much current"], "why": ["Fix it by waiting about 20 ms in code, or with a small capacitor. This is called debouncing."]}
+   ]
+  }
+ ]
+}

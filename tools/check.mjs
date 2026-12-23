@@ -14,12 +14,13 @@ const count = {};
 const squash = (s) => s.split("\n").map((l) => l.trim().replace(/\s+/g, " ")).filter(Boolean).join("\n");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pasco-"));
 
-for (const cid of index.courses) {
+for (const cid of index.subjects) {
   const course = read(cid + ".json");
+  const need = index.perSubject;
+  if (course.topics.flatMap((t) => t.questions).length < need) bad.push(`${cid} has fewer than ${need} questions`);
   if (course.id !== cid) bad.push(`${cid}.json has id ${course.id}`);
   for (const t of course.topics) {
-    if (!["covered", "ready", "soon"].includes(t.status)) bad.push(`${t.id}: status ${t.status}`);
-    if (t.status !== "soon" && !t.questions.length) bad.push(`${t.id}: no questions`);
+    if (!t.questions.length) bad.push(`${t.id}: no questions`);
     for (const q of t.questions) {
       const say = (m) => bad.push(`${q.id}: ${m}`);
       count[cid] = (count[cid] || 0) + 1;
@@ -51,29 +52,10 @@ for (const cid of index.courses) {
         } catch (e) { say("did not compile or run: " + String(e.stderr || e.message).slice(0, 200)); }
       } else if (q.type === "text") {
         if (typeof q.answer !== "string") say("answer must be text");
-      } else if (q.type === "written") {
-        if (!Array.isArray(q.answer)) say("answer must be a list of lines");
       } else say("unknown type " + q.type);
     }
   }
 }
-const written = read("written.json").questions;
-for (const q of written) {
-  const say = (m) => bad.push(`${q.id}: ${m}`);
-  if (ids.has(q.id)) say("id used twice");
-  ids.add(q.id);
-  if (!index.courses.includes(q.course)) say("unknown course");
-  if (/[\u2014\u{1F300}-\u{1FAFF}]/u.test(JSON.stringify(q))) say("has an em dash or emoji");
-  for (const [sum, says] of q.verify || []) {
-    const v = Function(`return (${sum})`)();
-    if (Math.abs(v - says) > Math.max(Math.abs(says) * 0.01, 1e-9)) say(`${sum} gives ${v}, says ${says}`);
-  }
-  for (const p of q.parts) {
-    const given = p.scheme.reduce((n, l) => n + (+(l.match(/\((\d+)\)$/) || [0, 0])[1]), 0);
-    if (given !== p.marks && !/^For each/.test(p.scheme[0])) say(`part adds to ${given}, worth ${p.marks}`);
-  }
-}
-count.written = written.length;
 console.log(count, "total", ids.size);
 if (bad.length) { console.error(bad.join("\n")); process.exit(1); }
 console.log("All good.");

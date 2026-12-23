@@ -3,7 +3,7 @@
  "name": "Applied Chemistry",
  "topics": [
   {
-   "id": "chem-1", "name": "Lesson 1: Semiconductors and why they matter", "status": "covered",
+   "id": "chem-1", "name": "Semiconductors and why they matter",
    "notes": [
     "A **semiconductor** is any class of crystalline solid whose characteristics are intermediate between a conductor and an insulator.",
     "Examples: silicon (Si), germanium (Ge), gallium arsenide (GaAs), gallium nitride (GaN), indium gallium nitride (InGaN).",
@@ -15,17 +15,15 @@
     {"id": "chem-1-01", "type": "mcq", "q": "A semiconductor is a crystalline solid whose characteristics are", "options": ["intermediate between a conductor and an insulator", "the same as a metal but only at low temperature", "better than a conductor when it is completely pure", "the same as an insulator at every temperature"], "why": ["The key word is **intermediate**. Learn this definition close to word for word."]},
     {"id": "chem-1-02", "type": "mcq", "q": "After silicon, which is the second most common semiconductor?", "options": ["Gallium arsenide", "Gallium nitride", "Germanium", "Indium gallium nitride"], "why": ["Gallium arsenide (GaAs) comes second. Germanium is the one people wrongly pick because it sits next to silicon in most examples."]},
     {"id": "chem-1-03", "type": "mcq", "q": "Which of these is a use of gallium arsenide?", "options": ["Laser diodes", "Transformer cores", "Cable insulation", "Heat sinks"], "why": ["The three uses to remember are laser diodes, solar cells and microwave-frequency integrated circuits."]},
-    {"id": "chem-1-04", "type": "written", "q": "State four reasons why applied chemistry is important to a computer engineer.", "answer": ["Any four of these:", "1. To select the right materials when designing computer systems", "2. To construct electronic devices from materials that suit the job", "3. To understand the physical, chemical and engineering properties of materials", "4. To understand how computers work at the most basic level (atoms and electrons)", "5. To develop new technologies"], "why": ["One mark per point, so write four short, separate points."]},
     {"id": "chem-1-05", "type": "mcq", "q": "The 'metalloid staircase' on the periodic table is the zigzag line between", "options": ["metals and non-metals", "gases and liquids", "group 1 and group 2", "period 2 and period 3"], "why": ["Silicon and germanium sit on that line, which is why they behave halfway between metals and non-metals."]},
     {"id": "chem-1-06", "type": "mcq", "q": "What makes a semiconductor so useful for building transistors?", "options": ["You can control how much it conducts", "It conducts better than copper does", "It never changes with temperature", "It is the cheapest metal available"], "why": ["A transistor is a controlled switch, so you need a material whose conductivity you can control."]},
     {"id": "chem-1-07", "type": "mcq", "q": "Nanotechnology deals with dimensions of about", "options": ["100 nanometres or less", "100 micrometres or less", "100 millimetres or less", "1000 micrometres or more"], "why": ["Lesson 1 gives the scale as less than 100 nm. 100 nm is 100 × 10^{-9} m."]},
     {"id": "chem-1-08", "type": "mcq", "q": "Which set contains only components made with semiconductors?", "options": ["Diodes, transistors, integrated circuits", "Resistors, fuses, transformers", "Capacitors, relays, switches", "Wires, fuses, diodes"], "why": ["These three are the ones named in the lesson. They are used in amplifiers, oscillators, rectifiers and digital circuits."]},
-    {"id": "chem-1-09", "type": "mcq", "q": "At the nanoscale, which two things become important for describing matter?", "options": ["Surface area and quantum mechanical effects", "Gravity and air resistance", "Colour and melting point", "Mass and friction"], "why": ["Very small things have a huge surface compared with their volume, and quantum effects start to matter."]},
-    {"id": "chem-1-10", "type": "written", "q": "Define nanotechnology and list four fields it includes.", "answer": ["The branch of science and engineering devoted to designing, producing and using structures, devices and systems by manipulating atoms and molecules at the nanoscale (100 nm or less).", "Any four: surface science, organic chemistry, molecular biology, semiconductor physics, energy storage, engineering, microfabrication, molecular engineering."], "why": ["Definition first, then the list. Both halves carry marks."]}
+    {"id": "chem-1-09", "type": "mcq", "q": "At the nanoscale, which two things become important for describing matter?", "options": ["Surface area and quantum mechanical effects", "Gravity and air resistance", "Colour and melting point", "Mass and friction"], "why": ["Very small things have a huge surface compared with their volume, and quantum effects start to matter."]}
    ]
   },
   {
-   "id": "chem-2a", "name": "Lesson 2A: Bonding and the unit cell", "status": "covered",
+   "id": "chem-2a", "name": "Bonding and the unit cell",
    "notes": [
     "Silicon is 2, 8, 4. Germanium is 2, 8, 18, 4. Both have 4 valence electrons, so each atom makes 4 covalent bonds.",
     "Intrinsic (pure) semiconductors have medium resistance and a **negative temperature coefficient**: resistance goes down as temperature goes up.",
@@ -40,14 +38,13 @@
     {"id": "chem-2a-05", "type": "number", "q": "A silicon unit cell has atoms at all 8 corners, on all 6 faces, and 4 fully inside. How many atoms belong to one unit cell?", "answer": 8, "unit": "atoms", "check": "8/8+6/2+4", "why": ["Corners: 8 × [[1 // 8]] = 1", "Faces: 6 × [[1 // 2]] = 3", "Inside: 4", "Total: 1 + 3 + 4 = **8**"]},
     {"id": "chem-2a-06", "type": "number", "q": "A cubic cell has atoms at all 8 corners and one atom in the centre. How many atoms per unit cell?", "answer": 2, "unit": "atoms", "check": "8/8+1", "why": ["Corners: 8 × [[1 // 8]] = 1", "Centre atom is fully inside, so it counts as 1", "Total: **2** (this is a body-centred cubic cell)"]},
     {"id": "chem-2a-07", "type": "number", "q": "A cubic cell has atoms at all 8 corners and at the centre of all 6 faces, with none inside. How many atoms per unit cell?", "answer": 4, "unit": "atoms", "check": "8/8+6/2", "why": ["Corners: 8 × [[1 // 8]] = 1", "Faces: 6 × [[1 // 2]] = 3", "Total: **4** (face-centred cubic)"]},
-    {"id": "chem-2a-08", "type": "number", "q": "Write the silicon lattice parameter, 0.543 nm, in cm.", "answer": 5.43e-08, "unit": "cm", "check": "0.543e-9*100", "why": ["1 nm = 10^{-7} cm", "0.543 × 10^{-7} cm = **5.43 × 10^{-8} cm**", "This step is where most marks get lost in the density question."]},
+    {"id": "chem-2a-08", "type": "number", "q": "Write the silicon lattice parameter, 0.543 nm, in cm.", "answer": 5.43e-08, "unit": "cm", "check": "0.543e-9*100", "why": ["1 nm = 10^{-7} cm", "0.543 × 10^{-7} cm = **5.43 × 10^{-8} cm**", "Get this step wrong and the whole density answer is wrong."]},
     {"id": "chem-2a-09", "type": "number", "q": "Silicon has 8 atoms per unit cell and a = 0.543 × 10^{-7} cm. Find the number of atoms per cm^{3}.", "answer": 5e+22, "unit": "atoms/cm^{3}", "check": "8/Math.pow(0.543e-7,3)", "why": ["Volume = a^{3} = (0.543 × 10^{-7})^{3} = 1.6 × 10^{-22} cm^{3}", "Density = 8 ÷ (1.6 × 10^{-22})", "= **5 × 10^{22} atoms/cm^{3}**"]},
-    {"id": "chem-2a-10", "type": "mcq", "q": "Why does a corner atom count as only [[1 // 8]] of an atom?", "options": ["It is shared by 8 neighbouring cubes", "It has 8 electrons in its outer shell", "There are 8 corners on one cube", "It is 8 times smaller than a face atom"], "why": ["Eight cubes meet at every corner, so each cube owns one eighth. The cube having 8 corners is true, but it is not the reason."]},
-    {"id": "chem-2a-11", "type": "written", "q": "State the two properties of an intrinsic semiconductor and say what the second one means.", "answer": ["1. Medium resistance", "2. Negative temperature coefficient, meaning its resistance decreases as temperature increases"], "why": ["The meaning is worth its own mark, so never leave it out."]}
+    {"id": "chem-2a-10", "type": "mcq", "q": "Why does a corner atom count as only [[1 // 8]] of an atom?", "options": ["It is shared by 8 neighbouring cubes", "It has 8 electrons in its outer shell", "There are 8 corners on one cube", "It is 8 times smaller than a face atom"], "why": ["Eight cubes meet at every corner, so each cube owns one eighth. The cube having 8 corners is true, but it is not the reason."]}
    ]
   },
   {
-   "id": "chem-2b", "name": "Lesson 2B: Energy bands and carriers", "status": "covered",
+   "id": "chem-2b", "name": "Energy bands and carriers",
    "notes": [
     "**Valence band**: allowed low energy states, full at 0 K. **Conduction band**: allowed high energy states, empty at 0 K.",
     "**Band gap Eg**: the gap between them where no allowed states exist. For Si, Eg = 1.2 eV at 0 K and 1.1 eV at 300 K.",
@@ -64,12 +61,11 @@
     {"id": "chem-2b-07", "type": "number", "q": "Find n_{i} for silicon at 350 K. Use B = 5.23 × 10^{15}, Eg = 1.1 eV, k = 86 × 10^{-6} eV/K.", "answer": 400000000000.0, "tol": 0.06, "unit": "electrons/cm^{3}", "check": "5.23e15*Math.pow(350,1.5)*Math.exp(-1.1/(2*86e-6*350))", "why": ["T^{3/2} = 350 × √350 = 6548", "B × T^{3/2} = 3.42 × 10^{19}", "Eg / 2kT = 1.1 ÷ 0.0602 = 18.27", "e^{−18.27} = 1.16 × 10^{-8}", "n_{i} ≈ **4.0 × 10^{11}**, about 27 times the value at 300 K"]},
     {"id": "chem-2b-08", "type": "mcq", "q": "In the n_{i} formula, why do you use k = 86 × 10^{-6} and not 1.38 × 10^{-23}?", "options": ["Because Eg is given in eV", "Because T is given in kelvin", "Because silicon has its own k", "Because the answer is per cm^{3}"], "why": ["The units have to match. Eg in eV needs k in eV/K. The value 1.38 × 10^{-23} is in J/K."]},
     {"id": "chem-2b-09", "type": "number", "q": "A question gives the temperature as 77 °C. What T do you put in the n_{i} formula?", "answer": 350, "tol": 0.002, "unit": "K", "check": "77+273", "why": ["T must be in kelvin: 77 + 273 = **350 K**"]},
-    {"id": "chem-2b-10", "type": "mcq", "q": "When heat breaks bonds in pure silicon, how do the numbers of free electrons and holes compare?", "options": ["They are equal", "There are more electrons", "There are more holes", "There are no holes"], "why": ["Every electron that jumps leaves exactly one hole, so they are always made in pairs."]},
-    {"id": "chem-2b-11", "type": "written", "q": "Sketch the energy band diagram of silicon at room temperature. Label five things.", "answer": ["Conduction band (top box)", "Valence band (bottom box)", "Ec: the bottom edge of the conduction band", "Ev: the top edge of the valence band", "Eg: the gap between them, 1.1 eV", "Extra: electron as a filled dot in the conduction band, hole as an empty circle in the valence band"], "why": ["Do this one on paper, then compare."]}
+    {"id": "chem-2b-10", "type": "mcq", "q": "When heat breaks bonds in pure silicon, how do the numbers of free electrons and holes compare?", "options": ["They are equal", "There are more electrons", "There are more holes", "There are no holes"], "why": ["Every electron that jumps leaves exactly one hole, so they are always made in pairs."]}
    ]
   },
   {
-   "id": "chem-3", "name": "Lesson 3: Doping, n-type and p-type", "status": "covered",
+   "id": "chem-3", "name": "Doping, n-type and p-type",
    "notes": [
     "**Doping**: adding impurity atoms (dopants) to a pure semiconductor to control its conductivity.",
     "**N-type**: pentavalent donors P, As, Sb. Majority carriers are electrons. Donor level sits just below Ec.",
@@ -87,18 +83,16 @@
     {"id": "chem-3-08", "type": "mcq", "q": "On a band diagram, where does the acceptor level sit?", "options": ["Just above the valence band", "Just below the conduction band", "Exactly halfway in the band gap", "Inside the conduction band"], "why": ["Electrons from the valence band make a small jump into it, and each one leaves a hole behind."]},
     {"id": "chem-3-09", "type": "mcq", "q": "Electrons in a sample are moving to the right. Which way are the holes moving?", "options": ["To the left", "To the right", "They do not move", "Straight up"], "why": ["Each electron that jumps right into a hole leaves a new hole on its left. So the hole moves left."]},
     {"id": "chem-3-10", "type": "mcq", "q": "A doped semiconductor is also called", "options": ["extrinsic", "intrinsic", "metallic", "covalent"], "why": ["Intrinsic = pure. Extrinsic = has something extra added."]},
-    {"id": "chem-3-11", "type": "mcq", "q": "What is the depletion region of a pn junction?", "options": ["The region that holds the fixed charges", "The region where most free carriers sit", "The metal contact on the p-type side", "The region above the conduction band"], "why": ["Carriers cross the junction and leave fixed charges behind. Those charges set up an electric field."]},
-    {"id": "chem-3-12", "type": "written", "q": "Compare n-type and p-type: dopant group, two example dopants, majority carrier, minority carrier.", "answer": ["**N-type**: pentavalent (group V), e.g. phosphorus and arsenic. Majority: free electrons. Minority: holes.", "**P-type**: trivalent (group III), e.g. boron and aluminium. Majority: holes. Minority: free electrons."], "why": ["Set it out as a table in the exam. It is quicker to write and quicker to mark."]}
+    {"id": "chem-3-11", "type": "mcq", "q": "What is the depletion region of a pn junction?", "options": ["The region that holds the fixed charges", "The region where most free carriers sit", "The metal contact on the p-type side", "The region above the conduction band"], "why": ["Carriers cross the junction and leave fixed charges behind. Those charges set up an electric field."]}
    ]
   },
   {
-   "id": "chem-4", "name": "Lesson 4: Absorption of light", "status": "ready",
+   "id": "chem-4", "name": "Absorption of light",
    "notes": [
     "If E_{ph} < Eg, the photon hardly interacts and passes through. If E_{ph} > Eg, it breaks a bond and makes an electron-hole pair.",
     "Higher energy light (blue) is absorbed closer to the surface than lower energy light (red).",
     "Generation rate: G = αN e^{−αx}. N = photon flux, α = absorption coefficient, x = distance from the surface.",
-    "Silicon: carrier lifetime about 1 µs, diffusion length about 100 to 300 µm. Photon energy in eV = [[1.24 // λ in µm]].",
-    "The title slide says 'PN Junction', but this lesson is about absorption of light."
+    "Silicon: carrier lifetime about 1 µs, diffusion length about 100 to 300 µm. Photon energy in eV = [[1.24 // λ in µm]]."
    ],
    "questions": [
     {"id": "chem-4-01", "type": "mcq", "q": "A photon has less energy than the band gap. What happens to it?", "options": ["It passes through the material", "It creates one electron-hole pair", "It creates two electron-hole pairs", "It is trapped inside the band gap"], "why": ["There are no allowed states in the gap, so it cannot lift an electron. It interacts only weakly and goes through."]},
@@ -114,7 +108,7 @@
    ]
   },
   {
-   "id": "chem-5", "name": "Lesson 5: PN junction and the diode law", "status": "ready",
+   "id": "chem-5", "name": "PN junction and the diode law",
    "notes": [
     "Holes diffuse from p to n and electrons diffuse from n to p, because of the concentration difference.",
     "They leave fixed charges behind: negative on the p side, positive on the n side. These create a field Ê that stops the flow.",
@@ -132,14 +126,12 @@
     {"id": "chem-5-07", "type": "number", "q": "A diode has I_{0} = 0.002 A, V = 0.05 V, T = 300 K. Take q = 1.602 × 10^{-19} C and k = 1.38 × 10^{-23} J/K. Find I.", "answer": 0.01185, "check": "0.002*(Math.exp(1.602e-19*0.05/(1.38e-23*300))-1)", "why": ["qV = 1.602 × 10^{-19} × 0.05 = 8.01 × 10^{-21}", "kT = 1.38 × 10^{-23} × 300 = 4.14 × 10^{-21}", "qV/kT = 1.935 and e^{1.935} = 6.92", "I = 0.002 × (6.92 − 1) = **0.0118 A**", "Do not forget the −1. Without it you get 0.0138 A."], "unit": "A"},
     {"id": "chem-5-08", "type": "mcq", "q": "What happens to I_{0} when the temperature rises?", "options": ["It increases", "It decreases", "It stays the same", "It becomes zero"], "why": ["I_{0} increases with T and decreases as material quality improves."]},
     {"id": "chem-5-09", "type": "mcq", "q": "For an actual diode, the ideality factor n is", "options": ["between 1 and 2", "exactly 0", "between 0 and 1", "always above 10"], "why": ["It goes in the bottom of the exponent, nkT, and it increases as the current decreases."]},
-    {"id": "chem-5-10", "type": "number", "q": "A silicon diode's curve shifts by about 2 mV per °C. How far does it shift when it warms by 25 °C?", "answer": 50, "check": "2*25", "why": ["2 × 25 = **50 mV**"], "unit": "mV"},
-    {"id": "chem-5-11", "type": "written", "q": "Explain how a depletion region forms when p-type and n-type material are joined.", "answer": ["1. There is a concentration difference across the junction.", "2. Holes diffuse from p to n and electrons diffuse from n to p.", "3. They leave fixed charges on the dopant atoms: negative on the p side, positive on the n side.", "4. These charges set up an electric field in the depletion region.", "5. The field grows until it stops any more diffusion."], "why": ["Five short steps in order. Add a sketch with − on the p side and + on the n side."]}
+    {"id": "chem-5-10", "type": "number", "q": "A silicon diode's curve shifts by about 2 mV per °C. How far does it shift when it warms by 25 °C?", "answer": 50, "check": "2*25", "why": ["2 × 25 = **50 mV**"], "unit": "mV"}
    ]
   },
   {
-   "id": "chem-7", "name": "Lesson 7: Physical vapour deposition", "status": "ready",
+   "id": "chem-7", "name": "Physical vapour deposition",
    "notes": [
-    "This comes from a study guide based on the slides, not the slides themselves. If you find the slides, send them.",
     "**PVD**: solid metal becomes vapour in a vacuum, then condenses as a thin film on the wafer. Two kinds: evaporation (heat) and sputtering (argon ions knock atoms off).",
     "Aspect ratio = [[step height // step width]]. Evaporation cannot reliably fill steps with AR > 1.",
     "Sputter yield S = [[atoms ejected // incident ions]]. Below the threshold energy, S = 0.",
@@ -147,7 +139,7 @@
    ],
    "questions": [
     {"id": "chem-7-01", "type": "mcq", "q": "What is the main difference between PVD and CVD?", "options": ["PVD is physical, CVD uses a chemical reaction", "PVD uses gases, CVD uses only solid metal", "PVD needs air, CVD needs a full vacuum", "PVD makes thick films, CVD makes wires"], "why": ["PVD moves the metal by heating or by impact. CVD uses gases that react on the hot wafer."]},
-    {"id": "chem-7-02", "type": "mcq", "q": "Why must PVD be done in a vacuum?", "options": ["So the vapour does not oxidise or hit air molecules", "So the metal melts at a much higher temperature", "So the wafer becomes n-type while it is coated", "So the argon can react chemically with the metal"], "why": ["Two reasons, and an exam would want both: no oxygen to react with, and no air molecules in the way."]},
+    {"id": "chem-7-02", "type": "mcq", "q": "Why must PVD be done in a vacuum?", "options": ["So the vapour does not oxidise or hit air molecules", "So the metal melts at a much higher temperature", "So the wafer becomes n-type while it is coated", "So the argon can react chemically with the metal"], "why": ["Two reasons: no oxygen to react with, and no air molecules in the way."]},
     {"id": "chem-7-03", "type": "number", "q": "A trench is 0.9 µm deep and 0.3 µm wide. Find its aspect ratio.", "answer": 3, "check": "0.9/0.3", "why": ["AR = height ÷ width = 0.9 ÷ 0.3 = **3** (no unit)", "AR > 1, so evaporation would not coat it properly. Use sputtering or CVD."]},
     {"id": "chem-7-04", "type": "number", "q": "500 argon ions hit a target and 1200 metal atoms are ejected. Find the sputter yield.", "answer": 2.4, "check": "1200/500", "why": ["S = 1200 ÷ 500 = **2.4 atoms per ion**"]},
     {"id": "chem-7-05", "type": "mcq", "q": "Why does sputtering cover steps better than evaporation?", "options": ["Atoms arrive from many angles with more energy", "Atoms arrive in one perfectly straight line", "The wafer is kept much colder in sputtering", "The film is much thicker in sputtering"], "why": ["Sputtered atoms bounce off argon on the way, so they reach side walls. Evaporated atoms travel in straight lines and leave shadows."]},

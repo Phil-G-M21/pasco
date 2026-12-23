@@ -3,7 +3,7 @@
  "name": "Engineering Technology",
  "topics": [
   {
-   "id": "en-2", "name": "Module 1: Engineering and technology", "status": "covered",
+   "id": "en-2", "name": "Engineering and technology",
    "notes": [
     "The essence of engineering is **design**. The design process is systematic, creative and always **iterative**.",
     "Technology: applying scientific knowledge for practical purposes. It takes resources, applies a process and makes things that satisfy our needs.",
@@ -15,17 +15,20 @@
     {"id": "en-2-01", "type": "mcq", "q": "What is the essence of engineering?", "options": ["Design", "Repair", "Measurement", "Marketing"], "why": ["Straight from Lecture 1. Design uses maths, science and technology to make something that meets a human need."]},
     {"id": "en-2-02", "type": "mcq", "q": "The design process is iterative. What does that mean?", "options": ["Steps are repeated to improve the result", "Steps are done once in a fixed order", "Steps are always done by one person", "Steps are written down after building"], "why": ["You go round again until the solution is good enough."]},
     {"id": "en-2-03", "type": "mcq", "q": "Which of these is NOT one of the seven elements of technology?", "options": ["Marketing", "Capital", "Energy", "Time"], "why": ["The seven are capital, energy, resources/materials, tools, people, information and time."]},
-    {"id": "en-2-04", "type": "written", "q": "List the seven essential elements of technology.", "answer": ["Capital", "Energy", "Resources / materials", "Tools", "People", "Information", "Time"], "why": ["Say them aloud once a day. This is an easy seven marks."]},
     {"id": "en-2-05", "type": "mcq", "q": "What are the three general classes of technology?", "options": ["Information, physical and bio-related systems", "Electrical, mechanical and civil systems", "Input, process and output systems", "Science, engineering and mathematics systems"], "why": ["Physical systems cover construction, transportation and manufacturing."]},
     {"id": "en-2-06", "type": "mcq", "q": "Which technology do many archaeologists say shaped society the most?", "options": ["The plough", "The wheel", "The printing press", "The steam engine"], "why": ["It was the question in Lecture 1. The slides spell it plow."]},
     {"id": "en-2-07", "type": "mcq", "q": "Steam engines, aeroplanes and electricity belong to which period?", "options": ["Industrial revolution", "Stone age", "Prehistoric", "Information technology"], "why": ["The table in Module 1 puts them there, along with factories and mines."]},
     {"id": "en-2-08", "type": "mcq", "q": "A village uses a simple hand pump that local people can repair with cheap parts. This is best described as", "options": ["appropriate technology", "aerospace technology", "mining technology", "biomedical technology"], "why": ["Appropriate technology fits the community: simple, cheap and easy to maintain."]},
     {"id": "en-2-09", "type": "mcq", "q": "Why might a sustainable technology not be an appropriate one?", "options": ["It may cost too much or be hard to maintain", "It always pollutes more than other options", "It cannot be recycled at the end of its life", "It uses more energy than it saves"], "why": ["The slides make this point directly. A solar farm is clean, but a small village may not be able to pay for it or repair it."]},
-    {"id": "en-2-10", "type": "mcq", "q": "What is the Internet of Things (IoT)?", "options": ["Connected devices that collect and exchange data", "A digital ledger that records every transaction", "Machines that learn from large sets of data", "Software for editing genes in living cells"], "why": ["The others are blockchain, machine learning and CRISPR."]}
+    {"id": "en-2-10", "type": "mcq", "q": "What is the Internet of Things (IoT)?", "options": ["Connected devices that collect and exchange data", "A digital ledger that records every transaction", "Machines that learn from large sets of data", "Software for editing genes in living cells"], "why": ["The others are blockchain, machine learning and CRISPR."]},
+    {"id": "en-2-14", "type": "mcq", "q": "What is blockchain?", "options": ["A shared digital ledger that keeps transactions secure", "A network of household devices that share data", "A way of editing the genes of living things", "A machine that learns from past examples"], "why": ["It is decentralised, so no single person controls the record."]},
+    {"id": "en-2-15", "type": "mcq", "q": "What is biomedical technology about?", "options": ["Using engineering to solve health problems", "Growing crops with less water and land", "Digging valuable minerals out of the earth", "Moving goods and people more safely"], "why": ["Artificial limbs, ultrasound scanners and surgical lasers are all examples."]},
+    {"id": "en-2-16", "type": "mcq", "q": "Which of these is mainly an energy technology?", "options": ["A wind turbine feeding a battery bank", "A tractor with a GPS receiver", "A phone with a better camera", "A bridge made of steel cables"], "why": ["Energy technology is about getting, converting, storing and using energy."]},
+    {"id": "en-2-17", "type": "mcq", "q": "Which is a drawback of technology on society that the notes mention?", "options": ["Some jobs disappear and workers must retrain", "People can no longer communicate over distance", "Online courses make learning impossible", "Medical diagnosis becomes slower"], "why": ["New jobs appear too, which is why reskilling matters. Privacy is the other big concern."]}
    ]
   },
   {
-   "id": "en-3", "name": "Module 2: Science, engineering and technicians", "status": "covered",
+   "id": "en-3", "name": "Science, engineering and technicians",
    "notes": [
     "Scientists **discover, understand, explain**. Engineers **design, create**. Technicians **operate, maintain**.",
     "X-rays: scientists discovered them, engineers designed the machine, technicians operate and maintain it.",
@@ -37,11 +40,13 @@
     {"id": "en-3-02", "type": "mcq", "q": "In the X-ray example, what is the engineer responsible for?", "options": ["Designing the X-ray machine", "Discovering X-rays", "Operating the machine", "Reading the patient results"], "why": ["Scientist discovered, engineer designed, technician operates and maintains."]},
     {"id": "en-3-03", "type": "mcq", "q": "A person aligns and maintains lasers in a factory. In the lecture, that is the work of a", "options": ["technician", "scientist", "engineer", "manager"], "why": ["Technicians use products, follow procedures and do maintenance."]},
     {"id": "en-3-04", "type": "mcq", "q": "Which best describes technology in the Module 2 summary?", "options": ["Tools and methods that help people do tasks", "Natural explanations for things we observe", "The process of studying and proving theories", "The management of people and money"], "why": ["Science gives explanations. Technology is tools and methods. Engineering studies and develops technology."]},
-    {"id": "en-3-05", "type": "written", "q": "Explain the difference between science, engineering and technology.", "answer": ["**Science** explains how the natural world works. Scientists discover and explain.", "**Engineering** uses science and maths to design and create solutions to problems.", "**Technology** is the tools, methods and products that help people do tasks.", "Example: scientists discovered X-rays, engineers designed the machine, technicians operate and maintain it."], "why": ["This is the Module 2 quiz question. Always finish with one example that runs through all three."]}
+    {"id": "en-3-08", "type": "mcq", "q": "An engineer and a scientist both study heat. What is the engineer most likely doing?", "options": ["Designing a cooler that keeps vaccines cold", "Explaining why heat flows from hot to cold", "Measuring heat to test a new theory", "Classifying materials by how they conduct"], "why": ["Engineers use the science to build something people need."]},
+    {"id": "en-3-09", "type": "mcq", "q": "Which of these should engineering technology avoid?", "options": ["Wasting resources", "Protecting the environment", "Making useful products", "Meeting the needs of society"], "why": ["Managing resources well is one of the points on the list."]},
+    {"id": "en-3-10", "type": "mcq", "q": "Which of these counts as technology?", "options": ["A method for purifying water", "The law of gravity", "The boiling point of water", "The age of the universe"], "why": ["Technology includes methods as well as machines. The other three are scientific facts."]}
    ]
   },
   {
-   "id": "en-4", "name": "Module 3: The engineering design process", "status": "covered",
+   "id": "en-4", "name": "The engineering design process",
    "notes": [
     "**Criteria**: what the product should do or have. **Constraints**: limits such as size and cost (negotiable or non-negotiable).",
     "11 steps: 1 problem identification, 2 research, 3 ideas generation, 4 evaluation and selection, 5 development of design, 6 building and testing prototypes, 7 analysing results, 8 communication, 9 reflection and iteration, 10 ethical consideration, 11 collaboration and teamwork.",
@@ -52,7 +57,6 @@
    "questions": [
     {"id": "en-4-01", "type": "mcq", "q": "What is a constraint in design?", "options": ["A limit, such as size or cost", "A feature the product should have", "A step that can be skipped", "A test the product has passed"], "why": ["Features you want are **criteria**. Limits are **constraints**."]},
     {"id": "en-4-02", "type": "mcq", "q": "What is the first step of the engineering design process?", "options": ["Problem identification", "Ideas generation", "Building a prototype", "Research"], "why": ["You cannot solve a problem you have not defined."]},
-    {"id": "en-4-03", "type": "written", "q": "List the 11 steps of the engineering design process.", "answer": ["1. Problem identification", "2. Research and information gathering", "3. Ideas generation", "4. Evaluation and selection of solutions", "5. Development of design", "6. Building and testing prototypes", "7. Analysing and interpreting results", "8. Communication and presentation", "9. Reflection and iteration", "10. Ethical consideration", "11. Collaboration and teamwork"], "why": ["Steps 1 to 9 follow the story of making something. 10 and 11 run through all of it."]},
     {"id": "en-4-04", "type": "mcq", "q": "A good problem statement should", "options": ["describe the issue without suggesting a solution", "describe the solution you plan to build", "list the names of everyone in the team", "give the final cost of the finished product"], "why": ["Clear, focused, and no solutions yet. Otherwise you stop looking at other options."]},
     {"id": "en-4-05", "type": "mcq", "q": "\"The pump must move at least 20 litres a minute.\" What kind of requirement is this?", "options": ["Performance", "Functional", "Regulatory", "Cost"], "why": ["\"The pump must move water\" is functional: what it does. \"At least 20 litres a minute\" is how well."]},
     {"id": "en-4-06", "type": "mcq", "q": "Which technique finds a root cause by asking the same question again and again?", "options": ["5 Whys", "Pareto analysis", "SWOT analysis", "Process mapping"], "why": ["Pareto is the 80/20 rule. SWOT looks at strengths, weaknesses, opportunities and threats."]},
@@ -60,11 +64,16 @@
     {"id": "en-4-08", "type": "mcq", "q": "What does the S in SCAMPER stand for?", "options": ["Substitute", "Simplify", "Sketch", "Solve"], "why": ["Substitute, Combine, Adapt, Modify, Put to another use, Eliminate, Reverse."]},
     {"id": "en-4-09", "type": "mcq", "q": "You score three ideas against cost, performance and safety in a table. Which step are you on?", "options": ["Evaluation and selection of solutions", "Problem identification", "Building and testing prototypes", "Reflection and iteration"], "why": ["The table is an evaluation matrix."]},
     {"id": "en-4-10", "type": "mcq", "q": "What is the KISS principle about?", "options": ["Removing unnecessary complications", "Allowing many ways to do one thing", "Focusing on the end user first", "Copying the best product on the market"], "why": ["Many ways to do one thing is TIMTOWTDI. Focusing on the end user is user-centred design."]},
-    {"id": "en-4-11", "type": "mcq", "q": "What is the difference between review and validation?", "options": ["Validation checks that it meets the real needs of users", "Validation is done before any design work starts", "Review is done only by the customers who paid", "Review and validation mean exactly the same thing"], "why": ["Review examines the work at each stage. Validation confirms the final product does its job in the real world."]}
+    {"id": "en-4-11", "type": "mcq", "q": "What is the difference between review and validation?", "options": ["Validation checks that it meets the real needs of users", "Validation is done before any design work starts", "Review is done only by the customers who paid", "Review and validation mean exactly the same thing"], "why": ["Review examines the work at each stage. Validation confirms the final product does its job in the real world."]},
+    {"id": "en-4-15", "type": "mcq", "q": "What does Pareto analysis (the 80/20 rule) help you do?", "options": ["Focus on the few causes that matter most", "List every person in the project team", "Draw the parts of a product to scale", "Work out the final selling price"], "why": ["Most of the trouble usually comes from a small number of causes."]},
+    {"id": "en-4-16", "type": "mcq", "q": "In brainwriting, what do people do first?", "options": ["Write their ideas down alone", "Vote on the best idea", "Build a quick prototype", "Criticise the first idea"], "why": ["Quiet people get heard this way. The ideas are shared and built on afterwards."]},
+    {"id": "en-4-17", "type": "mcq", "q": "A prototype fails its strength test. What does the design process say to do?", "options": ["Learn from it, change the design and test again", "Start selling it and fix problems later", "Hide the result and move to the next stage", "Give up, because the design was wrong"], "why": ["That is what iteration means."]},
+    {"id": "en-4-18", "type": "mcq", "q": "What does FMEA look at?", "options": ["Ways a design could fail and what would happen", "Fees, materials, equipment and assembly", "Friction, mass, energy and acceleration", "The first model of every new product"], "why": ["Failure Mode and Effects Analysis."]},
+    {"id": "en-4-19", "type": "mcq", "q": "Who are stakeholders?", "options": ["Everyone affected by the problem or solution", "Only the people who pay for the project", "Only the engineers who do the design", "The shop where the parts are bought"], "why": ["Users, clients, neighbours, regulators and suppliers can all be stakeholders."]}
    ]
   },
   {
-   "id": "en-5", "name": "Module 3: Engineering ethics", "status": "covered",
+   "id": "en-5", "name": "Engineering ethics",
    "notes": [
     "Engineers must hold paramount the **safety, health and welfare of the public**.",
     "Work only in areas of your competence. Be objective and truthful in public. Be a faithful agent to your client. Avoid deceptive acts. Act honourably.",
@@ -75,36 +84,10 @@
     {"id": "en-5-02", "type": "mcq", "q": "A client asks you to sign off a design in a field you were never trained in. What does the code say?", "options": ["Only work in areas of your competence", "Do it if the client pays more", "Do it if a friend checks it later", "Sign it but do not tell anyone"], "why": ["\"Perform services only in areas of their competence.\""]},
     {"id": "en-5-03", "type": "mcq", "q": "What is informed consent?", "options": ["People agree after knowing the purpose and risks", "People agree and are told the risks afterwards", "The team leader agrees for all participants", "The results are published without any names"], "why": ["They must know the objectives, procedures and risks **before** they agree. Hiding names is confidentiality."]},
     {"id": "en-5-04", "type": "mcq", "q": "Your brother owns one of the companies bidding to supply your project. What should you do?", "options": ["Disclose the conflict of interest", "Choose his company quietly", "Reject his bid with no reason", "Ask him to lower his price"], "why": ["Conflicts of interest must be identified and disclosed, so nobody can say the decision was biased."]},
-    {"id": "en-5-05", "type": "written", "q": "State four duties of an engineer from the code of ethics.", "answer": ["Any four:", "Hold paramount the safety, health and welfare of the public", "Perform services only in areas of competence", "Issue public statements only in an objective and truthful manner", "Act as a faithful agent for each employer or client", "Avoid deceptive acts", "Act honourably, responsibly, ethically and lawfully"], "why": ["Put public safety first in your list."]}
+    {"id": "en-5-08", "type": "mcq", "q": "You use a circuit idea from another person in your project. What should you do?", "options": ["Give them credit", "Say nothing about it", "Change the colours", "Claim it as your own"], "why": ["Proper attribution is part of the ethics section, and so is respecting patents and copyrights."]},
+    {"id": "en-5-09", "type": "mcq", "q": "What does inclusive design mean?", "options": ["Designing for people with different needs, including disabilities", "Including as many features as possible", "Letting everyone on the team draw the design", "Including the price of every part"], "why": ["A ramp beside the stairs is a simple example."]},
+    {"id": "en-5-10", "type": "mcq", "q": "A test shows a small risk of fire in your charger. The launch is tomorrow. What do you do?", "options": ["Report it and hold the launch until it is fixed", "Launch it and wait for complaints", "Tell only your closest friend", "Remove the test from the report"], "why": ["Safety of the public comes before profit and deadlines."]}
    ]
-  },
-  {
-   "id": "en-1", "name": "Lab practical: NE555 astable circuit", "status": "covered",
-   "notes": [
-    "Astable: no stable state, so it switches between HIGH and LOW by itself.",
-    "Pin 1 GND, 2 trigger, 3 output, 4 reset, 5 control, 6 threshold, 7 discharge, 8 Vcc. In astable mode pins 2 and 6 are joined.",
-    "The capacitor swings between [[1 // 3]]Vcc and [[2 // 3]]Vcc.",
-    "f = [[1 // T]]. Duty cycle D = [[t_{on} // T]] × 100%."
-   ],
-   "questions": [
-    {"id": "en-1-01", "type": "mcq", "q": "What does astable mean?", "options": ["It has no stable state and keeps switching", "It has one stable state and needs a trigger", "It has two stable states and holds either", "It switches once and then stays HIGH"], "why": ["One stable state is monostable. Two is bistable, which is a flip-flop."]},
-    {"id": "en-1-02", "type": "mcq", "q": "Which pin of the NE555 is the output?", "options": ["Pin 3", "Pin 1", "Pin 7", "Pin 8"], "why": ["1 is ground, 3 is output, 7 is discharge, 8 is the supply."]},
-    {"id": "en-1-03", "type": "mcq", "q": "Which two pins must be joined for astable mode?", "options": ["2 and 6", "4 and 7", "1 and 8", "3 and 5"], "why": ["Trigger (2) and threshold (6) both watch the capacitor voltage. Leave that link out and it will not oscillate."]},
-    {"id": "en-1-04", "type": "mcq", "q": "Between which two voltages does the timing capacitor charge and discharge?", "options": ["[[1 // 3]]Vcc and [[2 // 3]]Vcc", "0 and Vcc", "[[1 // 2]]Vcc and Vcc", "0 and [[1 // 2]]Vcc"], "why": ["Three equal resistors inside the chip set the two levels at one third and two thirds of the supply."]},
-    {"id": "en-1-05", "type": "number", "q": "On a scope at 200 µs per square, one full cycle covers 4 squares. Find the period in µs.", "answer": 800, "unit": "µs", "check": "4*200", "why": ["4 × 200 µs = **800 µs**"]},
-    {"id": "en-1-06", "type": "number", "q": "The period is 800 µs. Find the frequency in Hz.", "answer": 1250, "unit": "Hz", "check": "1/800e-6", "why": ["T = 800 × 10^{-6} s", "f = 1 ÷ (800 × 10^{-6}) = **1250 Hz**"]},
-    {"id": "en-1-07", "type": "number", "q": "t_{on} = 200 µs and T = 800 µs. Find the duty cycle.", "answer": 25, "unit": "%", "check": "200/800*100", "why": ["D = 200 ÷ 800 × 100% = **25%**"]},
-    {"id": "en-1-08", "type": "number", "q": "The voltage across a 470 Ω resistor is 5.4 V. Find the current in mA.", "answer": 11.5, "unit": "mA", "check": "5.4/470*1000", "why": ["I = V ÷ R = 5.4 ÷ 470 = 0.0115 A", "= **11.5 mA**, which is under the 15 mA limit"]},
-    {"id": "en-1-09", "type": "number", "q": "On a 5 V supply the output HIGH is 3.5 V. The LED drops 2.0 V and you want 10 mA. What series resistor do you need?", "answer": 150, "unit": "Ω", "check": "(3.5-2)/0.01", "why": ["Voltage left for the resistor: 3.5 − 2.0 = 1.5 V", "R = 1.5 ÷ 0.010 = **150 Ω**"]},
-    {"id": "en-1-10", "type": "mcq", "q": "You need to switch a 12 V, 1 A load from a 555. Why add a MOSFET?", "options": ["The 555 can only supply about 200 mA", "The 555 cannot run from 12 V", "The MOSFET changes the frequency", "The MOSFET protects the capacitor"], "why": ["1 A is about 5 times too much for the output pin. The 555 drives the gate and the MOSFET carries the load current."]},
-    {"id": "en-1-11", "type": "mcq", "q": "A 470 kΩ resistor is fitted where 470 Ω should be. What happens to the LED?", "options": ["It hardly lights, the current is tiny", "It burns out, the current is too big", "It flashes at 1000 times the speed", "It works exactly the same as before"], "why": ["1000 times the resistance means about [[1 // 1000]] of the current. Check resistors with a multimeter before fitting them."]},
-    {"id": "en-1-12", "type": "mcq", "q": "What are the first three colour bands of a 4-band 470 Ω resistor?", "options": ["Yellow, violet, brown", "Yellow, violet, orange", "Orange, violet, brown", "Yellow, green, brown"], "why": ["Yellow = 4, violet = 7, brown = × 10, so 47 × 10 = 470 Ω.", "Orange as the third band would be × 1000, giving 47 kΩ."]}
-   ]
-  },
-  {
-   "id": "en-6", "name": "Modules 4 and 5: PCB, soldering and components", "status": "soon",
-   "notes": [],
-   "questions": []
   }
  ]
 }

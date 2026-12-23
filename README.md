@@ -1,31 +1,24 @@
 # Pasco
 
-Daily exam practice for first-year computer engineering at GCTU.
+A daily learning site for a computer engineering student.
 
-**10 random questions a day.** Work each one out on paper, then pick or type the answer. It marks you straight away and shows the full working. Questions you miss come back the next day.
+Every day it picks **10 questions from each subject and mixes them all together**. Work each one out on paper, then pick or type the answer. It checks it straight away, shows the full working and the key points, and brings back what you missed the next day.
 
-| Page | What it does |
-|---|---|
-| Today | 10 random questions from the topics you have ticked |
-| Practice | Key points and every question for each topic, plus a timed mock exam per course |
-| Written | Long exam-style questions with a marking scheme |
-| Progress | What you know, your weakest topics, settings and backup |
+Subjects: Engineering Maths, Mechanics, Applied Chemistry, Programming in C, Electronics, Logic gates and digital, CPUs GPUs and hardware, Engineering Technology, Communication Skills.
 
-Courses: Engineering Maths I, Mechanics I, Applied Chemistry, C Programming, Engineering Technology, Communication Skills, Digital Electronics.
-
-The questions are written for practice. They are not real past papers.
+You do not have to finish in one go. It saves your place.
 
 ## Put it online
 
-Settings, Pages, Source: **Deploy from a branch**, Branch: **main**, folder **/ (root)**, Save. After a minute or two it is live at `https://<username>.github.io/<repo>/`.
+Settings, Pages, Source: **Deploy from a branch**, Branch: **main**, folder **/ (root)**, Save.
 
 On a phone, open the link and choose **Add to Home screen**. After the first visit it also works without internet.
 
-Progress is saved in the browser you use. Use **Progress, Save a backup** to move it to another device.
+Progress is saved in the browser you use. **Save a backup** at the bottom of the page moves it to another device.
 
 ## Add questions
 
-Questions live in `data/`, one file per course. The format is in [CLAUDE.md](CLAUDE.md). Check everything before you push:
+Questions live in `data/`, one file per subject. The format is in [CLAUDE.md](CLAUDE.md). Check everything before you push:
 
 ```
 node tools/check.mjs

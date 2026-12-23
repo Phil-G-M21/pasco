@@ -1,0 +1,149 @@
+{
+ "id": "logic",
+ "name": "Logic gates and digital",
+ "topics": [
+  {
+   "id": "lg-1", "name": "The basic gates",
+   "notes": [
+    "AND: 1 only if all inputs are 1. OR: 1 if any input is 1. NOT: flips.",
+    "NAND = AND then NOT. NOR = OR then NOT. XOR: 1 when the inputs differ. XNOR: 1 when they match.",
+    "NAND and NOR are universal: you can build every other gate from either one.",
+    "n inputs give 2^{n} rows in the truth table."
+   ],
+   "questions": [
+    {"id": "lg-1-01", "type": "mcq", "q": "Which gate is this?", "options": ["AND", "OR", "NAND", "NOT"], "why": ["Flat back and round front. No bubble, so it is AND."], "fig": "g_and"},
+    {"id": "lg-1-02", "type": "mcq", "q": "Which gate is this?", "options": ["OR", "AND", "XOR", "NOR"], "why": ["Curved back and pointed front."], "fig": "g_or"},
+    {"id": "lg-1-03", "type": "mcq", "q": "Which gate is this?", "options": ["NOT", "AND", "NAND", "NOR"], "why": ["A triangle with a bubble. The bubble is what means invert."], "fig": "g_not"},
+    {"id": "lg-1-04", "type": "mcq", "q": "Which gate is this?", "options": ["NAND", "AND", "NOR", "XNOR"], "why": ["The AND shape with a bubble on the output."], "fig": "g_nand"},
+    {"id": "lg-1-05", "type": "mcq", "q": "Which gate is this?", "options": ["NOR", "OR", "NAND", "XNOR"], "why": ["The OR shape with a bubble on the output."], "fig": "g_nor"},
+    {"id": "lg-1-06", "type": "mcq", "q": "Which gate is this?", "options": ["XOR", "OR", "XNOR", "NOR"], "why": ["The OR shape with an extra curved line at the back."], "fig": "g_xor"},
+    {"id": "lg-1-07", "type": "mcq", "q": "A NAND gate gives 0 only when its inputs are", "options": ["1 and 1", "0 and 0", "0 and 1", "1 and 0"], "why": ["It is the opposite of AND, which gives 1 only for 1 and 1."]},
+    {"id": "lg-1-08", "type": "mcq", "q": "An XOR gate has inputs 1 and 1. The output is", "options": ["0", "1", "the same as the clock", "undefined"], "why": ["XOR is 1 only when the inputs are **different**."]},
+    {"id": "lg-1-09", "type": "mcq", "q": "A NOR gate has inputs 0 and 0. The output is", "options": ["1", "0", "undefined", "floating"], "why": ["OR gives 0, then the bubble flips it to 1."]},
+    {"id": "lg-1-10", "type": "number", "q": "How many rows does the truth table of a 3-input gate have?", "answer": 8, "check": "Math.pow(2,3)", "why": ["2^{3} = **8**"], "tol": 0},
+    {"id": "lg-1-11", "type": "mcq", "q": "Which gate can build every other gate by itself?", "options": ["NAND", "AND", "OR", "XOR"], "why": ["NAND is universal. So is NOR. Many real chips are mostly NAND."]},
+    {"id": "lg-1-12", "type": "mcq", "q": "How do you make a NOT gate from one NAND gate?", "options": ["Join its two inputs together", "Connect one input to ground", "Connect the output to an input", "Leave both inputs with no wire"], "why": ["With both inputs equal to A, NAND gives (A·A)' = A'."]}
+   ]
+  },
+  {
+   "id": "lg-2", "name": "Boolean algebra",
+   "notes": [
+    "A·1 = A, A + 0 = A, A·0 = 0, A + 1 = 1. A·A' = 0, A + A' = 1. A + A = A.",
+    "De Morgan: (A·B)' = A' + B' and (A + B)' = A'·B'.",
+    "Absorption: A + A·B = A. Also A + A'·B = A + B.",
+    "In this app A' means NOT A, · means AND, + means OR."
+   ],
+   "questions": [
+    {"id": "lg-2-01", "type": "mcq", "q": "A + A' equals", "options": ["1", "0", "A", "A'"], "why": ["One of the two is always 1, so OR always gives 1."]},
+    {"id": "lg-2-02", "type": "mcq", "q": "A · A' equals", "options": ["0", "1", "A", "A'"], "why": ["They can never both be 1."]},
+    {"id": "lg-2-03", "type": "mcq", "q": "A + 1 equals", "options": ["1", "A", "0", "A'"], "why": ["OR with 1 is always 1, whatever A is."]},
+    {"id": "lg-2-04", "type": "mcq", "q": "By De Morgan, (A · B)' equals", "options": ["A' + B'", "A' · B'", "A + B", "(A + B)'"], "why": ["Break the bar and change the sign: AND becomes OR."]},
+    {"id": "lg-2-05", "type": "mcq", "q": "By De Morgan, (A + B)' equals", "options": ["A' · B'", "A' + B'", "A · B", "(A · B)'"], "why": ["Break the bar and change the sign: OR becomes AND."]},
+    {"id": "lg-2-06", "type": "mcq", "q": "Simplify A + A · B.", "options": ["A", "B", "A · B", "A + B"], "why": ["A(1 + B) = A · 1 = **A**. If A is 1 the answer is 1, and if A is 0 both parts are 0."]},
+    {"id": "lg-2-07", "type": "mcq", "q": "Simplify A · B + A · B'.", "options": ["A", "B", "A + B", "1"], "why": ["Take out A: A(B + B') = A · 1 = **A**. This is exactly what a K-map group of two does."]},
+    {"id": "lg-2-08", "type": "mcq", "q": "Simplify A + A' · B.", "options": ["A + B", "A", "B", "A' + B"], "why": ["If A is 1 it is 1. If A is 0 it equals B. That is A + B."]},
+    {"id": "lg-2-09", "type": "number", "q": "F = A · B' + C. What is F when A = 1, B = 1, C = 0?", "answer": 0, "check": "0", "why": ["B' = 0, so A · B' = 0", "0 + 0 = **0**"], "tol": 0},
+    {"id": "lg-2-10", "type": "number", "q": "F = (A + B) · C'. What is F when A = 0, B = 1, C = 0?", "answer": 1, "check": "1", "why": ["A + B = 1", "C' = 1", "1 · 1 = **1**"], "tol": 0}
+   ]
+  },
+  {
+   "id": "lg-3", "name": "Adders, multiplexers and decoders",
+   "notes": [
+    "Half adder: sum = A XOR B, carry = A AND B. A full adder also takes a carry in.",
+    "Multiplexer: picks one of many inputs. 2^{n} inputs need n select lines.",
+    "Decoder: n inputs turn on one of 2^{n} outputs.",
+    "Combinational: output depends only on inputs now. Sequential: it also remembers."
+   ],
+   "questions": [
+    {"id": "lg-3-01", "type": "mcq", "q": "This is a half adder. Which output is X?", "options": ["The sum", "The carry", "The clock", "The borrow"], "why": ["X comes from the XOR gate, which is the **sum**. The AND gate gives the carry."], "fig": "halfadder"},
+    {"id": "lg-3-02", "type": "mcq", "q": "A half adder gets A = 1 and B = 1. Its outputs are", "options": ["sum 0, carry 1", "sum 1, carry 0", "sum 1, carry 1", "sum 0, carry 0"], "why": ["1 + 1 = 10 in binary: sum 0, carry 1."]},
+    {"id": "lg-3-03", "type": "number", "q": "How many inputs does a full adder have?", "answer": 3, "check": "3", "why": ["A, B and the carry in: **3**"], "tol": 0},
+    {"id": "lg-3-04", "type": "number", "q": "How many full adders do you need to add two 8-bit numbers?", "answer": 8, "check": "8", "why": ["One for each bit: **8**. The carry goes from one to the next."], "tol": 0},
+    {"id": "lg-3-05", "type": "number", "q": "How many select lines does an 8-to-1 multiplexer need?", "answer": 3, "check": "Math.log2(8)", "why": ["2^{3} = 8, so **3**"], "tol": 0},
+    {"id": "lg-3-06", "type": "number", "q": "A decoder has 4 inputs. What is the most outputs it can have?", "answer": 16, "check": "Math.pow(2,4)", "why": ["2^{4} = **16**"], "tol": 0},
+    {"id": "lg-3-07", "type": "mcq", "q": "What does a multiplexer do?", "options": ["Sends one chosen input to the output", "Adds all of its inputs together", "Stores its input until the next clock", "Turns one input into many outputs"], "why": ["Think of it as a switch controlled by the select lines."]},
+    {"id": "lg-3-08", "type": "mcq", "q": "Which of these is a sequential circuit?", "options": ["A counter", "A half adder", "A decoder", "A multiplexer"], "why": ["A counter has to remember its last value. The other three forget as soon as the inputs change."]},
+    {"id": "lg-3-09", "type": "mcq", "q": "Which gate tells you that two bits are equal?", "options": ["XNOR", "XOR", "AND", "NOR"], "why": ["XNOR gives 1 when both inputs match. Use one per bit, then AND them to compare whole numbers."]}
+   ]
+  },
+  {
+   "id": "lg-4", "name": "Binary and hex",
+   "notes": [
+    "Place values: 128, 64, 32, 16, 8, 4, 2, 1. One hex digit is 4 bits.",
+    "Two's complement (negative numbers): flip every bit, then add 1.",
+    "n bits unsigned: 0 to 2^{n} − 1. Signed: −2^{n−1} to 2^{n−1} − 1.",
+    "Bitwise in C: & AND, | OR, ^ XOR, ~ NOT, << shift left, >> shift right."
+   ],
+   "questions": [
+    {"id": "lg-4-01", "type": "number", "q": "What is binary 1101 in decimal?", "answer": 13, "check": "8+4+1", "why": ["8 + 4 + 0 + 1 = **13**"], "tol": 0},
+    {"id": "lg-4-02", "type": "text", "q": "Write decimal 26 in binary.", "answer": "11010", "why": ["16 + 8 + 2 = 26", "So 1 1 0 1 0 = **11010**"]},
+    {"id": "lg-4-03", "type": "number", "q": "What is 0x1F in decimal?", "answer": 31, "check": "0x1F", "why": ["1 × 16 + 15 = **31**"], "tol": 0},
+    {"id": "lg-4-04", "type": "text", "q": "Write decimal 255 in hexadecimal.", "answer": "FF", "why": ["255 = 15 × 16 + 15", "15 is F, so **FF**"]},
+    {"id": "lg-4-05", "type": "text", "q": "Add in binary: 1011 + 0110.", "answer": "10001", "why": ["11 + 6 = 17", "17 = 16 + 1 = **10001**", "Column by column: 1+0 = 1, 1+1 = 0 carry 1, 0+1+1 = 0 carry 1, 1+0+1 = 0 carry 1"]},
+    {"id": "lg-4-06", "type": "text", "q": "Find the 4-bit two's complement of 0101 (that is, −5).", "answer": "1011", "why": ["Flip the bits: 1010", "Add 1: **1011**", "Check: 0101 + 1011 = 1 0000, and the extra 1 drops off."]},
+    {"id": "lg-4-07", "type": "number", "q": "What decimal number is 1110 in 4-bit two's complement?", "answer": -2, "check": "14-16", "why": ["The first bit is 1, so it is negative.", "Flip: 0001. Add 1: 0010 = 2", "So it is **−2**"], "tol": 0},
+    {"id": "lg-4-08", "type": "number", "q": "What is the largest number an 8-bit signed value can hold?", "answer": 127, "check": "Math.pow(2,7)-1", "why": ["2^{7} − 1 = **127**", "Add 1 more and it wraps round to −128."], "tol": 0},
+    {"id": "lg-4-09", "type": "output", "q": "What does this print?", "code": ["printf(\"%d\", 6 & 3);"], "answer": "2", "why": ["110 & 011 = 010 = **2**", "Only the middle bit is 1 in both."]},
+    {"id": "lg-4-10", "type": "output", "q": "What does this print?", "code": ["printf(\"%d\", 6 | 3);"], "answer": "7", "why": ["110 | 011 = 111 = **7**"]},
+    {"id": "lg-4-11", "type": "output", "q": "What does this print?", "code": ["printf(\"%d\", 5 << 2);"], "answer": "20", "why": ["Each shift left doubles: 5, 10, **20**"]},
+    {"id": "lg-4-12", "type": "mcq", "q": "In C, what does `x & 1` tell you?", "options": ["Whether x is odd", "Whether x is positive", "Whether x is zero", "Whether x is even and positive"], "why": ["It keeps only the last bit. That bit is 1 for every odd number."]}
+   ]
+  },
+  {
+   "id": "dg-1", "name": "Flip-flops",
+   "notes": [
+    "J = 0, K = 0: hold. J = 0, K = 1: reset. J = 1, K = 0: set. J = 1, K = 1: toggle.",
+    "Excitation table (Q to Q+): 0→0 needs J = 0, K = X. 0→1 needs J = 1, K = X. 1→0 needs J = X, K = 1. 1→1 needs J = X, K = 0.",
+    "X means don't care: 0 or 1 both work.",
+    "An active-low reset must be held HIGH, or the flip-flop stays at 0."
+   ],
+   "questions": [
+    {"id": "dg-1-01", "type": "mcq", "q": "J = 1 and K = 1. What does the flip-flop do at the clock edge?", "options": ["Toggles", "Sets to 1", "Resets to 0", "Holds its value"], "why": ["Both 1 means flip to the opposite of whatever Q was."]},
+    {"id": "dg-1-02", "type": "mcq", "q": "J = 0 and K = 0. What does the flip-flop do at the clock edge?", "options": ["Holds its value", "Toggles", "Resets to 0", "Sets to 1"], "why": ["Nothing is asking it to set or reset, so Q stays as it was."]},
+    {"id": "dg-1-03", "type": "mcq", "q": "Q has to go from 0 to 1. What must J and K be?", "options": ["J = 1, K = X", "J = X, K = 1", "J = 0, K = X", "J = X, K = 0"], "why": ["Set (1, 0) gives 1, and toggle (1, 1) also gives 1. J must be 1 and K does not matter."]},
+    {"id": "dg-1-04", "type": "mcq", "q": "Q has to go from 1 to 0. What must J and K be?", "options": ["J = X, K = 1", "J = 1, K = X", "J = X, K = 0", "J = 0, K = X"], "why": ["Reset (0, 1) and toggle (1, 1) both give 0. K must be 1 and J does not matter."]},
+    {"id": "dg-1-05", "type": "mcq", "q": "Q has to stay at 1. What must J and K be?", "options": ["J = X, K = 0", "J = X, K = 1", "J = 0, K = X", "J = 1, K = X"], "why": ["Hold (0, 0) and set (1, 0) both keep it at 1. K must be 0."]},
+    {"id": "dg-1-06", "type": "mcq", "q": "The reset pin is active low. For normal counting it should be", "options": ["tied to 5 V", "tied to GND", "left with no wire", "tied to the clock"], "why": ["Active low means it resets when LOW. Hold it HIGH so the flip-flop is free to change."]},
+    {"id": "dg-1-10", "type": "mcq", "q": "What does a flip-flop store?", "options": ["One bit", "One byte", "One number of any size", "One program"], "why": ["Eight of them side by side make an 8-bit register."]},
+    {"id": "dg-1-11", "type": "mcq", "q": "A D flip-flop has D = 1 at the clock edge. What is Q afterwards?", "options": ["1", "0", "The opposite of before", "It cannot be known"], "why": ["D means data: Q copies D at the clock edge and holds it until the next one."]},
+    {"id": "dg-1-12", "type": "mcq", "q": "A T flip-flop has T = 1. What does it do at each clock edge?", "options": ["Toggles", "Holds", "Resets", "Sets"], "why": ["It divides the clock frequency by 2, which is how simple counters work."]},
+    {"id": "dg-1-13", "type": "mcq", "q": "How do you turn a JK flip-flop into a T flip-flop?", "options": ["Join J and K together", "Join J to Q", "Leave K with no wire", "Join the clock to ground"], "why": ["Both 0: hold. Both 1: toggle. That is exactly a T flip-flop."]},
+    {"id": "dg-1-14", "type": "mcq", "q": "What is the forbidden input of a simple SR latch (built from NOR gates)?", "options": ["S = 1, R = 1", "S = 0, R = 0", "S = 1, R = 0", "S = 0, R = 1"], "why": ["It asks for set and reset together. The JK flip-flop fixes this by toggling."]}
+   ]
+  },
+  {
+   "id": "dg-2", "name": "Counters and registers",
+   "notes": [
+    "A MOD-n counter has n states. With k flip-flops you can have up to 2^{k} states.",
+    "Synchronous: all flip-flops share one clock. Ripple: each one clocks the next, so delays add up.",
+    "A register is a row of flip-flops that stores a whole number. A shift register moves the bits along by one each clock."
+   ],
+   "questions": [
+    {"id": "dg-2-01", "type": "number", "q": "How many flip-flops does a MOD-6 counter need?", "answer": 3, "check": "Math.ceil(Math.log2(6))", "why": ["2 flip-flops give 4 states, too few. 3 give 8 states, enough for 6."]},
+    {"id": "dg-2-02", "type": "number", "q": "How many flip-flops does a MOD-10 counter need?", "answer": 4, "check": "Math.ceil(Math.log2(10))", "why": ["2^{3} = 8 is too few. 2^{4} = 16 is enough, so **4**."]},
+    {"id": "dg-2-04", "type": "mcq", "q": "What makes a counter synchronous?", "options": ["All flip-flops share the same clock", "Each flip-flop clocks the next one", "It counts at the same speed as a 555", "It resets itself when power comes on"], "why": ["When each flip-flop clocks the next one, that is a ripple (asynchronous) counter."]},
+    {"id": "dg-2-09", "type": "number", "q": "The clock of a MOD-6 counter runs at 600 Hz. What is the frequency at Q_{2}?", "answer": 100, "unit": "Hz", "check": "600/6", "why": ["Q_{2} goes through one full cycle every 6 clock pulses.", "600 ÷ 6 = **100 Hz**"]},
+    {"id": "dg-2-11", "type": "number", "q": "What is the highest number a 4-bit counter can show?", "answer": 15, "check": "Math.pow(2,4)-1", "why": ["4 bits give 16 states, 0 to **15**"], "tol": 0},
+    {"id": "dg-2-12", "type": "mcq", "q": "What is the weak point of a ripple counter?", "options": ["The delays of the flip-flops add up", "It needs a separate clock for each LED", "It can only count backwards", "It cannot be made with JK flip-flops"], "why": ["Each stage waits for the one before, so at high speed you get wrong counts for a moment."]},
+    {"id": "dg-2-13", "type": "mcq", "q": "A shift register holds 0011. It shifts left by one, with 0 coming in. What does it hold?", "options": ["0110", "0001", "1001", "0111"], "why": ["Every bit moves one place left. Shifting left doubles the number: 3 becomes 6."]},
+    {"id": "dg-2-14", "type": "mcq", "q": "Why use a 74HC595 shift register with an Arduino?", "options": ["To control 8 outputs with only 3 pins", "To make the program run 8 times faster", "To measure 8 analog voltages at once", "To store the program without power"], "why": ["You send the bits one after another, then they all appear together on the outputs."]}
+   ]
+  },
+  {
+   "id": "lg-5", "name": "Build it: digital projects",
+   "notes": [
+    "Say the rule in words first, then turn it into AND, OR and NOT.",
+    "Use a flip-flop whenever the circuit has to remember something."
+   ],
+   "questions": [
+    {"id": "lg-5-01", "type": "mcq", "q": "Build: a car alarm that sounds when the key is in AND the door is open. Which gate?", "options": ["AND", "OR", "XOR", "NOR"], "why": ["Both must be true at the same time."]},
+    {"id": "lg-5-02", "type": "mcq", "q": "Build: a bell that rings if the front OR the back button is pressed. Which gate?", "options": ["OR", "AND", "NAND", "XNOR"], "why": ["Either one is enough."]},
+    {"id": "lg-5-03", "type": "mcq", "q": "Build: a stairs light with a switch at the top and one at the bottom. Flipping either one changes the light. Which gate?", "options": ["XOR", "AND", "OR", "NAND"], "why": ["The output changes whenever exactly one input changes. That is XOR."]},
+    {"id": "lg-5-04", "type": "mcq", "q": "Build: one push button that turns a lamp on, then off, then on. What do you need?", "options": ["A toggle (T) flip-flop", "An AND gate", "A decoder", "A half adder"], "why": ["It has to remember if the lamp is on. A JK flip-flop with J = K = 1 does it. Debounce the button too."]},
+    {"id": "lg-5-05", "type": "number", "q": "Build: a digital die that counts 1 to 6. How many flip-flops do you need?", "answer": 3, "check": "Math.ceil(Math.log2(6))", "why": ["6 states. 2^{2} = 4 is too few and 2^{3} = 8 is enough, so **3**"], "tol": 0},
+    {"id": "lg-5-06", "type": "mcq", "q": "Build: a quiz buzzer where only the first press counts. What do you need besides gates?", "options": ["A latch to hold the first press", "A faster push button", "A bigger power supply", "A second buzzer"], "why": ["The first press sets a latch, and the latch blocks the other buttons."]},
+    {"id": "lg-5-07", "type": "number", "q": "Build: a clock from a 32 768 Hz crystal. How many times must you divide by 2 to get 1 Hz?", "answer": 15, "check": "Math.log2(32768)", "why": ["2^{15} = 32 768, so **15** flip-flops in a row"], "tol": 0}
+   ]
+  }
+ ]
+}

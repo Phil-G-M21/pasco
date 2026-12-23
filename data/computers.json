@@ -1,0 +1,126 @@
+{
+ "id": "computers",
+ "name": "CPUs, GPUs and hardware",
+ "topics": [
+  {
+   "id": "c-0", "name": "How a computer is put together",
+   "notes": [
+    "n bits can hold 2^{n} values. 1 byte = 8 bits = 256 values. One hex digit = 4 bits.",
+    "CPU parts: ALU, control unit, registers, clock. Cycle: fetch, decode, execute.",
+    "PC holds the address of the next instruction. IR holds the instruction being decoded.",
+    "Address bus is one way (CPU outwards). Data bus and control bus go both ways.",
+    "Build stages: preprocess, compile, assemble, link. Then the OS loads it into RAM."
+   ],
+   "questions": [
+    {"id": "c-0-01", "type": "text", "q": "Convert 45 to binary.", "answer": "101101", "why": ["45 ÷ 2 = 22 r 1", "22 ÷ 2 = 11 r 0", "11 ÷ 2 = 5 r 1", "5 ÷ 2 = 2 r 1", "2 ÷ 2 = 1 r 0", "1 ÷ 2 = 0 r 1", "Read the remainders from bottom to top: **101101**"], "accept": ["00101101"]},
+    {"id": "c-0-02", "type": "text", "q": "Convert binary 1011 0110 to hexadecimal.", "answer": "B6", "why": ["Group in fours: 1011 = 11 = B, and 0110 = 6", "**B6**, written 0xB6 in C"]},
+    {"id": "c-0-03", "type": "number", "q": "Convert 0x3C to decimal.", "answer": 60, "check": "0x3C", "why": ["3 × 16 = 48", "C = 12", "48 + 12 = **60**"], "tol": 0},
+    {"id": "c-0-04", "type": "number", "q": "How many different values can 10 bits represent?", "answer": 1024, "check": "Math.pow(2,10)", "why": ["2^{10} = **1024**"], "tol": 0},
+    {"id": "c-0-05", "type": "number", "q": "A computer has a 20-bit address bus and each location holds one byte. What is the most memory it can have, in MB?", "answer": 1, "check": "Math.pow(2,20)/1024/1024", "why": ["2^{20} = 1 048 576 locations", "1 048 576 bytes = 1024 KB = **1 MB**"], "unit": "MB"},
+    {"id": "c-0-06", "type": "mcq", "q": "Which of these is a microcontroller?", "options": ["ESP32", "Intel Core i5", "AMD Ryzen", "Apple M-series"], "why": ["A microcontroller has the CPU, memory and I/O on one chip. The other three are microprocessors."]},
+    {"id": "c-0-07", "type": "mcq", "q": "Which part of the CPU does arithmetic and comparisons?", "options": ["ALU", "Control unit", "Program counter", "Clock"], "why": ["ALU = Arithmetic Logic Unit. The control unit decodes instructions and sends signals."]},
+    {"id": "c-0-08", "type": "mcq", "q": "What does the Program Counter (PC) hold?", "options": ["The address of the next instruction", "The instruction being decoded now", "The result of the last calculation", "The number of programs running"], "why": ["The instruction being decoded is in the Instruction Register (IR)."]},
+    {"id": "c-0-09", "type": "mcq", "q": "Which bus is one way only?", "options": ["Address bus", "Data bus", "Control bus", "All three"], "why": ["Only the CPU sends addresses, so they travel outwards from it. Data has to go both ways, for reading and writing."]},
+    {"id": "c-0-10", "type": "mcq", "q": "What happens to the contents of RAM when the power goes off?", "options": ["They are lost", "They are kept", "They move to the ROM", "They are saved to disk"], "why": ["RAM is volatile. ROM and Flash are non-volatile."]},
+    {"id": "c-0-11", "type": "mcq", "q": "What is the correct order of the instruction cycle?", "options": ["Fetch, decode, execute", "Decode, fetch, execute", "Fetch, execute, decode", "Execute, fetch, decode"], "why": ["You cannot work out what an instruction means before you have fetched it."]},
+    {"id": "c-0-12", "type": "mcq", "q": "What is the difference between polling and an interrupt?", "options": ["With an interrupt, the device signals the CPU", "With polling, the device signals the CPU", "Polling works only on microcontrollers", "An interrupt turns the CPU off"], "why": ["Polling: the CPU keeps asking each device. Interrupt: the device tells the CPU when it needs service."]},
+    {"id": "c-0-13", "type": "mcq", "q": "Which build stage deals with `#include <stdio.h>`?", "options": ["Preprocessing", "Compilation", "Assembly", "Linking"], "why": ["Every line that starts with # is handled by the preprocessor."]},
+    {"id": "c-0-14", "type": "mcq", "q": "You leave out a semicolon. Which build stage reports the error?", "options": ["Compilation", "Preprocessing", "Assembly", "Linking"], "why": ["Syntax errors are caught when C is translated to assembly."]},
+    {"id": "c-0-15", "type": "mcq", "q": "What does the linker do?", "options": ["Joins your code with library code such as printf", "Turns assembly language into machine code", "Removes the comments from your source file", "Copies the program from disk into RAM"], "why": ["Assembler makes the .o file, preprocessor removes comments, and the OS loader copies the program into RAM."]},
+    {"id": "c-0-16", "type": "mcq", "q": "What is the stored-program concept?", "options": ["Instructions are kept in memory, just like data", "Programs are always kept on the hard disk", "Each program needs its own separate CPU", "Data is stored inside the control unit"], "why": ["To change what the machine does, you change memory. No rewiring. This is the key idea of the von Neumann architecture."]}
+   ]
+  },
+  {
+   "id": "hw-1", "name": "Inside the CPU",
+   "notes": [
+    "Clock speed is cycles per second. 1 GHz means 1 000 000 000 cycles a second, 1 ns each.",
+    "A core runs its own stream of instructions. More cores help only if the work can be split.",
+    "Pipelining: start the next instruction before the last one has finished.",
+    "Cache: small, fast memory on the CPU that keeps recent data close. L1 is the fastest."
+   ],
+   "questions": [
+    {"id": "hw-1-01", "type": "number", "q": "A CPU runs at 1 GHz. How long is one clock cycle, in nanoseconds?", "answer": 1, "check": "1/1e9*1e9", "why": ["1 ÷ 1 000 000 000 s = 10^{-9} s = **1 ns**", "Light travels only about 30 cm in that time."], "unit": "ns"},
+    {"id": "hw-1-02", "type": "number", "q": "An Arduino Uno runs at 16 MHz. How many clock cycles happen in 1 µs?", "answer": 16, "check": "16e6*1e-6", "why": ["16 000 000 × 0.000001 = **16**"], "unit": "cycles", "tol": 0},
+    {"id": "hw-1-03", "type": "mcq", "q": "What is a CPU core?", "options": ["A unit that can run its own instructions", "The metal part that spreads the heat", "The memory that holds the program", "The clock that times every step"], "why": ["A quad-core CPU can truly run four things at the same moment."]},
+    {"id": "hw-1-04", "type": "mcq", "q": "Why does a CPU have cache?", "options": ["Main memory is much slower than the CPU", "Main memory cannot store numbers", "It keeps data when the power is off", "It makes the clock run faster"], "why": ["Without cache, the CPU would spend most of its time waiting for RAM."]},
+    {"id": "hw-1-05", "type": "mcq", "q": "Which is the fastest for the CPU to reach?", "options": ["Registers", "L1 cache", "RAM", "SSD"], "why": ["Order: registers, L1, L2, L3, RAM, SSD, hard disk. Fast ones are small, big ones are slow."]},
+    {"id": "hw-1-06", "type": "mcq", "q": "What does pipelining do?", "options": ["Overlaps instructions so more finish per second", "Joins two CPUs with a very fast cable", "Skips instructions that are not needed", "Cools the CPU using liquid in pipes"], "why": ["Like washing, drying and ironing three loads at once. One load is not quicker, but more get done."]},
+    {"id": "hw-1-07", "type": "mcq", "q": "A 64-bit CPU mainly means it", "options": ["works with 64-bit numbers and addresses", "has 64 cores", "runs at 64 GHz", "needs 64 GB of RAM"], "why": ["It can handle bigger numbers in one step and address far more than 4 GB of memory."]},
+    {"id": "hw-1-08", "type": "mcq", "q": "Your program uses only one core. You move it to a CPU with twice as many cores at the same speed. It will run", "options": ["about the same", "twice as fast", "four times as fast", "half as fast"], "why": ["Extra cores sit idle unless the work is split into parts that can run side by side."]},
+    {"id": "hw-1-09", "type": "mcq", "q": "Why can engineers not just keep raising clock speed?", "options": ["The chip gets too hot", "The numbers get too big", "The screen cannot keep up", "Programs would skip lines"], "why": ["Power goes up with frequency and voltage. Around 2005 makers switched to adding cores instead."]},
+    {"id": "hw-1-10", "type": "mcq", "q": "ARM and x86 are examples of", "options": ["instruction set architectures", "operating systems", "programming languages", "graphics cards"], "why": ["Phones and the Raspberry Pi use ARM. Most Windows laptops use x86. A program built for one does not run directly on the other."]}
+   ]
+  },
+  {
+   "id": "hw-2", "name": "Memory and storage",
+   "notes": [
+    "DRAM: main memory, cheap and dense, must be refreshed. SRAM: used in cache, faster, bigger and costlier per bit.",
+    "SSD: flash chips, no moving parts. Hard disk: spinning platters.",
+    "Virtual memory: when RAM is full, the OS moves some of it to disk, which is much slower."
+   ],
+   "questions": [
+    {"id": "hw-2-01", "type": "number", "q": "How many bytes are in 4 KB?", "answer": 4096, "check": "4*1024", "why": ["4 × 1024 = **4096**"], "tol": 0},
+    {"id": "hw-2-02", "type": "mcq", "q": "Which kind of memory is used for CPU cache?", "options": ["SRAM", "DRAM", "Flash", "ROM"], "why": ["SRAM needs no refresh and is very fast, but it takes about 6 transistors for each bit."]},
+    {"id": "hw-2-03", "type": "mcq", "q": "Why must DRAM be refreshed all the time?", "options": ["Each bit is a tiny capacitor that leaks", "Each bit is a magnet that fades", "The clock resets it every second", "The operating system deletes it"], "why": ["One transistor and one capacitor per bit. The charge leaks away in milliseconds, so it has to be topped up."]},
+    {"id": "hw-2-04", "type": "mcq", "q": "Why is an SSD faster than a hard disk?", "options": ["It has no moving parts", "It is always connected by WiFi", "It stores fewer files", "It uses a bigger magnet"], "why": ["A hard disk has to wait for the platter to spin and the head to move."]},
+    {"id": "hw-2-05", "type": "number", "q": "An `int` takes 4 bytes. How many bytes does `int marks[100];` take?", "answer": 400, "check": "100*4", "why": ["100 × 4 = **400 bytes**", "An Arduino Uno has only 2048 bytes of RAM, so arrays matter."], "unit": "bytes", "tol": 0},
+    {"id": "hw-2-06", "type": "mcq", "q": "Your laptop has 8 GB of RAM and you open far too many programs. Why does it crawl?", "options": ["It is swapping memory to the disk", "The CPU has lost some of its cores", "The screen is using all the memory", "The battery is giving less voltage"], "why": ["The disk is far slower than RAM, so everything waits."]},
+    {"id": "hw-2-07", "type": "mcq", "q": "What is a cache hit?", "options": ["The data needed is already in the cache", "The cache is full and deletes something", "Two programs ask for the same data", "The CPU reads a wrong value"], "why": ["A hit costs a few cycles. A miss means going to RAM, which can cost hundreds."]}
+   ]
+  },
+  {
+   "id": "hw-3", "name": "GPUs and parallel computing",
+   "notes": [
+    "CPU: a few powerful cores, good at one complicated job after another.",
+    "GPU: thousands of simple cores, good at doing the same step on lots of data at once.",
+    "That suits graphics (millions of pixels) and AI (huge matrix multiplications).",
+    "VRAM is the GPU's own memory. Moving data between RAM and VRAM takes time."
+   ],
+   "questions": [
+    {"id": "hw-3-01", "type": "mcq", "q": "What is the main difference between a CPU and a GPU?", "options": ["A GPU has many more, simpler cores", "A GPU has fewer, more powerful cores", "A GPU cannot do arithmetic at all", "A GPU works only when the screen is on"], "why": ["A CPU is like a few professors. A GPU is like thousands of students all doing the same simple sum."]},
+    {"id": "hw-3-02", "type": "mcq", "q": "Which job suits a GPU best?", "options": ["Brightening every pixel in a photo", "Waiting for a key to be pressed", "Opening a text file", "Running one long chain of if statements"], "why": ["Same small step on millions of items, and no pixel depends on another."]},
+    {"id": "hw-3-03", "type": "mcq", "q": "Why are GPUs used to train AI models?", "options": ["AI is mostly huge matrix multiplications", "AI programs always need a screen", "GPUs have larger hard disks", "GPUs can think like a human brain"], "why": ["Every output number in a matrix product can be worked out separately, so thousands of cores can share the job."]},
+    {"id": "hw-3-04", "type": "number", "q": "How many pixels are on a 1920 × 1080 screen? (In millions, 2 decimal places.)", "answer": 2.07, "check": "1920*1080/1e6", "why": ["1920 × 1080 = 2 073 600", "≈ **2.07 million**"], "unit": "million"},
+    {"id": "hw-3-05", "type": "number", "q": "A game runs at 60 frames per second. How many milliseconds does the GPU have for each frame?", "answer": 16.7, "check": "1000/60", "why": ["1000 ÷ 60 = **16.7 ms**", "Take longer than that and you see stutter."], "unit": "ms"},
+    {"id": "hw-3-06", "type": "number", "q": "Multiplying two 3 × 3 matrices the normal way takes how many multiplications?", "answer": 27, "check": "27", "why": ["9 answers, and each one needs 3 multiplications: 9 × 3 = **27**", "For two 1000 × 1000 matrices it is a billion. That is why GPUs matter."], "tol": 0},
+    {"id": "hw-3-07", "type": "mcq", "q": "What is VRAM?", "options": ["Memory on the graphics card", "Virtual memory on the disk", "The cache inside the CPU", "Memory that never loses data"], "why": ["Textures and AI models have to fit in it."]},
+    {"id": "hw-3-08", "type": "mcq", "q": "A job is 90% parallel and 10% must run in order. With unlimited cores, the best speed-up is about", "options": ["10 times", "90 times", "100 times", "unlimited"], "why": ["The 10% never gets faster, so the total can only shrink to 10%: 10 times. This is Amdahl's law."]},
+    {"id": "hw-3-09", "type": "mcq", "q": "What is CUDA?", "options": ["NVIDIA's way to program its GPUs for general work", "A type of memory used in phones", "The clock signal of a graphics card", "A cable that joins two monitors"], "why": ["It lets C-like code run on GPU cores. OpenCL does a similar job on other brands."]},
+    {"id": "hw-3-10", "type": "mcq", "q": "A very small calculation runs slower on the GPU than on the CPU. Why?", "options": ["Copying the data to the GPU takes longer than the sum", "The GPU gives less accurate answers", "The GPU has to restart for every sum", "The CPU switches off the GPU to save power"], "why": ["The GPU pays off only when there is enough work to cover the trip."]}
+   ]
+  },
+  {
+   "id": "hw-4", "name": "Microcontrollers and talking to parts",
+   "notes": [
+    "GPIO: digital pins. ADC: turns a voltage into a number. PWM: fast on-off to fake an in-between level.",
+    "UART: 2 wires (TX to RX, crossed), no clock. I2C: 2 wires (SDA, SCL), many devices by address. SPI: faster, with a chip select for each device.",
+    "n-bit ADC: 2^{n} steps. Voltage = [[reading // 2^{n} − 1]] × V_{ref}."
+   ],
+   "questions": [
+    {"id": "hw-4-01", "type": "number", "q": "How many different values can a 10-bit ADC give?", "answer": 1024, "check": "Math.pow(2,10)", "why": ["2^{10} = **1024** (0 to 1023)"], "tol": 0},
+    {"id": "hw-4-02", "type": "number", "q": "A 12-bit ADC with a 3.3 V reference reads 2048. What is the voltage?", "answer": 1.65, "check": "2048/4095*3.3", "why": ["2048 ÷ 4095 × 3.3 = **1.65 V**, about half"], "unit": "V"},
+    {"id": "hw-4-03", "type": "number", "q": "A 5 V pin gives PWM at 25% duty cycle. What is the average voltage?", "answer": 1.25, "check": "5*0.25", "why": ["5 × 0.25 = **1.25 V**"], "unit": "V"},
+    {"id": "hw-4-04", "type": "mcq", "q": "In UART, the TX pin of one board goes to which pin of the other?", "options": ["RX", "TX", "SCL", "GND"], "why": ["One talks, the other listens. Join the grounds too."]},
+    {"id": "hw-4-05", "type": "mcq", "q": "Which two wires does I2C use?", "options": ["SDA and SCL", "TX and RX", "MOSI and MISO", "VCC and GND"], "why": ["SDA carries data and SCL is the clock."]},
+    {"id": "hw-4-06", "type": "mcq", "q": "Two I2C sensors have the same address. What is the problem?", "options": ["Both answer at once and the data gets mixed up", "Only the second one gets any power", "The clock runs at half its normal speed", "Nothing, I2C uses a wire for each one"], "why": ["Change one address with its address pin, or use an I2C multiplexer."]},
+    {"id": "hw-4-07", "type": "mcq", "q": "In SPI, how does the board choose which device to talk to?", "options": ["It pulls that chip select line LOW", "It sends the device name as text", "It changes the supply voltage", "It waits for the device to call"], "why": ["Each device has its own chip select (CS) line."]},
+    {"id": "hw-4-08", "type": "mcq", "q": "Why is an interrupt better than checking a pin in a loop?", "options": ["The CPU can do other work until it happens", "It works even with the power off", "It makes the pin give more current", "It needs no code at all"], "why": ["Good for a wheel sensor or an emergency stop button."]},
+    {"id": "hw-4-09", "type": "mcq", "q": "What is an FPGA?", "options": ["A chip whose logic you can rewire by code", "A faster version of an SD card", "A graphics card made for phones", "A camera sensor for robots"], "why": ["You describe gates and flip-flops in a language like Verilog, and the chip becomes that circuit."]}
+   ]
+  },
+  {
+   "id": "hw-5", "name": "Build it: computer and embedded projects",
+   "notes": [
+    "Pick the brain by the job: microcontroller for pins and timing, Raspberry Pi for cameras and big programs, GPU for heavy parallel maths."
+   ],
+   "questions": [
+    {"id": "hw-5-01", "type": "mcq", "q": "Build: a battery sensor that sends the temperature once an hour. Which brain?", "options": ["A microcontroller like the ESP32", "A gaming PC with a graphics card", "A Raspberry Pi running a desktop", "A laptop left on all day"], "why": ["It can sleep between readings and run for months on a small battery."]},
+    {"id": "hw-5-02", "type": "mcq", "q": "Build: a robot that finds people with a camera. Which brain is the best start?", "options": ["A Raspberry Pi or a board with a GPU", "An Arduino Uno", "A 555 timer", "A single flip-flop"], "why": ["One small photo is bigger than all the RAM in an Uno (2 KB)."]},
+    {"id": "hw-5-03", "type": "mcq", "q": "Build: a robot with both fast motor control and a camera. A common design is", "options": ["a microcontroller for motors, a Pi for the camera", "one Arduino Uno for everything", "two cameras and no processor", "a GPU wired straight to the motors"], "why": ["The microcontroller handles exact timing. The Pi handles the heavy work. They talk over UART or USB."]},
+    {"id": "hw-5-04", "type": "number", "q": "Build: a wheel encoder gives 20 pulses per turn. You count 100 pulses in 1 second. How many turns per minute?", "answer": 300, "check": "100/20*60", "why": ["100 ÷ 20 = 5 turns a second", "5 × 60 = **300 turns per minute**"], "unit": "rpm"},
+    {"id": "hw-5-05", "type": "mcq", "q": "Your sensor library will not find an I2C display. What do you check first?", "options": ["The wiring and the I2C address", "The colour of the display", "The speed of the internet", "The size of the battery"], "why": ["Run an I2C scanner sketch. It prints the address of everything it finds."]},
+    {"id": "hw-5-06", "type": "number", "q": "Build: a data logger saves 20 bytes every second. How many kilobytes is that in one hour? (1 KB = 1024 bytes)", "answer": 70.3, "check": "20*3600/1024", "why": ["20 × 3600 = 72 000 bytes", "72 000 ÷ 1024 = **70.3 KB**"], "unit": "KB"}
+   ]
+  }
+ ]
+}
